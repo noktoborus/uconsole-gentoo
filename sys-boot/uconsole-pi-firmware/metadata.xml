@@ -9,4 +9,7 @@
 		<flag name="cm5">For the Raspberry Pi CM5: config.txt and cmdline.txt only; its firmware is in the EEPROM</flag>
 		<flag name="cm4">For the Raspberry Pi CM4: also start4*.elf and fixup4*.dat of the firmware of Raspberry Pi</flag>
 	</use>
+	<upstream>
+		<remote-id type="github">raspberrypi/firmware</remote-id>
+	</upstream>
 </pkgmetadata>

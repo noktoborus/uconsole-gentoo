@@ -5,4 +5,7 @@
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
 	<longdescription>The settings of emerge for sccache, in /etc/portage/env and /etc/portage/package.env, and its directories.</longdescription>
+	<upstream>
+		<remote-id type="github">noktoborus/uconsole-gentoo</remote-id>
+	</upstream>
 </pkgmetadata>

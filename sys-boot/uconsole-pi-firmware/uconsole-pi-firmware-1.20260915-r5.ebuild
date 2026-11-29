@@ -11,7 +11,7 @@ EAPI=8
 
 inherit mount-boot
 
-DESCRIPTION="The boot files of the ClockworkPi uConsole: config.txt, cmdline.txt, the firmware of the CM4"
+DESCRIPTION="Boot files and firmware for the ClockworkPi uConsole"
 HOMEPAGE="https://github.com/raspberrypi/firmware"
 SRC_URI="cm4? ( https://github.com/raspberrypi/firmware/archive/${PV}.tar.gz -> raspberrypi-firmware-${PV}.tar.gz )"
 S=${WORKDIR}

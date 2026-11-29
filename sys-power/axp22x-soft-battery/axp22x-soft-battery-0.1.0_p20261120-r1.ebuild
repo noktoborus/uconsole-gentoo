@@ -12,7 +12,7 @@ inherit linux-mod-r1 mount-boot
 
 MY_COMMIT="7289c2c1c28609d9bb3433fb3d8a670523727ee4"
 
-DESCRIPTION="Battery of the uConsole by a model of the device tree, in place of axp20x_battery"
+DESCRIPTION="AXP22x battery model and device tree overlay for the uConsole"
 HOMEPAGE="https://github.com/noktoborus/axp22x-soft-battery"
 SRC_URI="https://github.com/noktoborus/axp22x-soft-battery/archive/${MY_COMMIT}.tar.gz -> ${PN}-${MY_COMMIT}.tar.gz"
 S=${WORKDIR}/${PN}-${MY_COMMIT}/module

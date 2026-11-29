@@ -53,7 +53,9 @@ src_install() {
 	keepdir /usr/share/guestos/fex-mesa
 	systemd_dounit "${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.mount' \
 		"${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.automount'
-	insinto "$(systemd_get_systempresetdir)"
+	local systemd_dir
+	systemd_dir=$(systemd_get_systempresetdir)
+	insinto "${systemd_dir#"${EPREFIX}"}"
 	doins "${FILESDIR}"/50-fex-rootfs-arch.preset
 }
 

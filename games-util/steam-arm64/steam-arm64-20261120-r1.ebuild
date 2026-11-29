@@ -6,7 +6,7 @@
 
 EAPI=8
 
-inherit xdg
+inherit desktop xdg
 
 DESCRIPTION="Launcher of the native arm64 Steam client of Valve"
 HOMEPAGE="https://store.steampowered.com/about/"
@@ -34,8 +34,7 @@ src_install() {
 	newins - steam-arm64.conf < <(
 		sed "s/@CHANNEL@/$(usex beta publicbeta stable)/" "${FILESDIR}"/steam-arm64.conf || die
 	)
-	insinto /usr/share/applications
-	doins "${FILESDIR}"/steam.desktop
+	domenu "${FILESDIR}"/steam.desktop
 }
 
 pkg_postinst() {

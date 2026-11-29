@@ -11,6 +11,7 @@ EAPI=8
 inherit tmpfiles
 
 DESCRIPTION="Rust under sccache for emerge: the settings, the directories, the sandbox"
+HOMEPAGE="https://github.com/noktoborus/uconsole-gentoo"
 S=${WORKDIR}
 
 LICENSE="metapackage"

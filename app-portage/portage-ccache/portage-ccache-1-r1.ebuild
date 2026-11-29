@@ -6,6 +6,7 @@
 EAPI=8
 
 DESCRIPTION="C and C++ under ccache for emerge: the settings and the directory"
+HOMEPAGE="https://github.com/noktoborus/uconsole-gentoo"
 S=${WORKDIR}
 
 LICENSE="metapackage"

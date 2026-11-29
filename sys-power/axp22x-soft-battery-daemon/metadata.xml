@@ -4,5 +4,8 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-	<longdescription>See docs/plan.md of axp22x-soft-battery.</longdescription>
+
+	<upstream>
+		<remote-id type="github">noktoborus/axp22x-soft-battery</remote-id>
+	</upstream>
 </pkgmetadata>

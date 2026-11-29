@@ -187,7 +187,9 @@ src_install() {
 	systemd_dounit systemd/drowsed.service systemd/drowsed-stage@.service \
 		systemd/drowsed-resume.service systemd/drowsed-config.path \
 		systemd/drowsed-config.service
-	insinto "$(systemd_get_systempresetdir)"
+	local systemd_dir
+	systemd_dir=$(systemd_get_systempresetdir)
+	insinto "${systemd_dir#"${EPREFIX}"}"
 	doins preset/50-drowse.preset
 	exeinto /usr/libexec/drowse
 	doexe libexec/drowsed-tuned
