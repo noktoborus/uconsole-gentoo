@@ -18,7 +18,7 @@ lacks. On the uConsole it is `/var/db/repos/uconsole`.
 | `app-config/greeter` | `/etc/greetd/uconsole.toml`, `/etc/greetd/sway-config` (ReGreet in sway; power off after 10 min idle), `greetd.service.d` |
 | `app-config/logind` | `logind.conf.d/50-uconsole.conf`: the power key powers off; logind ignores the lid, the other keys and idle |
 | `app-config/*` | thunar (thunar-volman, autostart), NetworkManager (`.local`), resolved (mDNS resolve, `/etc/resolv.conf`), gnome-keyring (the SSH agent), Flatpak (Flathub), zram-generator (1.5 GiB) |
-| `uconsole/google-chrome-disable-ech` | Chrome managed policy that disables ECH (`PDEPEND` on Chrome) |
+| `app-config/google-chrome-disable-ech` | Chrome managed policy that disables ECH (`PDEPEND` on Chrome) |
 | `media-libs/uconsole-pi-ucm` | the UCM of the sound card uConsole |
 | `x11-terms/zyterm` | `zyterm` and `zyt-script`: a GUI terminal for serial consoles and the local shell (egui, wgpu); the terminal of the desktop |
 | `gui-libs/greetd`, `gui-apps/waybar`, `dev-libs/date`, `gui-libs/xdg-desktop-portal-wlr`, `sys-apps/zram-generator`, `dev-libs/granite`, `media-sound/pwvucontrol` | copies of the gentoo ebuilds, stable on amd64 and arm64: gentoo has no stable arm64 for them |

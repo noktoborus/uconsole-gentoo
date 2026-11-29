@@ -4,5 +4,8 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-	<longdescription>The hook of Portage for Google Chrome: ECH off, an entry with WebGPU.</longdescription>
+
+	<upstream>
+		<remote-id type="github">noktoborus/uconsole-gentoo</remote-id>
+	</upstream>
 </pkgmetadata>
