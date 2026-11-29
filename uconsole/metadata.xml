@@ -2,8 +2,6 @@
 <!DOCTYPE catmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <catmetadata>
 	<longdescription lang="en">
-		The uconsole category holds the settings of programs on the
-		ClockworkPi uConsole, and the packages that bring its system and
-		its desktop.
+		Packages that bring the ClockworkPi uConsole system and desktop.
 	</longdescription>
 </catmetadata>

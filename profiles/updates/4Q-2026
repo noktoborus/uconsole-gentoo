@@ -1,0 +1,7 @@
+move uconsole/grim-sway app-config/grim-sway
+move uconsole/rofi-sway app-config/rofi-sway
+move uconsole/swayidle-sway app-config/swayidle-sway
+move uconsole/swaync-sway app-config/swaync-sway
+move uconsole/waybar-sway app-config/waybar-sway
+move uconsole/wireplumber-sway app-config/wireplumber-sway
+move uconsole/zyterm-sway app-config/zyterm-sway
