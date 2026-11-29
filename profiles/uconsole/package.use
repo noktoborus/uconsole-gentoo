@@ -1,3 +1,6 @@
 # No initramfs: the kernel boots with none; with dist-kernel the firmware
 # would try to make one.
 sys-kernel/linux-firmware -initramfs
+
+# FEX thunks use the zstd-compressed Gentoo rootfs.
+sys-fs/squashfs-tools zstd
