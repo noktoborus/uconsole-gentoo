@@ -1,5 +1,5 @@
 # The kernel of the ClockworkPi uConsole: Raspberry Pi rpi-7.3.y with the
-# series of files/patches/uconsole-7.3, for each platform of USE (cm5,
+# series of files/7.3.1/patches, for each platform of USE (cm5,
 # cm4, both side by side; cm5-16k: also the CM5 with 16K pages, beside the
 # kernel of the CM5 with 4K pages). Built in the
 # builder as each other package; the uConsole takes its binary package.
@@ -25,8 +25,8 @@ S=${WORKDIR}/linux-${UCONSOLE_BASE}
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="arm64"
-RESTRICT="binchecks strip test"
 IUSE="cm5 cm4 cm5-16k"
+RESTRICT="binchecks strip test"
 REQUIRED_USE="|| ( cm4 cm5 ) cm5-16k? ( cm5 )"
 
 BDEPEND="
@@ -47,7 +47,7 @@ RDEPEND="sys-boot/uconsole-pi-firmware[cm4?,cm5?]"
 # of its kernel file (the name the firmware looks for: kernel_2712.img on
 # the CM5, kernel8.img on the CM4), its device trees, the CPU it is tuned
 # for (KCFLAGS). The fragment of the platform is
-# files/uconsole-<platform>.config. The device trees "-": none, the kernel
+# files/7.3.1/uconsole-<platform>.config. The device trees "-": none, the kernel
 # of the CM5 with 4K pages has the same. cm5-16k is before cm5: the last
 # kernel takes /usr/src/linux (src_install).
 pkg_setup() {
@@ -57,8 +57,10 @@ pkg_setup() {
 	use cm5 && UCONSOLE_KERNELS+=( "cm5 bcm2712_defconfig kernel_2712 bcm2712 cortex-a76" )
 }
 
+UCONSOLE_FILES="7.3.1"
+
 src_prepare() {
-	eapply "${FILESDIR}"/patches/uconsole-7.3
+	eapply "${FILESDIR}/${UCONSOLE_FILES}/patches"
 	eapply_user
 }
 
@@ -80,7 +82,10 @@ src_configure() {
 	for k in "${UCONSOLE_KERNELS[@]}"; do
 		read -r platform defconfig image dtbs cpu <<< "${k}"
 		b=${WORKDIR}/build-${platform}
-		fragments=( "${FILESDIR}"/uconsole.config "${FILESDIR}/uconsole-${platform}.config" )
+		fragments=(
+			"${FILESDIR}/${UCONSOLE_FILES}/uconsole.config"
+			"${FILESDIR}/${UCONSOLE_FILES}/uconsole-${platform}.config"
+		)
 
 		emake -C "${S}" O="${b}" "${UCONSOLE_MAKEARGS[@]}" "${defconfig}"
 		"${S}"/scripts/kconfig/merge_config.sh -m -O "${b}" "${b}/.config" "${fragments[@]}" || die
@@ -147,7 +152,7 @@ src_install() {
 
 	# /dev/ntsync has no alias: systemd loads the module at boot
 	insinto /usr/lib/modules-load.d
-	newins "${FILESDIR}"/modules-load-ntsync.conf ntsync.conf
+	newins "${FILESDIR}/${UCONSOLE_FILES}/modules-load-ntsync.conf" ntsync.conf
 }
 
 pkg_postinst() {

@@ -4,10 +4,13 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-	<longdescription>The kernel of the ClockworkPi uConsole, built from a mounted tree. See gentoo-builder/README.md of the project.</longdescription>
+	<longdescription>The kernel of the ClockworkPi uConsole with its board drivers and device tree overlays.</longdescription>
 	<use>
 		<flag name="cm5">Build the kernel of the Raspberry Pi CM5 (bcm2712_defconfig, kernel_2712.img)</flag>
 		<flag name="cm4">Build the kernel of the Raspberry Pi CM4 (bcm2711_defconfig, kernel8.img)</flag>
 		<flag name="cm5-16k">Also build the kernel of the CM5 with 16K pages, kernel_2712_16k.img, beside the kernel with 4K pages</flag>
 	</use>
+	<upstream>
+		<remote-id type="github">raspberrypi/linux</remote-id>
+	</upstream>
 </pkgmetadata>
