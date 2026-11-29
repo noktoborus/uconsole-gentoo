@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>noktoborus@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="pi4">Install bootloader firmware for Raspberry Pi 4 (BCM2711)</flag>
+		<flag name="pi5">Install bootloader firmware for Raspberry Pi 5 (BCM2712)</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">raspberrypi/rpi-eeprom</remote-id>
+	</upstream>
+</pkgmetadata>
