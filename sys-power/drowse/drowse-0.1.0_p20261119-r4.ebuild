@@ -5,8 +5,7 @@
 # drowse-status shows the state, for waybar too. With USE=waybar the
 # module files go to /etc/xdg/waybar. With USE=sway a file sets the idle
 # hint in Sway. /etc/drowse.yaml has the settings.
-# The preset enables the service, its config watcher and its start after
-# sleep.
+# The preset enables the service and its config watcher.
 #
 # The source is the commit MY_COMMIT of github.com/noktoborus/drowse;
 # CRATES is its Cargo.lock.
@@ -152,7 +151,7 @@ CRATES="
 
 inherit cargo systemd
 
-MY_COMMIT="d1b1dfed927930b7181029cd8e77b0ba37630376"
+MY_COMMIT="eff20cc9b74c2b17cf0c34634e906c7bdeba8ebc"
 
 DESCRIPTION="Enters the sections of its chains while every session of logind is idle"
 HOMEPAGE="https://github.com/noktoborus/drowse"
@@ -185,7 +184,7 @@ BDEPEND="virtual/pkgconfig"
 src_install() {
 	cargo_src_install
 	systemd_dounit systemd/drowsed.service systemd/drowsed-stage@.service \
-		systemd/drowsed-resume.service systemd/drowsed-config.path \
+		systemd/drowsed-config.path \
 		systemd/drowsed-config.service
 	local systemd_dir
 	systemd_dir=$(systemd_get_systempresetdir)
@@ -206,8 +205,10 @@ src_install() {
 		doins waybar/drowse.jsonc waybar/drowse.css
 	fi
 	if use sway; then
+		printf '%s\n' '# Set the idle hint of this session for logind.' \
+			'exec swayidle idlehint 1' > "${T}/80-idlehint.conf" || die
 		insinto /etc/sway/config.d
-		doins "${FILESDIR}"/80-idlehint.conf
+		doins "${T}/80-idlehint.conf"
 	fi
 	dodoc README.md REQUIREMENTS.md
 	# The profile of TuneD is an example the user copies by hand; kept
