@@ -349,7 +349,7 @@ QA_FLAGS_IGNORED="usr/bin/regreet"
 
 DEPEND="
 	dev-libs/glib
-	>=gui-libs/gtk-4.16:4[gstreamer,wayland]
+	>=gui-libs/gtk-4.16:4[wayland]
 	media-libs/graphene
 	x11-libs/cairo
 	x11-libs/gdk-pixbuf

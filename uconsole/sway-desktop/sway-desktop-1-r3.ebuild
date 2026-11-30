@@ -24,7 +24,7 @@ RDEPEND="
 	app-config/grim-sway
 	app-config/wireplumber-sway
 	app-config/zyterm-sway
-	gui-libs/greetd[uconsole]
+	gui-libs/greetd[uconsole(-)]
 	sys-apps/systemd[homed]
 	sys-auth/pambase[homed,gnome-keyring]
 	sys-fs/btrfs-progs
