@@ -1,12 +1,12 @@
 From ef9e75e67966b6cedefc70257c749b07907b00b0 Mon Sep 17 00:00:00 2001
 From: Noktoborus <noktoborus@gmail.com>
 Date: Mon, 16 Nov 2026 17:52:50 +0000
-Subject: [PATCH 16/16] overlays: clockworkpi-uconsole-cm5: suspend on a short
- power key press
+Subject: [PATCH 16/16] overlays: clockworkpi-uconsole-cm5: toggle display or
+ suspend with the power key
 
-A short press of the AXP228 key sends KEY_SLEEP. Logind handles it
-with HandleSuspendKey=. A press of 2.5 s sends KEY_POWER. A press of
-10 s cuts the power.
+A short press of the AXP228 key sends KEY_DISPLAYTOGGLE. A press of
+2.5 s sends KEY_SLEEP. Logind handles it with HandleSuspendKey=.
+A press of 10 s cuts the power.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -29,18 +29,18 @@ diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts b/a
  				interrupts = <2 8>; /* Adjusted IRQ for RP1 */
  				irq-gpios = <&rp1_gpio 2 0>;
 +				/*
-+				 * A short press suspends. A press of 2.5 s
-+				 * sends the power key. A press of 10 s cuts
-+				 * the power.
++				 * A short press sends the display toggle key.
++				 * A press of 2.5 s sends the sleep key.
++				 * A press of 10 s cuts the power.
 +				 */
 +				x-powers,pek-power-off-ms = <10000>;
 +				pek-short-press {
 +					linux,input-type = <EV_KEY>;
-+					linux,code = <KEY_SLEEP>;
++					linux,code = <KEY_DISPLAYTOGGLE>;
 +				};
 +				pek-long-press {
 +					linux,input-type = <EV_KEY>;
-+					linux,code = <KEY_POWER>;
++					linux,code = <KEY_SLEEP>;
 +					x-powers,time-ms = <2500>;
 +				};
  				regulators {
