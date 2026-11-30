@@ -24,6 +24,7 @@ gui-apps/waybar:tray - Enable support for tray
 gui-apps/waybar:wifi - Enable support for wifi/rfkill
 gui-libs/greetd:uconsole - Use Sway and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
+sys-apps/tuned:ppd - Install tuned-ppd, a drop-in replacement for sys-power/power-profiles-daemon
 sys-boot/rpi-trusted-firmware-a:cm4 - Build and install Trusted Firmware-A for Raspberry Pi Compute Module 4
 sys-boot/rpi-trusted-firmware-a:cm5 - Build and install Trusted Firmware-A for Raspberry Pi Compute Module 5
 sys-boot/uconsole-pi-firmware:cm4 - For the Raspberry Pi CM4: also start4*.elf and fixup4*.dat of the firmware of Raspberry Pi
