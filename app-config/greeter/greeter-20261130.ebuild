@@ -1,5 +1,5 @@
 # The login screen of the uConsole: greetd on VT 1 runs ReGreet in a sway
-# of its own, with the panel, the backlight and the lid of the session
+# of its own, with the panel and backlight of the session
 # (app-config/sway). Turn it on: systemctl enable greetd.service.
 
 EAPI=8

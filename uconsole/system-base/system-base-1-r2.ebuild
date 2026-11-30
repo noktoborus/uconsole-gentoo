@@ -1,6 +1,6 @@
 # What the uConsole needs to boot, reach the network and build: the
 # kernel and the firmware of the board (USE of the profile), the battery,
-# NetworkManager, DNS, the power key, zram, the UCM, the caches of emerge.
+# NetworkManager, DNS, zram, the UCM, the caches of emerge.
 
 EAPI=8
 
@@ -23,7 +23,6 @@ RDEPEND="
 	app-config/networkmanager
 	net-dns/avahi
 	app-config/resolved
-	app-config/logind
 	app-config/zram-generator
 	media-libs/uconsole-pi-ucm
 	app-portage/portage-ccache

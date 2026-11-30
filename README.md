@@ -11,12 +11,11 @@ lacks. On the uConsole it is `/var/db/repos/uconsole`.
 | `sys-boot/uconsole-pi-firmware` | `/boot/config.txt`, `/boot/cmdline.txt`, the firmware of the CM4 |
 | `app-portage/portage-ccache` | emerge builds C and C++ under ccache: `/etc/portage/env/portage-ccache.conf` (`FEATURES=ccache`, `CCACHE_DIR`) for `*/*` of `package.env`, `/var/cache/ccache` |
 | `app-portage/portage-sccache` | emerge builds Rust under sccache: `/etc/portage/env/portage-sccache.conf` for `*/*` of `package.env`, none for `dev-lang/rust` and `dev-util/sccache`, the sandbox rule, `/var/cache/sccache`, `/var/tmp/portage/sccache` by tmpfiles |
-| `uconsole/system-base` | the system with no desktop: the kernel, the firmware, the battery, NetworkManager, DNS, logind, zram, the UCM, the caches of emerge |
+| `uconsole/system-base` | the system with no desktop: the kernel, the firmware, the battery, NetworkManager, DNS, zram, the UCM, the caches of emerge |
 | `uconsole/sway-desktop` | the desktop on `system-base`: sway and its pieces, greetd and ReGreet, Plymouth, homed, the keyring, PipeWire, drowse, the portals, Thunar, blueman; fonts, codecs and other programs are the choice of the user |
-| `app-config/sway` | `/etc/sway/config.d/40-uconsole-output.conf` (the panel), `50-uconsole.conf` (the session of systemd), `50-uconsole-backlight.conf`, `50-uconsole-bindings.conf` (the lid), `sway-session.target`, `/usr/bin/backlight` |
+| `app-config/sway` | `/etc/sway/config.d/40-uconsole-output.conf` (the panel), `50-uconsole.conf` (the session of systemd), `50-uconsole-backlight.conf`, `sway-session.target`, `/usr/bin/backlight` |
 | `app-config/*-sway` | a file of `/etc/sway/config.d/60-<program>.conf` each: swayidle (lock, the panel off), waybar, rofi (Super+d), swaync (Super+n), grim (Print), wireplumber (the keys of the volume), zyterm (the terminal, Super+Enter) |
 | `app-config/greeter` | `/etc/greetd/uconsole.toml`, `/etc/greetd/sway-config` (ReGreet in sway; power off after 10 min idle), `greetd.service.d` |
-| `app-config/logind` | `logind.conf.d/50-uconsole.conf`: the power key powers off; logind ignores the lid, the other keys and idle |
 | `app-config/*` | thunar (thunar-volman, autostart), NetworkManager (`.local`), resolved (mDNS resolve, `/etc/resolv.conf`), gnome-keyring (the SSH agent), Flatpak (Flathub), zram-generator (1.5 GiB) |
 | `app-config/google-chrome-disable-ech` | Chrome managed policy that disables ECH (`PDEPEND` on Chrome) |
 | `media-libs/uconsole-pi-ucm` | the UCM of the sound card uConsole |
