@@ -1,0 +1,17 @@
+{
+  "position": "top",
+  "height": 24,
+  "modules-left": ["clock"],
+  "modules-right": ["battery"],
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip": false
+  },
+  "battery": {
+    "interval": 15,
+    "format": "{capacity}%",
+    "format-charging": "{capacity}% charging",
+    "format-full": "{capacity}%",
+    "tooltip": false
+  }
+}

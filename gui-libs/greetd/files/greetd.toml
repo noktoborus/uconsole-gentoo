@@ -1,4 +1,4 @@
-# /etc/greetd/uconsole.toml: greetd runs the greeter as the user greetd
+# /etc/greetd/uconsole/greetd.toml: greetd runs the greeter as the user greetd
 # (acct-user/greetd, in the group video), on VT 1, where Plymouth shows
 # the boot; no getty there (greetd.service.d), so nothing clears it
 # between. The text logins are on tty2 and up. The greeter is ReGreet in
@@ -14,5 +14,5 @@
 vt = 1
 
 [default_session]
-command = "sway --config /etc/greetd/sway-config"
+command = "/usr/bin/sway --config /etc/greetd/uconsole/sway-config"
 user = "greetd"

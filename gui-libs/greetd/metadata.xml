@@ -10,6 +10,9 @@
 		for wayland based compositors. If you can run it from
 		your shell in a TTY, greetd can start it.
 	</longdescription>
+	<use>
+		<flag name="uconsole">Use Sway and ReGreet for the login screen</flag>
+	</use>
 	<upstream>
 		<remote-id type="sourcehut">~kennylevinsen/greetd</remote-id>
 	</upstream>

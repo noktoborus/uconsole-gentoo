@@ -82,7 +82,7 @@ LICENSE="GPL-3+"
 LICENSE+=" Apache-2.0 MIT Unicode-DFS-2016 Unlicense"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="selinux"
+IUSE="selinux +uconsole"
 
 DEPEND="
 	acct-user/greetd
@@ -92,7 +92,17 @@ DEPEND="
 RDEPEND="
 	${DEPEND}
 	selinux? ( sec-policy/selinux-xserver )
+	uconsole? (
+		!app-config/greeter
+		app-config/sway
+		gui-wm/sway
+		gui-apps/swayidle
+		gui-apps/waybar
+		sys-apps/dbus
+	)
 "
+# ReGreet depends on greetd.
+PDEPEND="uconsole? ( gui-apps/ReGreet[systemd] )"
 BDEPEND="app-text/scdoc"
 
 QA_FLAGS_IGNORED="usr/bin/.*greet.*"
@@ -116,6 +126,11 @@ src_install() {
 	doins config.toml
 
 	systemd_dounit greetd.service
+	if use uconsole; then
+		insinto /etc/greetd/uconsole
+		doins "${FILESDIR}"/{greetd.toml,regreet.toml,sway-config,waybar.jsonc,waybar.css}
+		systemd_install_serviced "${FILESDIR}"/greetd-service.conf greetd.service
+	fi
 
 	doman agreety.1 greetd.1 greetd.5 greetd-ipc.7
 
