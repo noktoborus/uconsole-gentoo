@@ -1,0 +1,72 @@
+# -*-eselect-*-  vim: ft=eselect
+
+DESCRIPTION="Select the ReGreet login screen theme"
+
+regreet_theme_config="${EROOT%/}/etc/greetd/uconsole/regreet.css"
+regreet_theme_import='^[[:blank:]]*@import[[:blank:]]+url\("regreet-(dark|light)\.css"\);[[:blank:]]*$'
+
+current_theme() {
+	sed -nE "/${regreet_theme_import}/s/.*regreet-(dark|light)\.css.*/\1/p" \
+		"${regreet_theme_config}"
+}
+
+describe_list() {
+	echo "List available ReGreet themes"
+}
+
+do_list() {
+	local current theme themes=()
+	current=$(current_theme) || die -q "Cannot read ${regreet_theme_config}"
+	for theme in dark light; do
+		if [[ ${theme} == "${current}" ]]; then
+			themes+=( "$(highlight_marker "${theme}")" )
+		else
+			themes+=( "${theme}" )
+		fi
+	done
+	write_list_start "Available ReGreet themes:"
+	write_numbered_list "${themes[@]}"
+}
+
+describe_show() {
+	echo "Show the selected ReGreet theme"
+}
+
+do_show() {
+	local current
+	current=$(current_theme) || die -q "Cannot read ${regreet_theme_config}"
+	write_list_start "Current ReGreet theme:"
+	case ${current} in
+		dark|light) write_kv_list_entry "${current}" "" ;;
+		*) write_kv_list_entry "(custom)" "" ;;
+	esac
+}
+
+describe_set() {
+	echo "Set the ReGreet theme for the next login screen"
+}
+
+describe_set_parameters() {
+	echo "<dark|light|1|2>"
+}
+
+do_set() {
+	[[ $# == 1 ]] || die -q "Specify one ReGreet theme"
+	local theme current
+	case $1 in
+		dark|1) theme=dark ;;
+		light|2) theme=light ;;
+		*) die -q "Unknown ReGreet theme: $1" ;;
+	esac
+	[[ ${EUID} == 0 ]] || die -q "Run set as root"
+	[[ -f ${regreet_theme_config} && ! -L ${regreet_theme_config} ]] \
+		|| die -q "Expected a regular file at ${regreet_theme_config}"
+	current=$(current_theme) || die -q "Cannot read ${regreet_theme_config}"
+	case ${current} in
+		dark|light) ;;
+		*) die -q "Expected one dark or light theme import in ${regreet_theme_config}" ;;
+	esac
+	[[ ${current} != "${theme}" ]] || return 0
+	sed -i -E "/${regreet_theme_import}/s/regreet-(dark|light)\.css/regreet-${theme}.css/" \
+		"${regreet_theme_config}" || die -q "Cannot update ${regreet_theme_config}"
+}

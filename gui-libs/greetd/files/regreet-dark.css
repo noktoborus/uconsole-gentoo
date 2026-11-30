@@ -1,0 +1,11 @@
+@import url("regreet-common.css");
+
+/* Dark metal and warm key legends. */
+@define-color uconsole_screen #211d19;
+@define-color uconsole_panel #302c26;
+@define-color uconsole_key #40362d;
+@define-color uconsole_input #251e17;
+@define-color uconsole_text #f4e9d4;
+@define-color uconsole_edge #847569;
+@define-color uconsole_accent #e4bf79;
+@define-color uconsole_accent_text #251e17;

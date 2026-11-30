@@ -1,0 +1,11 @@
+@import url("regreet-common.css");
+
+/* Silver metal, dark keys and a red accent from the face buttons. */
+@define-color uconsole_screen #989c98;
+@define-color uconsole_panel #d1d3d0;
+@define-color uconsole_key #dedfdd;
+@define-color uconsole_input #f2f3f1;
+@define-color uconsole_text #272a28;
+@define-color uconsole_edge #686e6a;
+@define-color uconsole_accent #8a343d;
+@define-color uconsole_accent_text #fff5f4;

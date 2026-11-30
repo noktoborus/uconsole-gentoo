@@ -26,3 +26,9 @@ package has build options for both CM4 and CM5.
 The `uconsole/sway-desktop` package installs the Sway desktop.
 Packages in `app-config` ship default settings for apps such as Sway,
 Waybar, and the ReGreet login screen.
+
+The login screen uses the dark uConsole panel colors by default.
+Run `eselect regreet-theme list` to see the themes and which one is active.
+Run `eselect regreet-theme set light` as root to choose the silver panel
+colors, or use `set dark` to switch back. The choice is saved in
+`/etc/greetd/uconsole/regreet.css` and takes effect the next time ReGreet starts.

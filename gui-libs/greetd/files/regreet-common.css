@@ -1,0 +1,59 @@
+window.background {
+    background-color: @uconsole_screen;
+    color: @uconsole_text;
+}
+
+overlay > frame.background {
+    background-color: @uconsole_panel;
+    color: @uconsole_text;
+    border: 1px solid @uconsole_edge;
+    border-radius: 8px;
+}
+
+button,
+entry {
+    background-image: none;
+    border: 1px solid @uconsole_edge;
+    border-radius: 5px;
+    color: @uconsole_text;
+}
+
+button {
+    background-color: @uconsole_key;
+}
+
+entry {
+    background-color: @uconsole_input;
+    caret-color: @uconsole_text;
+}
+
+combobox popover > contents {
+    background-color: @uconsole_input;
+    color: @uconsole_text;
+}
+
+button:hover {
+    background-color: @uconsole_panel;
+}
+
+button:checked,
+button.suggested-action,
+button.destructive-action:hover {
+    background-color: @uconsole_accent;
+    color: @uconsole_accent_text;
+}
+
+button.suggested-action:hover {
+    background-color: shade(@uconsole_accent, 0.9);
+}
+
+button:focus-visible,
+entry:focus-within {
+    outline: 2px solid @uconsole_accent;
+    outline-offset: -2px;
+}
+
+button:disabled,
+entry:disabled {
+    opacity: 0.55;
+}

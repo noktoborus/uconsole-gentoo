@@ -94,10 +94,10 @@ RDEPEND="
 	selinux? ( sec-policy/selinux-xserver )
 	uconsole? (
 		!app-config/greeter
+		app-admin/eselect
 		app-config/sway
 		gui-wm/sway
 		gui-apps/swayidle
-		gui-apps/waybar
 		sys-apps/dbus
 	)
 "
@@ -128,7 +128,10 @@ src_install() {
 	systemd_dounit greetd.service
 	if use uconsole; then
 		insinto /etc/greetd/uconsole
-		doins "${FILESDIR}"/{greetd.toml,regreet.toml,sway-config,waybar.jsonc,waybar.css}
+		doins "${FILESDIR}"/{greetd.toml,regreet.toml,regreet.css,sway-config}
+		doins "${FILESDIR}"/regreet-{common,dark,light}.css
+		insinto /usr/share/eselect/modules
+		doins "${FILESDIR}/regreet-theme.eselect"
 		systemd_install_serviced "${FILESDIR}"/greetd-service.conf greetd.service
 	fi
 

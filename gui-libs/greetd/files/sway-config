@@ -1,14 +1,13 @@
 # /etc/greetd/uconsole/sway-config: the Sway config for the login screen. ReGreet asks the
 # user, the password and the session (/usr/share/wayland-sessions); greetd
-# then starts the session of the user, and this sway exits. The panel
-# and the backlight as in the session, from /etc/sway/config.d.
+# then starts the session of the user, and this sway exits. The screen
+# and backlight use the settings from /etc/sway/config.d.
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 
 include /etc/sway/config.d/40-uconsole-output.conf
 include /etc/sway/config.d/50-uconsole-backlight.conf
 
-exec /usr/bin/waybar -c /etc/greetd/uconsole/waybar.jsonc -s /etc/greetd/uconsole/waybar.css
-exec "/usr/bin/regreet --config /etc/greetd/uconsole/regreet.toml; /usr/bin/swaymsg exit"
+exec "/usr/bin/regreet --config /etc/greetd/uconsole/regreet.toml --style /etc/greetd/uconsole/regreet.css; /usr/bin/swaymsg exit"
 
 # The screen is idle for logind (drowse sees it); after 10 minutes with no
 # one at it, power off.
