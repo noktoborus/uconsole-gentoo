@@ -1,0 +1,5 @@
+#!/bin/sh
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+exec dfu-util -w -d 1eaf:0003 -a 2 -D /usr/share/uconsole-zmk-keyboard/zmk.bin -R
