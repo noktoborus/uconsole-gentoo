@@ -6,8 +6,8 @@ EAPI=8
 DESCRIPTION="ZMK firmware for the stock ClockworkPi uConsole keyboard"
 HOMEPAGE="https://github.com/noktoborus/uconsole-zmk-keyboard"
 
-MY_COMMIT="9c48bbba2eaa759ade943bfdc77eb26c6a7ebf3d"
-FIRMWARE_TAG="firmware-2026.12.02.2"
+MY_COMMIT="0238561965bcd8e0964b5f8583e71a4870ae50cf"
+FIRMWARE_TAG="firmware-2026.12.02.4"
 SRC_URI="
 	${HOMEPAGE}/releases/download/${FIRMWARE_TAG}/zmk.bin -> ${P}.bin
 	${HOMEPAGE}/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz
@@ -34,7 +34,8 @@ src_install() {
 	dobin "${FILESDIR}/uconsole-keyboard-flash"
 	dodoc README.md
 	docinto guides
-	dodoc docs/*.md
+	docompress -x "/usr/share/doc/${PF}/guides"
+	dodoc docs/*.md docs/keymap.svg
 	if use sway-galax; then
 		insinto /etc/sway/config.d
 		doins "${FILESDIR}/60-uconsole-zmk-keyboard.conf"
