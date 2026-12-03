@@ -8,7 +8,7 @@ Suspend and resume on CM5 are a priority.
 
 ## Current status and kernel
 
-The current kernel is Linux 7.3.6. The `sys-kernel/uconsole-pi-kernel`
+The current kernel is Linux 7.3.7. The `sys-kernel/uconsole-pi-kernel`
 package has build options for both CM4 and CM5.
 
 - Suspend to RAM (`s2mem`) and resume have been tested on CM5 only.
