@@ -2,7 +2,6 @@
 # Do not edit by hand: run use-local-desc.py of the skill gentoo-overlay.
 app-emulation/FEX:fexconfig - Build the FEXConfig tool
 app-emulation/FEX:qt6 - Build FEXConfig using Qt 6
-app-emulation/FEX:thunks - Build thunk libraries
 dev-embedded/rpi-eeprom:pi4 - Install bootloader firmware for Raspberry Pi 4 (BCM2711)
 dev-embedded/rpi-eeprom:pi5 - Install bootloader firmware for Raspberry Pi 5 (BCM2712)
 dev-libs/date:only-c-locale - Build only the C locale

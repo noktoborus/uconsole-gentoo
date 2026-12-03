@@ -6,7 +6,6 @@
 </maintainer>
 <use>
   <flag name="fexconfig">Build the FEXConfig tool</flag>
-  <flag name="thunks">Build thunk libraries</flag>
   <flag name="qt6">Build FEXConfig using Qt 6</flag>
 </use>
 <upstream>

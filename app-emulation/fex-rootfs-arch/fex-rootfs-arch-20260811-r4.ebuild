@@ -1,8 +1,8 @@
 # The x86 Arch rootfs of FEX-Emu (rootfs.fex-emu.gg), an EroFS image, for
 # the FEX of Steam: an automount unit puts it read-only at
 # /usr/share/guestos/fex-mesa, the path fex-compat-tool of Valve looks at,
-# on the first access, and takes it off after 10 minutes of no use. A
-# preset enables the automount unit.
+# on the first access, and takes it off after 10 minutes of no use.
+# Installation enables the automount unless the mount unit is enabled.
 # The image has graphics_provider.json in its root and mesa with v3d and
 # broadcom (Vulkan) for x86_64 and i386. The version is the date of the
 # image.
@@ -50,7 +50,7 @@ src_unpack() {
 src_install() {
 	insinto /usr/share/fex-emu/RootFS
 	newins "${DISTDIR}/${P}.ero" ArchLinux.ero
-	keepdir /usr/share/guestos/fex-mesa
+	# systemd creates the mount point when the unit starts.
 	systemd_dounit "${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.mount' \
 		"${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.automount'
 	local systemd_dir
@@ -60,11 +60,19 @@ src_install() {
 }
 
 pkg_postinst() {
-	elog "A preset enables the automount unit for a new system (systemctl preset)."
-	elog "On this one, mount the rootfs for the FEX of Steam on demand:"
-	elog "    systemctl enable --now 'usr-share-guestos-fex\\x2dmesa.automount'"
-	elog "or at each boot, in place of it:"
-	elog "    systemctl enable --now 'usr-share-guestos-fex\\x2dmesa.mount'"
+	local mount_unit='usr-share-guestos-fex\x2dmesa.mount'
+	local automount_unit='usr-share-guestos-fex\x2dmesa.automount'
+
+	if ! systemctl --root="${EROOT}" --quiet is-enabled "${mount_unit}"; then
+		if [[ ${EROOT} == / && -d /run/systemd/system ]]; then
+			systemctl enable --now "${automount_unit}" ||
+				ewarn "Could not enable and start ${automount_unit}."
+		else
+			systemctl --root="${EROOT}" enable "${automount_unit}" ||
+				ewarn "Could not enable ${automount_unit} in ${EROOT}."
+		fi
+	fi
+
 	elog "The mesa of the image (26.1.6) has the drivers of the GPU of the"
 	elog "Raspberry Pi for x86_64 and i386: v3d (OpenGL) and broadcom (Vulkan)."
 	elog "A new image needs a remount: systemctl restart the unit."
