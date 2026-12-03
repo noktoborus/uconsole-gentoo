@@ -17,10 +17,10 @@ SLOT="0"
 KEYWORDS="arm64"
 IUSE="beta"
 
-# the tray: the GTK 2 appindicator of Valve needs these of the system
 RDEPEND="
 	app-arch/unzip
 	dev-libs/libdbusmenu[gtk]
+	media-libs/libva:0/2
 	net-misc/curl
 	sys-apps/coreutils
 	x11-libs/gtk+:2
