@@ -5,21 +5,21 @@ Date:   Wed Aug 21 13:31:16 2024 +0200
     unvendor drm-headers
 
 diff --git a/Source/Tools/LinuxEmulation/CMakeLists.txt b/Source/Tools/LinuxEmulation/CMakeLists.txt
-index 3076a31..6deb0e6 100644
 --- a/Source/Tools/LinuxEmulation/CMakeLists.txt
 +++ b/Source/Tools/LinuxEmulation/CMakeLists.txt
-@@ -72,5 +72,5 @@ target_include_directories(LinuxEmulation
+@@ -79,7 +79,7 @@
+ target_include_directories(LinuxEmulation PRIVATE
    ${CMAKE_BINARY_DIR}/generated
    ${CMAKE_CURRENT_SOURCE_DIR}/
 -  ${PROJECT_SOURCE_DIR}/External/drm-headers/include/)
 +)
  
- target_include_directories(LinuxEmulation
+ target_include_directories(LinuxEmulation INTERFACE
+   ${CMAKE_CURRENT_SOURCE_DIR}/)
 diff --git a/Source/Tools/LinuxEmulation/LinuxSyscalls/x32/Ioctl/drm.h b/Source/Tools/LinuxEmulation/LinuxSyscalls/x32/Ioctl/drm.h
-index efecf2c..cded3a0 100644
 --- a/Source/Tools/LinuxEmulation/LinuxSyscalls/x32/Ioctl/drm.h
 +++ b/Source/Tools/LinuxEmulation/LinuxSyscalls/x32/Ioctl/drm.h
-@@ -10,23 +10,23 @@ extern "C" {
+@@ -11,23 +11,23 @@
  // drm headers use a `__user` define that has an address_space attribute. This allows their tooling to see unsafe user-space accesses.
  // Define this to nothing so we don't need to modify those headers.
  #define __user
@@ -61,10 +61,9 @@ index efecf2c..cded3a0 100644
  #include <sys/ioctl.h>
  
 diff --git a/Source/Tools/LinuxEmulation/LinuxSyscalls/x64/Ioctl/drm.h b/Source/Tools/LinuxEmulation/LinuxSyscalls/x64/Ioctl/drm.h
-index ae8b0fa..ddb565f 100644
 --- a/Source/Tools/LinuxEmulation/LinuxSyscalls/x64/Ioctl/drm.h
 +++ b/Source/Tools/LinuxEmulation/LinuxSyscalls/x64/Ioctl/drm.h
-@@ -7,17 +7,17 @@
+@@ -8,17 +8,17 @@
  
  #include <cstdint>
  extern "C" {

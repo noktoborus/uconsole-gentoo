@@ -19,7 +19,7 @@ RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
 	>=dev-libs/glib-2.45.8:2
-	>=x11-libs/gtk+-3.3.8:3
+	>=gui-libs/gtk-4.0.0:4
 	>=x11-libs/cairo-1
 	>=sys-power/upower-0.99.8:=
 "

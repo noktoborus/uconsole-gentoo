@@ -26,7 +26,7 @@ IUSE="elogind systemd"
 REQUIRED_USE="?? ( elogind systemd )"
 
 DEPEND="
-	>=media-video/pipewire-0.3.62:=
+	>=media-video/pipewire-0.3.64:=
 	dev-libs/inih
 	dev-libs/wayland
 	media-libs/mesa
@@ -41,7 +41,8 @@ RDEPEND="
 	sys-apps/xdg-desktop-portal
 "
 BDEPEND="
-	>=dev-libs/wayland-protocols-1.24
+	>=dev-libs/wayland-protocols-1.37
+	dev-util/wayland-scanner
 	virtual/pkgconfig
 "
 

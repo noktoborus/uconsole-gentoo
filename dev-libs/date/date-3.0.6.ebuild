@@ -18,8 +18,6 @@ IUSE="only-c-locale test"
 # Needs network: bug #947759
 RESTRICT="!test? ( test ) test"
 
-PATCHES=( "${FILESDIR}"/${PN}-3.0.3_remove-failing-tests.patch )
-
 src_configure() {
 	local mycmakeargs=(
 		-DBUILD_TZ_LIB=ON

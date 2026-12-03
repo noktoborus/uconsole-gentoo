@@ -7,8 +7,8 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit python-r1 systemd
 
-# This commit promotes pieeprom-2026-11-16 to the BCM2712 default channel.
-MY_COMMIT="53859f6a77ca7ec8bfeeb99d1cfe4b66213d2604"
+# This commit promotes pieeprom-2026-12-02 to the BCM2712 default channel.
+MY_COMMIT="47a606a66c49b27ab0b2e0eeb94b83af7c2dfb0b"
 MY_P="${PN}-${MY_COMMIT}"
 MY_DEBIAN_VERSION="$(ver_cut 1-2)-1"
 DESCRIPTION="Updater for Raspberry Pi 4/5 bootloader and the VL805 USB controller"

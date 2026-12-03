@@ -26,11 +26,12 @@ DEPEND="
 	dev-libs/glib:2
 	dev-libs/gobject-introspection
 	>=dev-libs/granite-7.0.0:=
+	>=dev-libs/wayland-1.23.0
 	dev-libs/json-glib
 	dev-libs/libgee:0.8=
-	gui-libs/gtk4-layer-shell[introspection,vala]
-	gui-libs/gtk:4[introspection,wayland]
-	gui-libs/libadwaita
+	>=gui-libs/gtk4-layer-shell-1.0.4[introspection,vala]
+	>=gui-libs/gtk-4.16.13:4[introspection,wayland]
+	>=gui-libs/libadwaita-1.6.1
 	gui-libs/libhandy:1
 	pulseaudio? ( media-libs/libpulse )
 	sys-apps/dbus
@@ -46,6 +47,7 @@ BDEPEND="
 	$(vala_depend)
 	app-text/scdoc
 	dev-util/blueprint-compiler
+	dev-util/wayland-scanner
 "
 # https://bugs.gentoo.org/961696
 BDEPEND+=">=dev-build/meson-1.8.2"

@@ -1,20 +1,19 @@
 # systemctl-tui: a TUI of the services of systemd and of their logs:
-# start, stop, restart, the journal of a unit. Built from crates.io.
+# start, stop, restart, the journal of a unit. Built from the upstream release.
 
 EAPI=8
 
 CRATES="
-	systemctl-tui@0.7.0
 	addr2line@0.25.1
 	adler2@2.0.1
 	aho-corasick@1.1.4
 	allocator-api2@0.2.21
 	android_system_properties@0.1.5
 	anstream@1.0.0
+	anstyle@1.0.14
 	anstyle-parse@1.0.0
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
-	anstyle@1.0.14
 	anyhow@1.0.102
 	async-broadcast@0.7.2
 	async-recursion@1.1.1
@@ -32,8 +31,11 @@ CRATES="
 	bumpalo@3.20.2
 	bytemuck@1.25.0
 	bytes@1.11.1
+	cairo-rs@0.21.5
+	cairo-sys-rs@0.21.5
 	castaway@0.2.4
 	cc@1.2.57
+	cfg-expr@0.20.8
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
 	chrono@0.4.44
@@ -61,8 +63,8 @@ CRATES="
 	darling_macro@0.23.0
 	deltae@0.3.2
 	deranged@0.5.8
-	derive_more-impl@2.1.1
 	derive_more@2.1.1
+	derive_more-impl@2.1.1
 	dialoguer@0.12.0
 	digest@0.10.7
 	directories@6.0.0
@@ -77,10 +79,11 @@ CRATES="
 	equivalent@1.0.2
 	errno@0.3.14
 	euclid@0.22.14
-	event-listener-strategy@0.5.4
 	event-listener@5.4.1
+	event-listener-strategy@0.5.4
 	fancy-regex@0.11.0
 	fastrand@2.3.0
+	field-offset@0.3.6
 	filedescriptor@0.8.3
 	find-msvc-tools@0.1.9
 	finl_unicode@1.4.0
@@ -88,6 +91,7 @@ CRATES="
 	fnv@1.0.7
 	foldhash@0.1.5
 	foldhash@0.2.0
+	futures@0.3.32
 	futures-channel@0.3.32
 	futures-core@0.3.32
 	futures-executor@0.3.32
@@ -97,19 +101,35 @@ CRATES="
 	futures-sink@0.3.32
 	futures-task@0.3.32
 	futures-util@0.3.32
-	futures@0.3.32
 	fuzzy-matcher@0.3.7
+	gdk-pixbuf@0.21.5
+	gdk-pixbuf-sys@0.21.5
+	gdk4@0.10.3
+	gdk4-sys@0.10.3
 	generic-array@0.14.7
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.2
 	gimli@0.32.3
+	gio@0.21.5
+	gio-sys@0.21.5
+	glib@0.21.5
+	glib-macros@0.21.5
+	glib-sys@0.21.5
+	gobject-sys@0.21.5
+	graphene-rs@0.21.5
+	graphene-sys@0.21.5
+	gsk4@0.10.3
+	gsk4-sys@0.10.3
+	gtk4@0.10.3
+	gtk4-macros@0.10.3
+	gtk4-sys@0.10.3
 	hashbrown@0.15.5
 	hashbrown@0.16.1
 	heck@0.5.0
 	hex@0.4.3
-	iana-time-zone-haiku@0.1.2
 	iana-time-zone@0.1.65
+	iana-time-zone-haiku@0.1.2
 	id-arena@2.3.0
 	ident_case@1.0.1
 	indexmap@2.13.0
@@ -156,6 +176,8 @@ CRATES="
 	option-ext@0.2.0
 	ordered-float@4.6.0
 	ordered-stream@0.2.0
+	pango@0.21.5
+	pango-sys@0.21.5
 	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
@@ -169,6 +191,7 @@ CRATES="
 	phf_macros@0.11.3
 	phf_shared@0.11.3
 	pin-project-lite@0.2.17
+	pkg-config@0.3.33
 	portable-atomic@1.13.1
 	powerfmt@0.2.0
 	prettyplease@0.2.37
@@ -179,17 +202,17 @@ CRATES="
 	r-efi@6.0.0
 	rand@0.8.5
 	rand_core@0.6.4
+	ratatui@0.30.0
 	ratatui-core@0.1.0
 	ratatui-crossterm@0.1.0
 	ratatui-macros@0.7.0
 	ratatui-termwiz@0.1.0
 	ratatui-widgets@0.3.0
-	ratatui@0.30.0
 	redox_syscall@0.5.18
 	redox_users@0.5.2
+	regex@1.12.3
 	regex-automata@0.4.14
 	regex-syntax@0.8.10
-	regex@1.12.3
 	rustc-demangle@0.1.27
 	rustc_version@0.4.1
 	rustix@1.1.4
@@ -202,14 +225,15 @@ CRATES="
 	serde_derive@1.0.228
 	serde_json@1.0.149
 	serde_repr@0.1.20
+	serde_spanned@1.1.1
 	sha2@0.10.9
 	sharded-slab@0.1.7
 	shell-words@1.1.1
 	shlex@1.3.0
-	signal-hook-mio@0.2.5
-	signal-hook-registry@1.4.8
 	signal-hook@0.3.18
 	signal-hook@0.4.3
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
 	similar@2.7.0
 	siphasher@1.0.2
 	slab@0.4.12
@@ -221,32 +245,36 @@ CRATES="
 	strum_macros@0.27.2
 	syn@1.0.109
 	syn@2.0.117
+	system-deps@7.0.8
+	target-lexicon@0.13.5
 	tempfile@3.27.0
 	terminal-light@1.8.0
 	terminal_size@0.4.4
 	terminfo@0.9.0
 	termios@0.3.3
 	termwiz@0.23.3
-	thiserror-impl@1.0.69
-	thiserror-impl@2.0.18
 	thiserror@1.0.69
 	thiserror@2.0.18
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.18
 	thread_local@1.1.9
+	time@0.3.47
 	time-core@0.1.8
 	time-macros@0.2.27
-	time@0.3.47
+	tokio@1.50.0
 	tokio-macros@2.6.1
 	tokio-util@0.7.18
-	tokio@1.50.0
-	toml_datetime@1.1.0+spec-1.1.0
+	toml@1.1.3+spec-1.1.0
+	toml_datetime@1.1.1+spec-1.1.0
 	toml_edit@0.25.8+spec-1.1.0
-	toml_parser@1.1.0+spec-1.1.0
+	toml_parser@1.1.2+spec-1.1.0
+	toml_writer@1.1.2+spec-1.1.0
+	tracing@0.1.44
 	tracing-appender@0.2.4
 	tracing-attributes@0.1.31
 	tracing-core@0.1.36
 	tracing-log@0.2.0
 	tracing-subscriber@0.3.23
-	tracing@0.1.44
 	tui-input@0.15.0
 	tui-logger@0.18.1
 	typenum@1.19.0
@@ -261,27 +289,28 @@ CRATES="
 	utf8parse@0.2.2
 	uuid@1.22.0
 	valuable@0.1.1
+	version-compare@0.2.1
 	version_check@0.9.5
 	vtparse@0.6.2
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.2+wasi-0.2.9
 	wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06
-	wasm-bindgen-macro-support@0.2.114
-	wasm-bindgen-macro@0.2.114
-	wasm-bindgen-shared@0.2.114
 	wasm-bindgen@0.2.114
+	wasm-bindgen-macro@0.2.114
+	wasm-bindgen-macro-support@0.2.114
+	wasm-bindgen-shared@0.2.114
 	wasm-encoder@0.244.0
 	wasm-metadata@0.244.0
 	wasmparser@0.244.0
 	wezterm-bidi@0.2.3
 	wezterm-blob-leases@0.1.1
 	wezterm-color-types@0.3.0
-	wezterm-dynamic-derive@0.1.1
 	wezterm-dynamic@0.2.1
+	wezterm-dynamic-derive@0.1.1
 	wezterm-input-types@0.1.0
+	winapi@0.3.9
 	winapi-i686-pc-windows-gnu@0.4.0
 	winapi-x86_64-pc-windows-gnu@0.4.0
-	winapi@0.3.9
 	windows-core@0.62.2
 	windows-implement@0.60.2
 	windows-interface@0.59.3
@@ -301,10 +330,10 @@ CRATES="
 	windows_x86_64_msvc@0.52.6
 	winnow@0.7.15
 	winnow@1.0.0
-	wit-bindgen-core@0.51.0
-	wit-bindgen-rust-macro@0.51.0
-	wit-bindgen-rust@0.51.0
 	wit-bindgen@0.51.0
+	wit-bindgen-core@0.51.0
+	wit-bindgen-rust@0.51.0
+	wit-bindgen-rust-macro@0.51.0
 	wit-component@0.244.0
 	wit-parser@0.244.0
 	xterm-query@0.5.2
@@ -321,7 +350,9 @@ inherit cargo
 
 DESCRIPTION="A simple TUI for interacting with systemd services and their logs"
 HOMEPAGE="https://github.com/rgwood/systemctl-tui"
-SRC_URI="${CARGO_CRATE_URIS}"
+SRC_URI="https://github.com/rgwood/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
+"
 
 LICENSE="MIT"
 # the crates
@@ -334,6 +365,6 @@ RDEPEND="sys-apps/systemd"
 QA_FLAGS_IGNORED="usr/bin/${PN}"
 
 src_install() {
-	cargo_src_install
+	cargo_src_install --locked --path crates/systemctl-tui
 	dodoc README.md
 }
