@@ -1,5 +1,8 @@
 # Switch Chinese Wi-Fi 6 AX3000 modules from storage mode to Wi-Fi mode.
-ACTION=="add", SUBSYSTEM=="scsi", ENV{DEVTYPE}=="scsi_device", \
-  ATTR{type}=="0", ATTR{vendor}=="LGX", ATTR{model}=="WIFI6", \
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", \
   SUBSYSTEMS=="usb", ATTRS{idVendor}=="1111", ATTRS{idProduct}=="1111", \
-  RUN+="/usr/sbin/usb_modeswitch -v 1111 -p 1111 -b $attr{busnum} -g $attr{devnum} -M 555342431010ecd800000000000010fd0000000000000000000000000000f2"
+  ENV{.UCONSOLE_AX3000_USB}="1"
+
+ENV{.UCONSOLE_AX3000_USB}=="1", SUBSYSTEMS=="scsi", \
+  ATTRS{type}=="0", ATTRS{vendor}=="LGX", ATTRS{model}=="WIFI6", \
+  RUN+="/usr/bin/sg_raw --readonly --cmdset=1 --timeout=5 $devnode fd 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f2"

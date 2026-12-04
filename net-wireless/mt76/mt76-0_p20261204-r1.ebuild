@@ -10,15 +10,17 @@ S="${WORKDIR}/mt76-${MY_COMMIT}"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="~arm64"
+KEYWORDS="arm64"
 
+DEPEND+=" virtual/udev"
 RDEPEND+="
-	sys-apps/usb_modeswitch
-	sys-kernel/linux-firmware
+	sys-apps/sg3_utils
+	>=sys-kernel/linux-firmware-20260309[redistributable]
 	virtual/udev
 "
 
-CONFIG_CHECK="USB MAC80211 DEBUG_FS"
+CONFIG_CHECK="USB MAC80211 DEBUG_FS FW_LOADER LEDS_CLASS PAGE_POOL ~USB_STORAGE"
+WARNING_USB_STORAGE="The AX3000 mode switch rule needs USB storage support"
 MODULES_KERNEL_MIN=7.0
 
 pkg_setup() {
