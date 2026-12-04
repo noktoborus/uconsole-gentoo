@@ -120,6 +120,8 @@ src_install() {
 		read -r platform defconfig image dtbs cpu <<< "${k}"
 		b=${WORKDIR}/build-${platform}
 		kv=$(<"${b}/include/config/kernel.release")
+		[[ ${kv} == *-uconsole-"${platform}" ]] ||
+			die "${platform}: unexpected kernel release ${kv}"
 		kdir=/usr/src/linux-${kv}
 
 		# /boot: the kernel under the name the firmware looks for, the

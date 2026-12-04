@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [cm4, cm5, cm5-16k]
+        variant: [cm4, cm5]
     env:
       VARIANT: ${{ matrix.variant }}
       VERSION: ${{ needs.changes.outputs.version }}
@@ -131,7 +131,7 @@ jobs:
           fi
 
           files=()
-          for variant in cm4 cm5 cm5-16k; do
+          for variant in cm4 cm5; do
             for kind in kernel kernel-devel; do
               file="archives/$kind-$variant-$VERSION.tar.xz"
               test -s "$file"

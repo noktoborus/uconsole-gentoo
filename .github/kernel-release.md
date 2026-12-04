@@ -1,21 +1,42 @@
 ## Hardware testing
 
 Only the **CM5 kernel with 4 KiB pages** was tested on hardware. The CM4
-and CM5 16 KiB archives are untested on hardware.
+and CM5 16 KiB kernels are untested on hardware.
 
 The kernel includes patches for suspend to RAM and resume on CM5.
 Suspend also needs Trusted Firmware-A with system suspend support.
-The RTC wakes the CM5 every five seconds to check the AXP228 power
-button. The kernel looks up the AXP228 on the I²C bus before suspend
+On the uConsole CM5, install `sys-boot/rpi-trusted-firmware-a[cm5]`
+and set `armstub=bl31-cm5.bin` under `[pi5]` in `/boot/config.txt`.
+By default, the RTC wakes the CM5 every five seconds to check the AXP228
+power button. The kernel looks up the AXP228 on the I²C bus before suspend
 and checks that it has a register map and an IRQ. During polling it
 reads the button status over I²C. A read error stops polling and lets
 the system resume.
 
+## Archives and boot
+
+The CM4 and CM5 each have a kernel archive and a separate
+`kernel-devel` archive. The CM5 kernel archive includes both
+`kernel_2712.img` (4 KiB) and `kernel_2712_16k.img` (16 KiB),
+their own modules, and shared DTBs and overlays.
+
+The CM5 `kernel-devel` archive includes both build trees. Its
+`/usr/src/linux` link points to the 4 KiB tree. Use
+`/lib/modules/<kernelrelease>/build` to build an external module
+for a specific kernel.
+
+`sys-boot/uconsole-pi-firmware` supplies the boot configuration.
+With its stock configuration, CM5 boots 4 KiB by default.
+`sudo reboot '0 tryboot'` selects 16 KiB for one boot.
+
 ## Battery monitoring and shutdown
 
+The AXP22x has been observed to stop responding on I²C with the
+HackerGadgets 21700 battery module.
+
 The separate kernel module reads battery voltage, charge current, and
-discharge current from the AXP22x. If all three reads return
-`-ENXIO`, the PMIC has stopped answering on I²C. With the default
+discharge current from the AXP22x. It counts a sample as a bus failure
+when all three reads return `-ENXIO`. With the default
 overlay, the module marks battery readings unavailable after 60 seconds
 of consecutive failed samples. After 180 seconds from the first failure,
 it asks the kernel to shut down. A good sample resets the timer.
@@ -52,8 +73,9 @@ in `logind.conf` controls the default action for `KEY_SLEEP`.
 
 The PEK device also exposes `startup` and `shutdown` sysfs attributes.
 On the AXP228, `startup` sets the hold time to power on (128, 1000,
-2000 or 3000 ms). `shutdown` changes the hardware cut-off time while
-the system is running. The device tree sets the cut-off again on boot.
+2000 or 3000 ms). When hardware cut-off is enabled, `shutdown` changes
+its timeout while the system is running. The device tree sets the
+cut-off again on boot.
 
 ### Change the CM5 overlay
 

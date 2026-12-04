@@ -5,10 +5,16 @@ phase=$1
 variant=${VARIANT:?}
 version=${VERSION-}
 case "$variant" in
-	cm4) flags='cm4 -cm5 -cm5-16k'; image=kernel8.img ;;
-	cm5) flags='-cm4 cm5 -cm5-16k'; image=kernel_2712.img ;;
-	# The ebuild takes the CM5 device trees from the 4 KiB build.
-	cm5-16k) flags='-cm4 cm5 cm5-16k'; image=kernel_2712_16k.img ;;
+	cm4)
+		flags='cm4 -cm5 -cm5-16k'
+		platforms=(cm4)
+		images=(boot/kernel8.img)
+		;;
+	cm5)
+		flags='-cm4 cm5 cm5-16k'
+		platforms=(cm5 cm5-16k)
+		images=(boot/kernel_2712.img boot/kernel_2712_16k.img)
+		;;
 	*) exit 2 ;;
 esac
 
@@ -62,9 +68,15 @@ esac
 
 build=$PORTAGE_TMPDIR/portage/sys-kernel/$package
 stage=$build/image
-release=$(<"$build/work/build-$variant/include/config/kernel.release")
-modules=lib/modules/$release
-source=usr/src/linux-$release
+releases=()
+modules=()
+sources=()
+for platform in "${platforms[@]}"; do
+	release=$(<"$build/work/build-$platform/include/config/kernel.release")
+	releases+=("$release")
+	modules+=("lib/modules/$release")
+	sources+=("usr/src/linux-$release")
+done
 
 cd "$stage"
 export XZ_OPT=-T2
@@ -73,22 +85,28 @@ devel_archive=/archives/kernel-devel-$variant-$version.tar.xz
 
 case "$phase" in
 	pack-kernel)
-		test -s "boot/$image"
-		test -d "$modules/kernel"
-		test "$(readlink "$modules/build")" = "../../../$source"
+		for image in "${images[@]}"; do
+			test -s "$image"
+		done
+		for i in "${!modules[@]}"; do
+			test -d "${modules[i]}/kernel"
+			test "$(readlink "${modules[i]}/build")" = "../../../${sources[i]}"
+		done
 		devices=(boot/*.dtb)
 		test -s "${devices[0]}"
 		overlays=(boot/overlays/*.dtbo)
 		test -s "${overlays[0]}"
 		tar --owner=0 --group=0 -cJf "$kernel_archive" \
-			"boot/$image" "${devices[@]}" boot/overlays "$modules" usr/lib/modules-load.d/ntsync.conf
+			"${images[@]}" "${devices[@]}" boot/overlays "${modules[@]}" usr/lib/modules-load.d/ntsync.conf
 		exit
 		;;
 	pack-devel)
-		test -s "$source/.config"
-		test -s "$source/Module.symvers"
-		ln -sfn "linux-$release" usr/src/linux
-		tar --owner=0 --group=0 -cJf "$devel_archive" "$source" usr/src/linux
+		for source in "${sources[@]}"; do
+			test -s "$source/.config"
+			test -s "$source/Module.symvers"
+		done
+		test "$(readlink usr/src/linux)" = "${sources[0]#usr/src/}"
+		tar --owner=0 --group=0 -cJf "$devel_archive" "${sources[@]}" usr/src/linux
 		exit
 		;;
 esac
@@ -97,7 +115,7 @@ check=$(mktemp -d)
 trap 'rm -rf -- "$check"' EXIT
 tar -xf "$kernel_archive" -C "$check"
 tar -xf "$devel_archive" -C "$check"
-test "$check/$modules/build" -ef "$check/usr/src/linux"
+test "$check/${sources[0]}" -ef "$check/usr/src/linux"
 
 mkdir "$check/probe"
 cat > "$check/probe/Makefile" <<'MAKE'
@@ -108,6 +126,12 @@ cat > "$check/probe/probe.c" <<'C'
 
 MODULE_LICENSE("GPL");
 C
-make -C "$check/usr/src/linux" ARCH=arm64 M="$check/probe" modules
-vermagic=$(modinfo -F vermagic "$check/probe/probe.ko")
-test "${vermagic%% *}" = "$release"
+for i in "${!releases[@]}"; do
+	tree="$check/${modules[i]}/build"
+	test "$tree" -ef "$check/${sources[i]}"
+	probe="$check/probe-${platforms[i]}"
+	cp -r "$check/probe" "$probe"
+	make -C "$tree" ARCH=arm64 M="$probe" modules
+	vermagic=$(modinfo -F vermagic "$probe/probe.ko")
+	test "${vermagic%% *}" = "${releases[i]}"
+done

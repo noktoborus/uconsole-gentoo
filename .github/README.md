@@ -12,12 +12,18 @@ Release. A later build of the same version leaves the published release
 intact. For a manual release, push a tag with that name to build the
 exact ebuild. The tag uses the full version, including any revision.
 
-Each release has two archives per variant (`cm4`, `cm5`, `cm5-16k`).
+Each release has two archives for CM4 and two for CM5. The CM5 pair
+contains both the 4 KiB and 16 KiB kernels.
 
-- `kernel-<variant>-<version>.tar.xz` has the boot image, DTBs, overlays,
-  and matching modules.
-- `kernel-devel-<variant>-<version>.tar.xz` has the prepared build tree
-  under `usr/src/linux-<kernelrelease>/` and the `usr/src/linux` link.
-  The matching modules directory links to that build tree.
+- `kernel-<board>-<version>.tar.xz` has the boot images, DTBs, overlays,
+  and matching modules. Both CM5 kernels share the DTBs and overlays.
+- `kernel-devel-<board>-<version>.tar.xz` has a prepared build tree
+  under `usr/src/linux-<kernelrelease>/` for each kernel. In the CM5
+  archive, `usr/src/linux` points to the 4 KiB tree.
+
+The kernel release ends in `-uconsole-cm4`, `-uconsole-cm5`, or
+`-uconsole-cm5-16k`. Each release has its own `lib/modules/<kernelrelease>/`
+directory and its own build tree. With several kernels installed, use
+`/lib/modules/<kernelrelease>/build` to build a module for a specific kernel.
 
 The boot files use the configuration from `sys-boot/uconsole-pi-firmware`.
