@@ -6,9 +6,11 @@
 
 The GitHub Actions workflow checks every push. A branch push builds the
 newest kernel ebuild if the push changes `sys-kernel/uconsole-pi-kernel/`.
-Push a tag named `uconsole-pi-kernel-<version>` to build that exact ebuild
-and publish its archives in a GitHub Release. Include the ebuild revision
-in the tag when the ebuild has one.
+After a successful build on the default branch, the workflow creates the
+tag `uconsole-pi-kernel-<version>` and publishes the archives in a GitHub
+Release. A later build of the same version leaves the published release
+intact. For a manual release, push a tag with that name to build the
+exact ebuild. The tag uses the full version, including any revision.
 
 Each release has two archives per variant (`cm4`, `cm5`, `cm5-16k`).
 

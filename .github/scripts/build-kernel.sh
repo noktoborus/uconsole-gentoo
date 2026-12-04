@@ -43,6 +43,10 @@ package=uconsole-pi-kernel-$version
 test -f "$package.ebuild"
 
 case "$phase" in
+	version)
+		printf '%s\n' "$version"
+		exit
+		;;
 	prepare)
 		emerge --oneshot --onlydeps --onlydeps-with-rdeps=n --with-bdeps=y "=sys-kernel/$package::uconsole"
 		ebuild "$PWD/$package.ebuild" clean configure

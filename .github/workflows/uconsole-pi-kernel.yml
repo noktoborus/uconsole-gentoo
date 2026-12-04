@@ -48,6 +48,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.build == 'true'
     runs-on: ubuntu-24.04-arm
+    outputs:
+      version: ${{ steps.prepare.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +62,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Prepare kernel
+        id: prepare
         shell: bash
         run: |
           mkdir -p archives
@@ -69,6 +72,8 @@ jobs:
           docker run --detach --rm --name uconsole-kernel --volumes-from "$tree:ro" \
             -e VARIANT -e VERSION -v "$PWD:/overlay:ro" -v "$PWD/archives:/archives" \
             gentoo/stage3:arm64-openrc sleep infinity
+          version=$(docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh version)
+          printf 'version=%s\n' "$version" >> "$GITHUB_OUTPUT"
           docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh prepare
       - name: Build kernel and modules
         run: docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh build
@@ -94,7 +99,8 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/uconsole-pi-kernel-')
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/uconsole-pi-kernel-')
+    concurrency: uconsole-pi-kernel-release-${{ needs.build.outputs.version }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -111,17 +117,40 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          version=${GITHUB_REF_NAME#uconsole-pi-kernel-}
+          [[ "$VERSION" =~ ^[0-9][a-z0-9._-]*$ ]]
+          tag="uconsole-pi-kernel-$VERSION"
+          if draft=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == true ]]; then
+              echo "A draft release already exists for $tag." >&2
+              exit 1
+            fi
+            echo "$tag is already published."
+            exit 0
+          fi
+
           files=()
           for variant in cm4 cm5 cm5-16k; do
             for kind in kernel kernel-devel; do
-              file="archives/$kind-$variant-$version.tar.xz"
+              file="archives/$kind-$variant-$VERSION.tar.xz"
               test -s "$file"
               files+=("$file")
             done
           done
-          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+
+          commit=$(git rev-parse HEAD)
+          refs=$(git ls-remote --tags origin "refs/tags/$tag" "refs/tags/$tag^{}")
+          target=$(awk '$2 ~ /\^\{\}$/ { peeled = $1; next }
+                        { direct = $1 } END { print (peeled ? peeled : direct) }' <<< "$refs")
+          if [[ -z "$target" && "$GITHUB_REF" == refs/heads/* ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$commit" --silent
+          elif [[ "$target" != "$commit" ]]; then
+            echo "Tag $tag must point to the built commit $commit." >&2
+            exit 1
+          fi
+
+          gh release create "$tag" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
-            --title "uConsole kernel $version" \
+            --title "uConsole kernel $VERSION" \
             --notes-file .github/kernel-release.md
