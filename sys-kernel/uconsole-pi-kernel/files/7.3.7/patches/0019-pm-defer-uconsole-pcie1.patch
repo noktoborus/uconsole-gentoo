@@ -1,5 +1,11 @@
 Subject: PM: Defer uConsole NVMe PCIe resume during button polling
 
+The RTC wakes the CM5 to poll the AXP228 power button. Without PCIe1
+deferral, the red LED on the HackerGadgets 21700 battery/NVMe board
+flickers during these intermediate wakes. The NVMe SMART Power Cycles
+counter rose by four in one suspend session without deferral and by
+one with deferral. Read the counter with smartctl -a /dev/nvme0n1.
+
 Drop the node reference after the first scan. Keep the devices on the
 deferred list until final resume, including when a later suspend fails.
 
