@@ -8,7 +8,7 @@
 	<use>
 		<flag name="cm5">Build the kernel of the Raspberry Pi CM5 (bcm2712_defconfig, kernel_2712.img)</flag>
 		<flag name="cm4">Build the kernel of the Raspberry Pi CM4 (bcm2711_defconfig, kernel8.img)</flag>
-		<flag name="cm5-16k">Also build the kernel of the CM5 with 16K pages, kernel_2712_16k.img, beside the kernel with 4K pages</flag>
+		<flag name="cm5-16k">Build kernel_2712_16k.img with 16 KiB pages alongside the 4 KiB CM5 kernel. Both use the same device trees and overlays</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">raspberrypi/linux</remote-id>
