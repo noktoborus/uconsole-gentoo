@@ -1,0 +1,110 @@
+name: uConsole kernel
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-24.04
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: check
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/uconsole-pi-kernel-*)
+              echo "version=${GITHUB_REF#refs/tags/uconsole-pi-kernel-}" >> "$GITHUB_OUTPUT"
+              echo 'build=true' >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+            refs/heads/*) ;;
+            *) exit 0 ;;
+          esac
+
+          if [[ "$BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+            first=$(jq -r '.commits[0].id // empty' "$GITHUB_EVENT_PATH")
+            [[ -n "$first" ]] || exit 0
+            BEFORE=$(git rev-parse --verify "$first^" 2>/dev/null || git mktree </dev/null)
+          elif ! git cat-file -e "$BEFORE^{commit}"; then
+            git fetch --no-tags origin "$BEFORE"
+          fi
+
+          changed=$(git diff --name-only --no-renames "$BEFORE" HEAD -- sys-kernel/uconsole-pi-kernel/)
+          if [[ -n "$changed" ]]; then
+            echo 'build=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [cm4, cm5, cm5-16k]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build and pack
+        shell: bash
+        env:
+          VARIANT: ${{ matrix.variant }}
+          VERSION: ${{ needs.changes.outputs.version }}
+        run: |
+          mkdir -p archives
+          # The snapshot is amd64. Only its files are used.
+          tree=$(docker create --platform linux/amd64 -v /var/db/repos/gentoo gentoo/portage:latest /bin/true)
+          trap 'docker rm -v "$tree" >/dev/null' EXIT
+          docker run --rm --volumes-from "$tree:ro" \
+            -v "$PWD:/overlay:ro" -v "$PWD/archives:/archives" \
+            gentoo/stage3:arm64-openrc /bin/bash \
+            /overlay/.github/scripts/build-kernel.sh "$VARIANT" "$VERSION"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: uconsole-pi-kernel-${{ matrix.variant }}
+          path: archives/*.tar.xz
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/uconsole-pi-kernel-')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: uconsole-pi-kernel-*
+          merge-multiple: true
+          path: archives
+      - name: Publish kernel archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#uconsole-pi-kernel-}
+          files=()
+          for variant in cm4 cm5 cm5-16k; do
+            for kind in kernel kernel-devel; do
+              file="archives/$kind-$variant-$version.tar.xz"
+              test -s "$file"
+              files+=("$file")
+            done
+          done
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
+            --title "uConsole kernel $version" \
+            --notes "Kernel and external module build archives for CM4, CM5 and CM5 with 16 KiB pages."
