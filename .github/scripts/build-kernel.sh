@@ -1,8 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
-variant=$1
-version=$2
+phase=$1
+variant=${VARIANT:?}
+version=${VERSION-}
 case "$variant" in
 	cm4) flags='cm4 -cm5 -cm5-16k'; image=kernel8.img ;;
 	cm5) flags='-cm4 cm5 -cm5-16k'; image=kernel_2712.img ;;
@@ -41,8 +42,19 @@ fi
 package=uconsole-pi-kernel-$version
 test -f "$package.ebuild"
 
-emerge --oneshot --onlydeps --onlydeps-with-rdeps=n --with-bdeps=y "=sys-kernel/$package::uconsole"
-ebuild "$PWD/$package.ebuild" clean install
+case "$phase" in
+	prepare)
+		emerge --oneshot --onlydeps --onlydeps-with-rdeps=n --with-bdeps=y "=sys-kernel/$package::uconsole"
+		ebuild "$PWD/$package.ebuild" clean configure
+		exit
+		;;
+	build)
+		ebuild "$PWD/$package.ebuild" install
+		exit
+		;;
+	pack-kernel|pack-devel|verify) ;;
+	*) exit 2 ;;
+esac
 
 build=$PORTAGE_TMPDIR/portage/sys-kernel/$package
 stage=$build/image
@@ -50,24 +62,32 @@ release=$(<"$build/work/build-$variant/include/config/kernel.release")
 modules=lib/modules/$release
 source=usr/src/linux-$release
 
-test -s "$stage/boot/$image"
-test -s "$stage/$source/.config"
-test -s "$stage/$source/Module.symvers"
-test -d "$stage/$modules/kernel"
-test "$(readlink "$stage/$modules/build")" = "../../../$source"
-ln -sfn "linux-$release" "$stage/usr/src/linux"
-
 cd "$stage"
-devices=(boot/*.dtb)
-test -s "${devices[0]}"
-overlays=(boot/overlays/*.dtbo)
-test -s "${overlays[0]}"
 export XZ_OPT=-T2
 kernel_archive=/archives/kernel-$variant-$version.tar.xz
 devel_archive=/archives/kernel-devel-$variant-$version.tar.xz
-tar --owner=0 --group=0 -cJf "$kernel_archive" \
-	"boot/$image" "${devices[@]}" boot/overlays "$modules" usr/lib/modules-load.d/ntsync.conf
-tar --owner=0 --group=0 -cJf "$devel_archive" "$source" usr/src/linux
+
+case "$phase" in
+	pack-kernel)
+		test -s "boot/$image"
+		test -d "$modules/kernel"
+		test "$(readlink "$modules/build")" = "../../../$source"
+		devices=(boot/*.dtb)
+		test -s "${devices[0]}"
+		overlays=(boot/overlays/*.dtbo)
+		test -s "${overlays[0]}"
+		tar --owner=0 --group=0 -cJf "$kernel_archive" \
+			"boot/$image" "${devices[@]}" boot/overlays "$modules" usr/lib/modules-load.d/ntsync.conf
+		exit
+		;;
+	pack-devel)
+		test -s "$source/.config"
+		test -s "$source/Module.symvers"
+		ln -sfn "linux-$release" usr/src/linux
+		tar --owner=0 --group=0 -cJf "$devel_archive" "$source" usr/src/linux
+		exit
+		;;
+esac
 
 check=$(mktemp -d)
 trap 'rm -rf -- "$check"' EXIT

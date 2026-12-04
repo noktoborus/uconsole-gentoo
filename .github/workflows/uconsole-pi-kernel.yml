@@ -52,24 +52,38 @@ jobs:
       fail-fast: false
       matrix:
         variant: [cm4, cm5, cm5-16k]
+    env:
+      VARIANT: ${{ matrix.variant }}
+      VERSION: ${{ needs.changes.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build and pack
+      - name: Prepare kernel
         shell: bash
-        env:
-          VARIANT: ${{ matrix.variant }}
-          VERSION: ${{ needs.changes.outputs.version }}
         run: |
           mkdir -p archives
           # The snapshot is amd64. Only its files are used.
           tree=$(docker create --platform linux/amd64 -v /var/db/repos/gentoo gentoo/portage:latest /bin/true)
           trap 'docker rm -v "$tree" >/dev/null' EXIT
-          docker run --rm --volumes-from "$tree:ro" \
-            -v "$PWD:/overlay:ro" -v "$PWD/archives:/archives" \
-            gentoo/stage3:arm64-openrc /bin/bash \
-            /overlay/.github/scripts/build-kernel.sh "$VARIANT" "$VERSION"
+          docker run --detach --rm --name uconsole-kernel --volumes-from "$tree:ro" \
+            -e VARIANT -e VERSION -v "$PWD:/overlay:ro" -v "$PWD/archives:/archives" \
+            gentoo/stage3:arm64-openrc sleep infinity
+          docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh prepare
+      - name: Build kernel and modules
+        run: docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh build
+      - name: Pack kernel archive
+        run: docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh pack-kernel
+      - name: Pack kernel-devel archive
+        run: docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh pack-devel
+      - name: Verify archives
+        run: docker exec uconsole-kernel bash /overlay/.github/scripts/build-kernel.sh verify
+      - name: Remove build container
+        if: always()
+        run: |
+          if docker container inspect uconsole-kernel >/dev/null 2>&1; then
+            docker rm -f uconsole-kernel
+          fi
       - uses: actions/upload-artifact@v6
         with:
           name: uconsole-pi-kernel-${{ matrix.variant }}
@@ -85,6 +99,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
           pattern: uconsole-pi-kernel-*
@@ -107,4 +124,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" "${files[@]}" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false \
             --title "uConsole kernel $version" \
-            --notes "Kernel and external module build archives for CM4, CM5 and CM5 with 16 KiB pages."
+            --notes-file .github/kernel-release.md
