@@ -1,4 +1,5 @@
 # The board of the kernel and of the firmware of this repository.
 sys-kernel/uconsole-pi-kernel cm5
+sys-kernel/uconsole-pi-kernel-bin cm5 cm5-16k
 sys-boot/uconsole-pi-firmware cm5
 dev-embedded/rpi-eeprom pi5

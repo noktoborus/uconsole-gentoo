@@ -15,6 +15,6 @@ READ   RULE is binding. WHY is context, not negotiable. EX is literal.
 
 RULE kernel.files : each kernel release has its own patches and configs
 THEN keep the old release buildable while its ebuild is present
-RULE kernel.virtual : the kernel and its virtual use the same version
+RULE kernel.virtual : the kernel and virtual/dist-kernel use the same PV
 RULE profiles.flags : use.local.desc lists the local flags from metadata.xml
 RULE checks.portage : run package checks on a Gentoo system with its main tree

@@ -27,3 +27,17 @@ directory and its own build tree. With several kernels installed, use
 `/lib/modules/<kernelrelease>/build` to build a module for a specific kernel.
 
 The boot files use the configuration from `sys-boot/uconsole-pi-firmware`.
+
+### Install with Portage
+
+With a uConsole CM4 or CM5 profile selected, run
+`emerge --ask sys-kernel/uconsole-pi-kernel-bin`. The profile selects the
+board. The CM5 profile enables `cm5` and `cm5-16k` for the binary
+package, so it installs both page sizes from the same archives.
+`/usr/src/linux` points at the 4 KiB build tree.
+
+When switching from the source package, remove
+`sys-kernel/uconsole-pi-kernel` first and install the binary package
+before rebooting. Replace the source atom with the binary atom in any
+custom package set. Update `uconsole/system-base`, `virtual/dist-kernel`
+and `virtual/linux-sources` if installed so they can use the new provider.

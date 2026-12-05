@@ -32,6 +32,9 @@ sys-firmware/uconsole-zmk-keyboard:sway-galax - Install Sway bindings to disable
 sys-kernel/uconsole-pi-kernel:cm4 - Build the kernel of the Raspberry Pi CM4 (bcm2711_defconfig, kernel8.img)
 sys-kernel/uconsole-pi-kernel:cm5 - Build the kernel of the Raspberry Pi CM5 (bcm2712_defconfig, kernel_2712.img)
 sys-kernel/uconsole-pi-kernel:cm5-16k - Build kernel_2712_16k.img with 16 KiB pages alongside the 4 KiB CM5 kernel. Both use the same device trees and overlays
+sys-kernel/uconsole-pi-kernel-bin:cm4 - Install the CM4 kernel and its module build tree
+sys-kernel/uconsole-pi-kernel-bin:cm5 - Install the 4 KiB CM5 kernel and its module build tree
+sys-kernel/uconsole-pi-kernel-bin:cm5-16k - Install the 16 KiB CM5 kernel and its module build tree alongside the 4 KiB kernel
 sys-power/drowse:cm5-tuned - Install the profiles of sys-apps/tuned cm5-powersave and cm5-powersave-no-radio (a Raspberry Pi 5 or CM5 while idle) as profiles, not only as examples
 sys-power/drowse:sway - Install /etc/sway/config.d/80-idlehint.conf: a gui-apps/swayidle that sets the idle hint of the session of sway for logind, which drowse needs
 sys-power/drowse:waybar - Install the module of gui-apps/waybar and its style in /etc/xdg/waybar
