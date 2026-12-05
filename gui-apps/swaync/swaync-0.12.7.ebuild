@@ -18,7 +18,7 @@ S="${WORKDIR}/${MY_PN}-${PV}"
 
 LICENSE="GPL-3"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 IUSE="pulseaudio"
 
 DEPEND="

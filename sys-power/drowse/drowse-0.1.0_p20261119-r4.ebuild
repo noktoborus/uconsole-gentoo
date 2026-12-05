@@ -165,7 +165,7 @@ LICENSE="MIT"
 # the crates
 LICENSE+=" BSD LGPL-2.1+ MIT Unicode-3.0 ZLIB"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 IUSE="cm5-tuned sway waybar"
 
 DEPEND="sys-apps/systemd"

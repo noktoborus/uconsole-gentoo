@@ -358,7 +358,7 @@ LICENSE="MIT"
 # the crates
 LICENSE+=" Apache-2.0 MIT MPL-2.0 Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 
 RDEPEND="sys-apps/systemd"
 

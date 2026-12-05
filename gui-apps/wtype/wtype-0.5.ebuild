@@ -8,7 +8,7 @@ SRC_URI="https://github.com/atx/wtype/archive/refs/tags/v${PV}.tar.gz -> ${P}.ta
 
 LICENSE="MIT"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 
 RDEPEND="
 	dev-libs/wayland

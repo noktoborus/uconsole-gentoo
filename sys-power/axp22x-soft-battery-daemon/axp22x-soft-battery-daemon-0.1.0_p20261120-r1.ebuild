@@ -29,7 +29,7 @@ LICENSE="GPL-2"
 # the crates
 LICENSE+=" MIT"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 
 RDEPEND="sys-power/axp22x-soft-battery"
 

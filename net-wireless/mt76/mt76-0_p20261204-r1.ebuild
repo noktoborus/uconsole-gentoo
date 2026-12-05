@@ -10,7 +10,7 @@ S="${WORKDIR}/mt76-${MY_COMMIT}"
 
 LICENSE="BSD"
 SLOT="0"
-KEYWORDS="arm64"
+KEYWORDS="amd64 arm64"
 
 DEPEND+=" virtual/udev"
 RDEPEND+="
