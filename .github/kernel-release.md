@@ -31,8 +31,9 @@ With its stock configuration, CM5 boots 4 KiB by default.
 
 ## Battery monitoring and shutdown
 
-The AXP22x has been observed to stop responding on I²C with the
-HackerGadgets 21700 battery module.
+On a uConsole with a Raspberry Pi CM5 and a HackerGadgets 21700 battery
+board, the AXP228 was observed to stop responding on I²C while the CM5
+kept running. The cause of the I²C failure is still unknown.
 
 The separate kernel module reads battery voltage, charge current, and
 discharge current from the AXP22x. It counts a sample as a bus failure
