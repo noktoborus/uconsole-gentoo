@@ -51,8 +51,8 @@ src_install() {
 	insinto /usr/share/fex-emu/RootFS
 	newins "${DISTDIR}/${P}.ero" ArchLinux.ero
 	# systemd creates the mount point when the unit starts.
-	systemd_dounit "${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.mount' \
-		"${FILESDIR}"/'usr-share-guestos-fex\x2dmesa.automount'
+	systemd_newunit "${FILESDIR}/fex-mesa.mount" 'usr-share-guestos-fex\x2dmesa.mount'
+	systemd_newunit "${FILESDIR}/fex-mesa.automount" 'usr-share-guestos-fex\x2dmesa.automount'
 	local systemd_dir
 	systemd_dir=$(systemd_get_systempresetdir)
 	insinto "${systemd_dir#"${EPREFIX}"}"
