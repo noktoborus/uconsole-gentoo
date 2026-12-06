@@ -12,7 +12,7 @@ SLOT="0"
 KEYWORDS="arm64"
 
 RDEPEND="
-	virtual/dist-kernel::uconsole
+	virtual/dist-kernel
 	sys-boot/uconsole-pi-firmware
 	sys-kernel/linux-firmware
 	sys-firmware/bluez-firmware

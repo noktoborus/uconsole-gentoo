@@ -9,7 +9,7 @@ KEYWORDS="arm64"
 
 RDEPEND="
 	|| (
-		~sys-kernel/uconsole-pi-kernel-${PV}
 		~sys-kernel/uconsole-pi-kernel-bin-${PV}
+		~sys-kernel/uconsole-pi-kernel-${PV}
 	)
 "

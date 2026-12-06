@@ -11,7 +11,7 @@ IUSE="firmware"
 RDEPEND="
 	firmware? ( sys-kernel/linux-firmware )
 	|| (
-		sys-kernel/uconsole-pi-kernel
 		sys-kernel/uconsole-pi-kernel-bin
+		sys-kernel/uconsole-pi-kernel
 	)
 "
