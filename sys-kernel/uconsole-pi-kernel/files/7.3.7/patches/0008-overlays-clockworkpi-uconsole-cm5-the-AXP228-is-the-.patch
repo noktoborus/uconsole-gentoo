@@ -1,15 +1,28 @@
 From 1810671c215cb63e0a07632f2d680b1f2f04bf6c Mon Sep 17 00:00:00 2001
 From: Noktoborus <noktoborus@gmail.com>
 Date: Sun, 1 Nov 2026 10:13:18 +0000
-Subject: [PATCH] overlays: clockworkpi-uconsole-cm5: the AXP228 is the system
- power controller
+Subject: [PATCH] overlays: clockworkpi-uconsole: mark the PMIC as the system
+ power controller on CM4 and CM5
 
-The AXP228 powers the whole board off; with the property its power-off
-handler runs before the halt of the watchdog of the BCM2712.
+The AXP22x powers the whole board off. Mark it as the system power
+controller so its power-off handler runs before the Raspberry Pi
+watchdog on both modules.
 ---
+ arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts | 1 +
  arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts | 1 +
- 1 file changed, 1 insertion(+)
+ 2 files changed, 2 insertions(+)
 
+diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
+--- a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
++++ b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
+@@ -98,6 +98,7 @@
+ 				#interrupt-cells = <1>;
+ 				compatible = "x-powers,axp221";
+ 				reg = <0x34>; /* i2c address */
++				system-power-controller;
+ 				interrupt-parent = <&gpio>;
+ 				interrupts = <2 8>;  /* IRQ_TYPE_EDGE_FALLING */
+ 				irq-gpios = <&gpio 2 0>;
 diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
 index 09a9df9b4ec..d8f1ad36f7e 100644
 --- a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
