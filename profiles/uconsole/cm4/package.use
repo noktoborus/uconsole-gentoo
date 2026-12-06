@@ -3,3 +3,5 @@ sys-kernel/uconsole-pi-kernel cm4
 sys-kernel/uconsole-pi-kernel-bin cm4
 sys-boot/uconsole-pi-firmware cm4
 dev-embedded/rpi-eeprom pi4
+
+app-misc/actkbd uconsole

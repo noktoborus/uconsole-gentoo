@@ -1,0 +1,9 @@
+[Unit]
+Description=uConsole display brightness keys
+BindsTo=dev-input-uconsole_keyboard.device
+After=dev-input-uconsole_keyboard.device
+
+[Service]
+ExecStart=/usr/bin/actkbd -d /dev/input/uconsole_keyboard -c /etc/actkbd-brightness.conf
+Restart=on-failure
+RestartSec=2
