@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+. "${0%/*}/uconsole-seat.sh"
 
 sink=@DEFAULT_AUDIO_SINK@
 case "${1:-}" in
@@ -9,9 +10,8 @@ case "${1:-}" in
     *) exit 2 ;;
 esac
 
-properties=$(udevadm info --query=property --name="${UCONSOLE_KEY_DEVICE:?}") || exit 0
-seat=$(printf '%s\n' "$properties" | sed -n 's/^ID_SEAT=//p')
-session=$(loginctl show-seat -p ActiveSession --value -- "${seat:-seat0}") || exit 0
+seat=$(keyboard_seat) || exit 0
+session=$(loginctl show-seat -p ActiveSession --value -- "$seat") || exit 0
 [ -n "$session" ] || exit 0
 
 class=$(loginctl show-session -p Class --value -- "$session") || exit 0

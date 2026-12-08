@@ -1,5 +1,0 @@
-# The controller may expose media keys on a separate input device.
-SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}!="1", ENV{ID_INPUT_KEY}!="1", GOTO="uconsole_keys_end"
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="615e", \
-  TAG+="systemd", ENV{SYSTEMD_WANTS}+="uconsole-keys@%k.service"
-LABEL="uconsole_keys_end"

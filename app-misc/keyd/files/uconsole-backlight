@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+. "${0%/*}/uconsole-seat.sh"
+
+case "${1:-}" in
+    up) direction=+; step=1 ;;
+    down) direction=-; step=-1 ;;
+    *) exit 2 ;;
+esac
+
+seat=$(keyboard_seat) || exit 0
+drm=/sys/class/drm
+panel_count=0
+panel_seat=
+
+for output in "$drm"/card*-*; do
+    [ -r "$output/status" ] || continue
+    read -r status < "$output/status" || continue
+    [ "$status" = connected ] || continue
+
+    name=${output##*/}
+    card=$drm/${name%%-*}
+    output_seat=$(udev_seat --path="$card") || output_seat=
+
+    case "$name" in
+        card*-DSI-*)
+            panel_count=$((panel_count + 1))
+            panel_seat=$output_seat
+            continue
+            ;;
+    esac
+    [ "$output_seat" = "$seat" ] || continue
+
+    target=$(readlink "$output/ddc") || continue
+    bus=${target##*/}
+    case "$bus" in
+        i2c-*) bus=${bus#i2c-} ;;
+        *) continue ;;
+    esac
+    case "$bus" in
+        ''|*[!0-9]*) continue ;;
+    esac
+    if ddcutil --bus "$bus" setvcp 10 "$direction" 5 >/dev/null 2>&1; then
+        exit 0
+    fi
+done
+
+# The uConsole backlight belongs to its DSI panel.
+[ "$panel_count" -eq 1 ] && [ "$panel_seat" = "$seat" ] || exit 0
+
+dir=/sys/class/backlight/backlight@0
+read -r level < "$dir/brightness"
+read -r max < "$dir/max_brightness"
+level=$((level + step))
+
+if [ "$level" -lt 1 ]; then level=1; fi
+if [ "$level" -gt "$max" ]; then level=$max; fi
+printf '%s\n' "$level" > "$dir/brightness"

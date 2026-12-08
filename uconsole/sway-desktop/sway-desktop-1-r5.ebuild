@@ -22,7 +22,7 @@ RDEPEND="
 	app-config/rofi-sway
 	app-config/swaync-sway
 	app-config/grim-sway
-	>=app-misc/actkbd-0.2.8-r4[uconsole]
+	app-misc/keyd[uconsole]
 	app-config/zyterm-sway
 	gui-libs/greetd[uconsole(-)]
 	sys-apps/systemd[homed]

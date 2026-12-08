@@ -1,0 +1,138 @@
+diff --git a/src/daemon.c b/src/daemon.c
+index c70fbab..9d21234 100644
+--- a/src/daemon.c
++++ b/src/daemon.c
+@@ -520,6 +520,7 @@ static int event_handler(struct event *ev)
+ 				kev.code = ev->devev->code;
+ 				kev.pressed = ev->devev->pressed;
+ 				kev.timestamp = ev->timestamp;
++				memcpy(kev.device_path, ev->dev->path, sizeof kev.device_path);
+ 
+ 				timeout = kbd_process_events(kbd, &kev, 1);
+ 				break;
+diff --git a/src/keyboard.c b/src/keyboard.c
+index 97797c3..5162141 100644
+--- a/src/keyboard.c
++++ b/src/keyboard.c
+@@ -327,6 +327,9 @@ static void enqueue_chord_event(struct keyboard *kbd, uint8_t code, uint8_t pres
+ 	kbd->chord.queue[kbd->chord.queue_sz].code = code;
+ 	kbd->chord.queue[kbd->chord.queue_sz].pressed = pressed;
+ 	kbd->chord.queue[kbd->chord.queue_sz].timestamp = time;
++	snprintf(kbd->chord.queue[kbd->chord.queue_sz].device_path,
++		 sizeof kbd->chord.queue[0].device_path, "%s",
++		 kbd->event_device ? kbd->event_device : "");
+ 
+ 	kbd->chord.queue_sz++;
+ }
+@@ -377,7 +380,7 @@ static int check_chord_match(struct keyboard *kbd, const struct chord **chord, i
+ 		return 0;
+ }
+ 
+-static void execute_command(const char *cmd)
++static void execute_command(const char *cmd, const char *device)
+ {
+ 	int fd;
+ 
+@@ -405,6 +408,13 @@ static void execute_command(const char *cmd)
+ 	dup2(fd, 1);
+ 	dup2(fd, 2);
+ 
++	if (device && *device) {
++		if (setenv("KEYD_INPUT_DEVICE", device, 1) < 0)
++			_exit(127);
++	} else {
++		unsetenv("KEYD_INPUT_DEVICE");
++	}
++
+ 	execl("/bin/sh", "/bin/sh", "-c", cmd, NULL);
+ }
+ 
+@@ -777,7 +787,7 @@ static long process_descriptor(struct keyboard *kbd, uint8_t code,
+ 		break;
+ 	case OP_COMMAND:
+ 		if (pressed) {
+-			execute_command(kbd->config.commands[d->args[0].idx].cmd);
++			execute_command(kbd->config.commands[d->args[0].idx].cmd, kbd->command_device);
+ 			clear_oneshot(kbd);
+ 			update_mods(kbd, -1, 0);
+ 		}
+@@ -1133,6 +1143,8 @@ int handle_pending_overload(struct keyboard *kbd, uint8_t code, int pressed, lon
+ 		ev->code = code;
+ 		ev->pressed = pressed;
+ 		ev->timestamp = time;
++		snprintf(ev->device_path, sizeof ev->device_path, "%s",
++			 kbd->event_device ? kbd->event_device : "");
+ 
+ 		kbd->pending_overload.queue_sz++;
+ 	}
+@@ -1242,7 +1254,11 @@ static long process_event(struct keyboard *kbd, uint8_t code, int pressed, long
+ 			dl = ce->dl;
+ 		}
+ 
++		/* Synthetic actions have no unambiguous source device. */
++		kbd->command_device = (code < KEYD_CHORD_1 || code > KEYD_CHORD_MAX)
++			? kbd->event_device : NULL;
+ 		process_descriptor(kbd, code, &d, dl, pressed, time);
++		kbd->command_device = NULL;
+ 	}
+ 
+ 
+@@ -1256,20 +1272,24 @@ long kbd_process_events(struct keyboard *kbd, const struct key_event *events, si
+ 	size_t i = 0;
+ 	int timeout = 0;
+ 	int timeout_ts = 0;
++	const char *previous_device = kbd->event_device;
+ 
+ 	while (i != n) {
+ 		const struct key_event *ev = &events[i];
+ 
+ 		if (timeout > 0 && timeout_ts <= ev->timestamp) {
++			kbd->event_device = NULL;
+ 			timeout = process_event(kbd, 0, 0, timeout_ts);
+ 			timeout_ts = timeout_ts + timeout;
+ 		} else {
++			kbd->event_device = ev->device_path;
+ 			timeout = process_event(kbd, ev->code, ev->pressed, ev->timestamp);
+ 			timeout_ts = ev->timestamp + timeout;
+ 			i++;
+ 		}
+ 	}
+ 
++	kbd->event_device = previous_device;
+ 	return timeout;
+ }
+ 
+diff --git a/src/keyboard.h b/src/keyboard.h
+index ed1b200..e2252c7 100644
+--- a/src/keyboard.h
++++ b/src/keyboard.h
+@@ -28,6 +28,7 @@ struct key_event {
+ 	uint8_t code;
+ 	uint8_t pressed;
+ 	int timestamp;
++	char device_path[256];
+ };
+ 
+ struct output {
+@@ -40,6 +41,8 @@ struct keyboard {
+ 	const struct config *original_config;
+ 	struct config config;
+ 	struct output output;
++	const char *event_device;
++	const char *command_device;
+ 
+ 	/*
+ 	 * Cache descriptors to preserve code->descriptor
+diff --git a/t/test-io.c b/t/test-io.c
+index 0f74cb7..4feaaa4 100644
+--- a/t/test-io.c
++++ b/t/test-io.c
+@@ -205,7 +205,7 @@ uint64_t run_test(struct keyboard *kbd, const char *path)
+ 	uint64_t time;
+ 	char *data = read_file(path);
+ 
+-	struct key_event input[MAX_EVENTS];
++	struct key_event input[MAX_EVENTS] = {0};
+ 	size_t ninput;
+ 
+ 	struct key_event expected[MAX_EVENTS];
