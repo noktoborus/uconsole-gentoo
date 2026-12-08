@@ -19,7 +19,6 @@ RDEPEND="
 	sys-power/axp22x-soft-battery
 	sys-power/axp22x-soft-battery-daemon
 	sys-apps/dtc
-	sys-apps/systemd
 	net-misc/networkmanager
 	app-config/zram-generator
 	media-libs/uconsole-pi-ucm
