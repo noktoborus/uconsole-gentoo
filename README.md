@@ -29,11 +29,6 @@ The `uconsole/sway-desktop` package installs the Sway desktop.
 Packages in `app-config` ship default settings for apps such as Sway,
 Waybar, and the ReGreet login screen.
 
-With `keyd[uconsole]`, the service starts automatically at boot.
-After upgrading from `actkbd`, reboot to clear its running services.
-Volume keys act on the active session of the keyboard's seat. Brightness
-keys try the DDC/CI outputs of that seat first, then its uConsole DSI panel.
-
 The login screen uses the dark uConsole panel colors by default.
 Run `eselect regreet-theme list` to see the themes and which one is active.
 Run `eselect regreet-theme set light` as root to choose the silver panel

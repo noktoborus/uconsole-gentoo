@@ -1,20 +1,32 @@
 diff --git a/src/daemon.c b/src/daemon.c
-index c70fbab..9d21234 100644
+index c70fbab..33cfe02 100644
 --- a/src/daemon.c
 +++ b/src/daemon.c
-@@ -520,6 +520,7 @@ static int event_handler(struct event *ev)
+@@ -520,8 +520,9 @@ static int event_handler(struct event *ev)
  				kev.code = ev->devev->code;
  				kev.pressed = ev->devev->pressed;
  				kev.timestamp = ev->timestamp;
 +				memcpy(kev.device_path, ev->dev->path, sizeof kev.device_path);
  
- 				timeout = kbd_process_events(kbd, &kev, 1);
+-				timeout = kbd_process_events(kbd, &kev, 1);
++				timeout = kbd_process_device_event(kbd, &kev);
  				break;
+ 			case DEV_MOUSE_MOVE:
+ 				if (kbd->scroll.active) {
 diff --git a/src/keyboard.c b/src/keyboard.c
-index 97797c3..5162141 100644
+index 97797c3..68527b6 100644
 --- a/src/keyboard.c
 +++ b/src/keyboard.c
-@@ -327,6 +327,9 @@ static void enqueue_chord_event(struct keyboard *kbd, uint8_t code, uint8_t pres
+@@ -7,6 +7,8 @@
+ #include "keyd.h"
+ 
+ static long process_event(struct keyboard *kbd, uint8_t code, int pressed, long time);
++static long process_events(struct keyboard *kbd, const struct key_event *events, size_t n,
++                           int has_device_paths);
+ 
+ /*
+  * Here be tiny dragons.
+@@ -327,6 +329,9 @@ static void enqueue_chord_event(struct keyboard *kbd, uint8_t code, uint8_t pres
  	kbd->chord.queue[kbd->chord.queue_sz].code = code;
  	kbd->chord.queue[kbd->chord.queue_sz].pressed = pressed;
  	kbd->chord.queue[kbd->chord.queue_sz].timestamp = time;
@@ -24,7 +36,7 @@ index 97797c3..5162141 100644
  
  	kbd->chord.queue_sz++;
  }
-@@ -377,7 +380,7 @@ static int check_chord_match(struct keyboard *kbd, const struct chord **chord, i
+@@ -377,7 +382,7 @@ static int check_chord_match(struct keyboard *kbd, const struct chord **chord, i
  		return 0;
  }
  
@@ -33,7 +45,7 @@ index 97797c3..5162141 100644
  {
  	int fd;
  
-@@ -405,6 +408,13 @@ static void execute_command(const char *cmd)
+@@ -405,6 +410,13 @@ static void execute_command(const char *cmd)
  	dup2(fd, 1);
  	dup2(fd, 2);
  
@@ -47,7 +59,7 @@ index 97797c3..5162141 100644
  	execl("/bin/sh", "/bin/sh", "-c", cmd, NULL);
  }
  
-@@ -777,7 +787,7 @@ static long process_descriptor(struct keyboard *kbd, uint8_t code,
+@@ -777,7 +789,7 @@ static long process_descriptor(struct keyboard *kbd, uint8_t code,
  		break;
  	case OP_COMMAND:
  		if (pressed) {
@@ -56,7 +68,19 @@ index 97797c3..5162141 100644
  			clear_oneshot(kbd);
  			update_mods(kbd, -1, 0);
  		}
-@@ -1133,6 +1143,8 @@ int handle_pending_overload(struct keyboard *kbd, uint8_t code, int pressed, lon
+@@ -920,9 +932,8 @@ static int resolve_chord(struct keyboard *kbd)
+ 	}
+ 
+ 
+-	kbd_process_events(kbd,
+-			   kbd->chord.queue + queue_offset,
+-			   kbd->chord.queue_sz - queue_offset);
++	process_events(kbd, kbd->chord.queue + queue_offset,
++		       kbd->chord.queue_sz - queue_offset, 1);
+ 	kbd->chord.state = CHORD_INACTIVE;
+ 	return 1;
+ }
+@@ -1133,6 +1144,8 @@ int handle_pending_overload(struct keyboard *kbd, uint8_t code, int pressed, lon
  		ev->code = code;
  		ev->pressed = pressed;
  		ev->timestamp = time;
@@ -65,7 +89,16 @@ index 97797c3..5162141 100644
  
  		kbd->pending_overload.queue_sz++;
  	}
-@@ -1242,7 +1254,11 @@ static long process_event(struct keyboard *kbd, uint8_t code, int pressed, long
+@@ -1169,7 +1182,7 @@ int handle_pending_overload(struct keyboard *kbd, uint8_t code, int pressed, lon
+ 		process_descriptor(kbd, code, &action, dl, 1, time);
+ 
+ 		/* Flush queued events */
+-		kbd_process_events(kbd, queue, queue_sz);
++		process_events(kbd, queue, queue_sz, 1);
+ 	}
+ 
+ 	return 1;
+@@ -1242,7 +1255,11 @@ static long process_event(struct keyboard *kbd, uint8_t code, int pressed, long
  			dl = ce->dl;
  		}
  
@@ -77,7 +110,14 @@ index 97797c3..5162141 100644
  	}
  
  
-@@ -1256,20 +1272,24 @@ long kbd_process_events(struct keyboard *kbd, const struct key_event *events, si
+@@ -1251,28 +1268,43 @@ exit:
+ }
+ 
+ 
+-long kbd_process_events(struct keyboard *kbd, const struct key_event *events, size_t n)
++static long process_events(struct keyboard *kbd, const struct key_event *events, size_t n,
++                           int has_device_paths)
+ {
  	size_t i = 0;
  	int timeout = 0;
  	int timeout_ts = 0;
@@ -91,7 +131,7 @@ index 97797c3..5162141 100644
  			timeout = process_event(kbd, 0, 0, timeout_ts);
  			timeout_ts = timeout_ts + timeout;
  		} else {
-+			kbd->event_device = ev->device_path;
++			kbd->event_device = has_device_paths ? ev->device_path : NULL;
  			timeout = process_event(kbd, ev->code, ev->pressed, ev->timestamp);
  			timeout_ts = ev->timestamp + timeout;
  			i++;
@@ -102,8 +142,21 @@ index 97797c3..5162141 100644
  	return timeout;
  }
  
++long kbd_process_device_event(struct keyboard *kbd, const struct key_event *event)
++{
++	return process_events(kbd, event, 1, 1);
++}
++
++long kbd_process_events(struct keyboard *kbd, const struct key_event *events, size_t n)
++{
++	return process_events(kbd, events, n, 0);
++}
++
+ int kbd_eval(struct keyboard *kbd, const char *exp)
+ {
+ 	if (!strcmp(exp, "reset")) {
 diff --git a/src/keyboard.h b/src/keyboard.h
-index ed1b200..e2252c7 100644
+index ed1b200..bd84b2c 100644
 --- a/src/keyboard.h
 +++ b/src/keyboard.h
 @@ -28,6 +28,7 @@ struct key_event {
@@ -123,16 +176,11 @@ index ed1b200..e2252c7 100644
  
  	/*
  	 * Cache descriptors to preserve code->descriptor
-diff --git a/t/test-io.c b/t/test-io.c
-index 0f74cb7..4feaaa4 100644
---- a/t/test-io.c
-+++ b/t/test-io.c
-@@ -205,7 +205,7 @@ uint64_t run_test(struct keyboard *kbd, const char *path)
- 	uint64_t time;
- 	char *data = read_file(path);
+@@ -143,6 +146,7 @@ struct keyboard {
  
--	struct key_event input[MAX_EVENTS];
-+	struct key_event input[MAX_EVENTS] = {0};
- 	size_t ninput;
+ struct keyboard *new_keyboard(struct config *config, const struct output *output);
  
- 	struct key_event expected[MAX_EVENTS];
++long kbd_process_device_event(struct keyboard *kbd, const struct key_event *event);
+ long kbd_process_events(struct keyboard *kbd, const struct key_event *events, size_t n);
+ int kbd_eval(struct keyboard *kbd, const char *exp);
+ void kbd_reset(struct keyboard *kbd);
