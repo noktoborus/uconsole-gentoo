@@ -1,0 +1,20 @@
+--- a/output.c
++++ b/output.c
+@@ -16,6 +16,7 @@
+ #include <unistd.h>
+ #include <wayland-server-core.h>
+ #include <wlr/backend.h>
++#include <wlr/backend/drm.h>
+ #include <wlr/backend/wayland.h>
+ #include <wlr/config.h>
+ #if WLR_HAS_X11_BACKEND
+@@ -281,6 +282,9 @@
+ 
+ 	struct wlr_output_state state = {0};
+ 	wlr_output_state_set_enabled(&state, true);
++	if (wlr_output_is_drm(wlr_output)) {
++		wlr_output_state_set_transform(&state, wlr_drm_connector_get_panel_orientation(wlr_output));
++	}
+ 	if (!wl_list_empty(&wlr_output->modes)) {
+ 		struct wlr_output_mode *preferred_mode = wlr_output_preferred_mode(wlr_output);
+ 		if (preferred_mode) {

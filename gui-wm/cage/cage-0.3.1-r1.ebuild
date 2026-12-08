@@ -23,6 +23,8 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
+PATCHES=( "${FILESDIR}/${P}-drm-panel-orientation.patch" )
+
 src_configure() {
 	local emesonargs=( -Dman-pages=enabled )
 	meson_src_configure

@@ -95,9 +95,8 @@ RDEPEND="
 	uconsole? (
 		!app-config/greeter
 		app-admin/eselect
-		gui-wm/cage
+		>=gui-wm/cage-0.3.1-r1
 		gui-apps/swayidle
-		gui-apps/wlr-randr
 		sys-apps/dbus
 	)
 "
