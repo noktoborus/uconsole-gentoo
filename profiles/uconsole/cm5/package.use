@@ -3,3 +3,5 @@ sys-kernel/uconsole-pi-kernel cm5
 sys-kernel/uconsole-pi-kernel-bin cm5 cm5-16k
 sys-boot/uconsole-pi-firmware cm5
 dev-embedded/rpi-eeprom pi5
+
+app-misc/keyd uconsole
