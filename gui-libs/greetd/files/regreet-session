@@ -1,7 +1,10 @@
 #!/bin/sh
 
+# wlr-randr uses the opposite rotation direction from Sway.
+panel_transform=270
+
 pending_panels() {
-    LC_ALL=C awk '
+    LC_ALL=C awk -v transform="$panel_transform" '
         function check_panel() {
             if (panel && !(enabled && mode && rotated && unscaled))
                 print output
@@ -14,7 +17,7 @@ pending_panels() {
         }
         $1 == "Enabled:" { enabled = ($2 == "yes") }
         $1 == "720x1280" && /current/ { mode = 1 }
-        $1 == "Transform:" { rotated = ($2 == "90") }
+        $1 == "Transform:" { rotated = ($2 == transform) }
         $1 == "Scale:" { unscaled = ($2 == 1) }
         END { check_panel() }
     '
@@ -27,7 +30,7 @@ configure_panels() {
             [ -n "$pending" ] || return 0
             for output in $pending; do
                 timeout 1s wlr-randr --output "$output" --on \
-                    --mode 720x1280 --transform 90 --scale 1
+                    --mode 720x1280 --transform "$panel_transform" --scale 1
             done
         fi
         sleep 0.1

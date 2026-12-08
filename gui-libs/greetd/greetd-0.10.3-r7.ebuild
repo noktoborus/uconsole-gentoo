@@ -98,6 +98,7 @@ RDEPEND="
 		gui-wm/cage
 		gui-apps/swayidle
 		gui-apps/wlr-randr
+		sys-apps/dbus
 	)
 "
 # ReGreet depends on greetd.
