@@ -1,0 +1,47 @@
+#!/bin/sh
+
+pending_panels() {
+    LC_ALL=C awk '
+        function check_panel() {
+            if (panel && !(enabled && mode && rotated && unscaled))
+                print output
+        }
+        /^[^[:space:]]/ {
+            check_panel()
+            output = $1
+            panel = (output == "DSI-1" || output == "DSI-2")
+            enabled = mode = rotated = unscaled = 0
+        }
+        $1 == "Enabled:" { enabled = ($2 == "yes") }
+        $1 == "720x1280" && /current/ { mode = 1 }
+        $1 == "Transform:" { rotated = ($2 == "90") }
+        $1 == "Scale:" { unscaled = ($2 == 1) }
+        END { check_panel() }
+    '
+}
+
+configure_panels() {
+    for attempt in 1 2 3; do
+        if state=$(timeout 1s wlr-randr) && [ -n "$state" ]; then
+            pending=$(printf '%s\n' "$state" | pending_panels)
+            [ -n "$pending" ] || return 0
+            for output in $pending; do
+                timeout 1s wlr-randr --output "$output" --on \
+                    --mode 720x1280 --transform 90 --scale 1
+            done
+        fi
+        sleep 0.1
+    done
+    state=$(timeout 1s wlr-randr) || return 1
+    [ -n "$state" ] && [ -z "$(printf '%s\n' "$state" | pending_panels)" ]
+}
+
+configure_panels || printf '%s\n' 'ReGreet: could not confirm the uConsole panel mode' >&2
+
+swayidle -w idlehint 1 timeout 600 'systemctl poweroff' &
+idle_pid=$!
+regreet --config /etc/greetd/uconsole/regreet.toml --style /etc/greetd/uconsole/regreet.css &
+regreet_pid=$!
+trap 'kill "$idle_pid" "$regreet_pid" 2>/dev/null; wait "$idle_pid" 2>/dev/null' EXIT
+trap 'exit 1' HUP INT TERM
+wait "$regreet_pid"

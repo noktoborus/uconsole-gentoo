@@ -95,10 +95,9 @@ RDEPEND="
 	uconsole? (
 		!app-config/greeter
 		app-admin/eselect
-		app-config/sway
-		gui-wm/sway
+		gui-wm/cage
 		gui-apps/swayidle
-		sys-apps/dbus
+		gui-apps/wlr-randr
 	)
 "
 # ReGreet depends on greetd.
@@ -128,8 +127,10 @@ src_install() {
 	systemd_dounit greetd.service
 	if use uconsole; then
 		insinto /etc/greetd/uconsole
-		doins "${FILESDIR}"/{greetd.toml,regreet.toml,regreet.css,sway-config}
+		doins "${FILESDIR}"/{greetd.toml,regreet.toml,regreet.css}
 		doins "${FILESDIR}"/regreet-{common,dark,light}.css
+		exeinto /usr/libexec
+		doexe "${FILESDIR}/regreet-session"
 		insinto /usr/share/eselect/modules
 		doins "${FILESDIR}/regreet-theme.eselect"
 		systemd_install_serviced "${FILESDIR}"/greetd-service.conf greetd.service

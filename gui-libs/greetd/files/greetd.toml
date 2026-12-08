@@ -1,8 +1,7 @@
 # /etc/greetd/uconsole/greetd.toml: greetd runs the greeter as the user greetd
 # (acct-user/greetd, in the group video), on VT 1, where Plymouth shows
 # the boot; no getty there (greetd.service.d), so nothing clears it
-# between. The text logins are on tty2 and up. The greeter is ReGreet in
-# a sway of its own.
+# between. The text logins are on tty2 and up. Cage runs ReGreet.
 # config.toml of gui-libs/greetd stays as it is: greetd.service takes this
 # file (greetd.service.d/00gentoo.conf).
 #
@@ -14,5 +13,5 @@
 vt = 1
 
 [default_session]
-command = "/usr/bin/sway --config /etc/greetd/uconsole/sway-config"
+command = "/usr/bin/cage -s -- /usr/libexec/regreet-session"
 user = "greetd"

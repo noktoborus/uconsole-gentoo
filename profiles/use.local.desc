@@ -22,7 +22,7 @@ gui-apps/waybar:pulseaudio - Enable support for volume control via PulseAudio
 gui-apps/waybar:sndio - Enable support for volume control via sndio
 gui-apps/waybar:tray - Enable support for tray
 gui-apps/waybar:wifi - Enable support for wifi/rfkill
-gui-libs/greetd:uconsole - Use Sway and ReGreet for the login screen
+gui-libs/greetd:uconsole - Use Cage and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
 sys-apps/tuned:ppd - Install tuned-ppd, a drop-in replacement for sys-power/power-profiles-daemon
 sys-boot/rpi-trusted-firmware-a:cm4 - Build and install Trusted Firmware-A for Raspberry Pi Compute Module 4
