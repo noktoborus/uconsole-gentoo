@@ -93,7 +93,6 @@ RDEPEND="
 	${DEPEND}
 	selinux? ( sec-policy/selinux-xserver )
 	uconsole? (
-		!app-config/greeter
 		app-admin/eselect
 		>=gui-wm/cage-0.3.1-r1
 		gui-apps/swayidle

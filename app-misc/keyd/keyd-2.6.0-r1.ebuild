@@ -20,7 +20,6 @@ RDEPEND="
 		media-video/wireplumber
 		sys-apps/util-linux[pam]
 		!app-misc/actkbd[uconsole(-)]
-		!app-config/wireplumber-sway
 	)
 "
 
