@@ -5,3 +5,4 @@ move uconsole/swaync-sway app-config/swaync-sway
 move uconsole/waybar-sway app-config/waybar-sway
 move uconsole/wireplumber-sway app-config/wireplumber-sway
 move uconsole/zyterm-sway app-config/zyterm-sway
+move app-config/google-chrome-disable-ech www-client/google-chrome-disable-ech
