@@ -14,7 +14,14 @@ SLOT="0"
 KEYWORDS="amd64 arm64 x86"
 IUSE="uconsole"
 
-RDEPEND="uconsole? ( sys-apps/systemd )"
+RDEPEND="
+	uconsole? (
+		media-video/wireplumber
+		sys-apps/systemd
+		sys-apps/util-linux[pam]
+		!app-config/wireplumber-sway
+	)
+"
 
 CONFIG_CHECK="~INPUT_EVDEV"
 
@@ -39,16 +46,17 @@ src_install() {
 		insinto /etc
 		doins "${FILESDIR}/actkbd-brightness.conf"
 		exeinto /usr/libexec
-		doexe "${FILESDIR}/actkbd-uconsole-backlight"
-		systemd_dounit "${FILESDIR}/uconsole-brightness-keys.service"
-		udev_dorules "${FILESDIR}/90-uconsole-brightness-keys.rules"
+		doexe "${FILESDIR}/actkbd-uconsole-backlight" "${FILESDIR}/actkbd-uconsole-volume"
+		systemd_dounit "${FILESDIR}/uconsole-keys@.service"
+		udev_dorules "${FILESDIR}/90-uconsole-keys.rules"
 	fi
 }
 
 pkg_postinst() {
 	udev_reload
 	if use uconsole; then
-		elog "The brightness keys start when udev detects the uConsole keyboard."
+		elog "The brightness and volume keys start when udev detects the uConsole keyboard.
+		elog "After upgrading from the brightness-only service, reboot to start the new service.""
 	fi
 	elog
 	elog "System-wide configuration file is /etc/actkbd.conf."

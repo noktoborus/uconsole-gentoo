@@ -1,0 +1,10 @@
+[Unit]
+Description=uConsole brightness and volume keys on %I
+BindsTo=dev-input-%i.device
+After=dev-input-%i.device
+
+[Service]
+Environment=UCONSOLE_KEY_DEVICE=/dev/input/%I
+ExecStart=/usr/bin/actkbd -d /dev/input/%I -c /etc/actkbd-brightness.conf
+Restart=on-failure
+RestartSec=2

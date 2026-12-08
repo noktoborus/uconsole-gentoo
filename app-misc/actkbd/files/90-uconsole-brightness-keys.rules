@@ -1,6 +1,0 @@
-# Use the keyboard interface of the uConsole controller.
-SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", \
-  ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="615e", \
-  SYMLINK+="input/uconsole_keyboard", TAG+="systemd", \
-  ENV{SYSTEMD_ALIAS}+="/dev/input/uconsole_keyboard", \
-  ENV{SYSTEMD_WANTS}+="uconsole-brightness-keys.service"
