@@ -1,5 +1,7 @@
 include "/usr/share/niri/default-config.kdl"
 
+prefer-no-csd
+
 input {
     touch {
         map-to-output "DSI-1"

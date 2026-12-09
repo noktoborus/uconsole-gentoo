@@ -24,6 +24,8 @@ gui-apps/waybar:tray - Enable support for tray
 gui-apps/waybar:wifi - Enable support for wifi/rfkill
 gui-libs/greetd:uconsole - Use Cage and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
+gui-wm/niri:screencast-gnome - Share screens and windows through sys-apps/xdg-desktop-portal-gnome
+gui-wm/niri:screencast-wlr - Share screens and windows through gui-libs/xdg-desktop-portal-wlr
 gui-wm/sway:drm - Build against gui-libs/wlroots with the DRM backend
 gui-wm/sway:libinput - Build against gui-libs/wlroots with the libinput backend
 gui-wm/sway:session - Build against gui-libs/wlroots with session support

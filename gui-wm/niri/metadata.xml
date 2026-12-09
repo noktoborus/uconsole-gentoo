@@ -5,6 +5,10 @@
 		<email>noktoborus@gmail.com</email>
 		<name>Noktoborus</name>
 	</maintainer>
+	<use>
+		<flag name="screencast-gnome">Share screens and windows through <pkg>sys-apps/xdg-desktop-portal-gnome</pkg></flag>
+		<flag name="screencast-wlr">Share screens and windows through <pkg>gui-libs/xdg-desktop-portal-wlr</pkg></flag>
+	</use>
 	<upstream>
 		<remote-id type="github">niri-wm/niri</remote-id>
 	</upstream>
