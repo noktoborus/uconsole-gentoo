@@ -1,0 +1,21 @@
+Link Xlib for workspace handling when WITH_X11 is off.
+
+--- a/src/platform/x11/x11platform.cmake
++++ b/src/platform/x11/x11platform.cmake
+@@ -8,6 +8,7 @@
+
+ add_definitions( -DHAS_MOUSE_SELECTIONS )
+ add_definitions( -DCOPYQ_MOVE_TO_WORKSPACE )
++list(APPEND copyq_LIBRARIES ${X11_LIBRARIES})
+ list(APPEND copyq_qt_modules DBus)
+
+ OPTION(WITH_X11 "Enable X11 support (global shortcuts, getting window titles)" ON)
+@@ -35,7 +36,7 @@
+         )
+     set(USE_QXT TRUE)
+
+-    set(copyq_LIBRARIES ${copyq_LIBRARIES} ${X11_LIBRARIES} ${X11_Xfixes_LIB})
++    set(copyq_LIBRARIES ${copyq_LIBRARIES} ${X11_Xfixes_LIB})
+ endif()
+
+ # Wayland clipboard

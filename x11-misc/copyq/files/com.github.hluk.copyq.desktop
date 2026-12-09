@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=CopyQ
+Exec=copyq
+TryExec=copyq
+Icon=copyq
+Terminal=false
