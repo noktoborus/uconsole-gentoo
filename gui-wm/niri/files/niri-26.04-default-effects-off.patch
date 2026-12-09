@@ -1,0 +1,33 @@
+diff --git a/resources/default-config.kdl b/resources/default-config.kdl
+index ccad1ac..23005d1 100644
+--- a/resources/default-config.kdl
++++ b/resources/default-config.kdl
+@@ -212,9 +212,8 @@ layout {
+         // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+     }
+ 
+-    // You can enable drop shadows for windows.
+     shadow {
+-        // Uncomment the next line to enable shadows.
++        off
+         // on
+ 
+         // By default, the shadow draws only around its window, and not behind it.
+@@ -293,12 +292,15 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+ // You can also set this to null to disable saving screenshots to disk.
+ // screenshot-path null
+ 
++blur {
++    off
++}
++
+ // Animation settings.
+ // The wiki explains how to configure individual animations:
+ // https://niri-wm.github.io/niri/Configuration:-Animations
+ animations {
+-    // Uncomment to turn off all animations.
+-    // off
++    off
+ 
+     // Slow down all animations by this factor. Values below 1 speed them up instead.
+     // slowdown 3.0
