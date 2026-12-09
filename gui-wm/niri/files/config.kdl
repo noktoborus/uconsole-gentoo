@@ -1,0 +1,31 @@
+include "/usr/share/niri/default-config.kdl"
+
+input {
+    touch {
+        map-to-output "DSI-1"
+    }
+}
+
+output "DSI-1" {
+    scale 1
+}
+
+output "DSI-2" {
+    scale 1
+}
+
+layout {
+    gaps 4
+
+    shadow {
+        off
+    }
+}
+
+blur {
+    off
+}
+
+animations {
+    off
+}

@@ -73,7 +73,6 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/${P}-default-effects-off.patch
 	"${FILESDIR}"/${PN}-26.04-vendor_pipwire-0.10.0.patch # bug #979547 (backport #ef5b737)
 	"${FILESDIR}"/${PN}-26.04-32bit-atomic.patch # bug #979547
 )
@@ -140,8 +139,11 @@ src_install() {
 	dobin resources/niri-session
 	systemd_douserunit resources/niri{.service,-shutdown.target}
 
+	insinto /usr/share/niri
+	doins resources/default-config.kdl
+
 	insinto /etc/niri
-	newins resources/default-config.kdl config.kdl
+	doins "${FILESDIR}/config.kdl"
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
