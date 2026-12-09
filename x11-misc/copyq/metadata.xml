@@ -6,6 +6,7 @@
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
 	<use>
+		<flag name="miniaudio">Enable audio playback in scripts via playSound()</flag>
 		<flag name="notification">Use KDE notifications and the status notifier tray icon</flag>
 	</use>
 	<upstream>

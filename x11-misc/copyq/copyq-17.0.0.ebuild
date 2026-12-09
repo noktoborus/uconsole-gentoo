@@ -13,7 +13,7 @@ S="${WORKDIR}/CopyQ-${PV}"
 LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="notification test X"
+IUSE="miniaudio notification test X"
 
 RESTRICT="!test? ( test )"
 
@@ -36,7 +36,7 @@ RDEPEND="
 	)
 "
 DEPEND="${RDEPEND}
-	dev-libs/miniaudio
+	miniaudio? ( dev-libs/miniaudio )
 	test? ( dev-qt/qtbase:6[X] )
 	X? ( x11-base/xorg-proto )
 "
@@ -60,6 +60,7 @@ PATCHES=(
 src_configure() {
 	local mycmakeargs=(
 		-DPLUGIN_INSTALL_PREFIX="${EPREFIX}/usr/$(get_libdir)/${PN}/plugins"
+		-DWITH_AUDIO=$(usex miniaudio)
 		-DWITH_NATIVE_NOTIFICATIONS=$(usex notification)
 		-DWITH_TESTS=$(usex test)
 		-DWITH_X11=$(usex X)
