@@ -1,0 +1,18 @@
+diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
+index 4e76fa4..0608a8a 100644
+--- a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
++++ b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
+@@ -281,4 +281,13 @@
+ 			uconsole,pek-poll-defer = <&pcie1>;
+ 		};
+ 	};
++
++	fragment@9 {
++		target-path = "/aliases";
++		__overlay__ {
++			/* Give the built-in panel the same name as on CM4. */
++			drm-dsi1 = "/axi/pcie@1000120000/rp1/dsi@128000";
++			drm-dsi2 = "/axi/pcie@1000120000/rp1/dsi@110000";
++		};
++	};
+ };
