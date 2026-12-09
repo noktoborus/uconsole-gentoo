@@ -24,6 +24,14 @@ gui-apps/waybar:tray - Enable support for tray
 gui-apps/waybar:wifi - Enable support for wifi/rfkill
 gui-libs/greetd:uconsole - Use Cage and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
+gui-wm/sway:drm - Build against gui-libs/wlroots with the DRM backend
+gui-wm/sway:libinput - Build against gui-libs/wlroots with the libinput backend
+gui-wm/sway:session - Build against gui-libs/wlroots with session support
+gui-wm/sway:swaybar - Install the Sway status bar
+gui-wm/sway:swaynag - Install the Sway warning and confirmation bar
+gui-wm/sway:tray - Add a StatusNotifierItem tray to swaybar
+gui-wm/sway:wallpapers - Install the default Sway wallpaper
+gui-wm/sway:x11-backend - Build against gui-libs/wlroots with the nested X11 backend
 sys-apps/tuned:ppd - Install tuned-ppd, a drop-in replacement for sys-power/power-profiles-daemon
 sys-boot/rpi-trusted-firmware-a:cm4 - Build and install Trusted Firmware-A for Raspberry Pi Compute Module 4
 sys-boot/rpi-trusted-firmware-a:cm5 - Build and install Trusted Firmware-A for Raspberry Pi Compute Module 5

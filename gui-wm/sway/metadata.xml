@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>noktoborus@gmail.com</email>
+		<name>Noktoborus</name>
+	</maintainer>
+	<use>
+		<flag name="drm">Build against <pkg>gui-libs/wlroots</pkg> with the DRM backend</flag>
+		<flag name="libinput">Build against <pkg>gui-libs/wlroots</pkg> with the libinput backend</flag>
+		<flag name="session">Build against <pkg>gui-libs/wlroots</pkg> with session support</flag>
+		<flag name="swaybar">Install the Sway status bar</flag>
+		<flag name="swaynag">Install the Sway warning and confirmation bar</flag>
+		<flag name="tray">Add a StatusNotifierItem tray to swaybar</flag>
+		<flag name="wallpapers">Install the default Sway wallpaper</flag>
+		<flag name="x11-backend">Build against <pkg>gui-libs/wlroots</pkg> with the nested X11 backend</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">swaywm/sway</remote-id>
+		<maintainer status="active">
+			<email>sir@cmpwn.com</email>
+			<name>Drew DeVault</name>
+		</maintainer>
+		<bugs-to>https://github.com/swaywm/sway/issues</bugs-to>
+		<doc>https://github.com/swaywm/sway/wiki</doc>
+		<changelog>https://github.com/swaywm/sway/releases</changelog>
+	</upstream>
+</pkgmetadata>

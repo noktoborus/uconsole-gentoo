@@ -1,0 +1,17 @@
+diff --git a/sway/main.c b/sway/main.c
+index a943892..20af4da 100644
+--- a/sway/main.c
++++ b/sway/main.c
+@@ -370,6 +370,12 @@ int main(int argc, char **argv) {
+ 
+ 	config->active = true;
+ 	force_modeset();
++	if (getenv("SWAY_SESSION_SYSTEMD")) {
++		unsetenv("SWAY_SESSION_SYSTEMD");
++		if (system("/usr/libexec/sway-session-systemd --start") != 0) {
++			sway_log(SWAY_ERROR, "Failed to start the systemd session");
++		}
++	}
+ 	load_swaybars();
+ 	run_deferred_commands();
+ 	run_deferred_bindings();

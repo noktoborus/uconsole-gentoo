@@ -6,8 +6,6 @@
 
 EAPI=8
 
-inherit systemd
-
 S=${WORKDIR}
 
 DESCRIPTION="The desktop of the uConsole: sway, the login screen, the sound, the files"
@@ -19,7 +17,7 @@ KEYWORDS="arm64"
 
 RDEPEND="
 	uconsole/system-base
-	gui-wm/sway
+	>=gui-wm/sway-1.12_p20261209[systemd]
 	gui-apps/swayidle
 	gui-apps/swaylock
 	gui-apps/waybar
@@ -54,8 +52,6 @@ RDEPEND="
 "
 
 src_install() {
-	systemd_douserunit "${FILESDIR}"/sway-session.target
-
 	insinto /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
 	doins "${FILESDIR}"/thunar-volman.xml
 	insinto /etc/xdg/autostart

@@ -1,0 +1,28 @@
+#!/bin/sh
+
+if [ "${1:-}" = --start ]; then
+    dbus-update-activation-environment --systemd "DISPLAY=${DISPLAY:-}" \
+        WAYLAND_DISPLAY SWAYSOCK I3SOCK XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP \
+        XDG_SESSION_TYPE SSH_AUTH_SOCK &&
+        exec systemctl --user --no-block start sway-session.target
+    exit 1
+fi
+
+exec 9>"${XDG_RUNTIME_DIR:?}/sway-session.lock" || exit 1
+if ! flock --exclusive --nonblock 9 ||
+    systemctl --user --quiet is-active graphical-session.target; then
+    echo "A graphical session is already running." >&2
+    exit 1
+fi
+
+export XDG_CURRENT_DESKTOP=sway
+export XDG_SESSION_DESKTOP=sway
+export XDG_SESSION_TYPE=wayland
+
+SWAY_SESSION_SYSTEMD=1 sway "$@" 9>&-
+status=$?
+
+systemctl --user start --job-mode=replace-irreversibly sway-session-shutdown.target
+systemctl --user unset-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK \
+    XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE
+exit "$status"
