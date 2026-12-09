@@ -15,7 +15,8 @@ READ   RULE is binding. WHY is context, not negotiable. EX is literal.
 
 RULE ebuild.keywords : new ebuilds use `KEYWORDS="amd64 arm64"`
 EXC  the user explicitly asks for different keywords
-EXC  omit a platform if the package has no use on it
+EXC  do not add a platform's keyword if the package does not apply to
+     that platform
 EX+  the Raspberry Pi kernel uses `KEYWORDS="arm64"`
 RULE kernel.files : each kernel release has its own patches and configs
 THEN keep the old release buildable while its ebuild is present
