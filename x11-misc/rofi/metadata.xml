@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<name>Noktoborus</name>
+		<email>noktoborus@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="drun">Launch applications from desktop files</flag>
+		<flag name="windowmode">List and switch windows</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">davatorium/rofi</remote-id>
+		<changelog>https://github.com/davatorium/rofi/releases</changelog>
+		<bugs-to>https://github.com/davatorium/rofi/issues</bugs-to>
+	</upstream>
+</pkgmetadata>

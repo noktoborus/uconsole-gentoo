@@ -48,3 +48,5 @@ sys-power/drowse:cm5-tuned - Install the profiles of sys-apps/tuned cm5-powersav
 sys-power/drowse:sway - Install /etc/sway/config.d/80-idlehint.conf: a gui-apps/swayidle that sets the idle hint of the session of sway for logind, which drowse needs
 sys-power/drowse:waybar - Install the module of gui-apps/waybar and its style in /etc/xdg/waybar
 virtual/linux-sources:firmware - Install the firmware of the kernel, sys-kernel/linux-firmware
+x11-misc/rofi:drun - Launch applications from desktop files
+x11-misc/rofi:windowmode - List and switch windows
