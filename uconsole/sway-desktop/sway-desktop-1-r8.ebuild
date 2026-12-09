@@ -32,7 +32,7 @@ RDEPEND="
 	sys-apps/systemd[homed]
 	sys-auth/pambase[homed,gnome-keyring]
 	sys-fs/btrfs-progs
-	gnome-base/gnome-keyring[pam,-ssh-agent]
+	gnome-base/gnome-keyring[pam]
 	media-video/pipewire
 	media-video/wireplumber
 	media-video/raspberry-pi-wireplumber-hdmi
