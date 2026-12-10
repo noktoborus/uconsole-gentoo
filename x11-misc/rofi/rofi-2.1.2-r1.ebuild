@@ -13,7 +13,7 @@ KEYWORDS="amd64 arm64"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="+drun test wayland +windowmode X"
+IUSE="+drun test uconsole wayland +windowmode X"
 REQUIRED_USE="|| ( wayland X )"
 RESTRICT="!test? ( test )"
 
@@ -54,6 +54,13 @@ DOCS=(
 	Examples/
 	README.md
 )
+
+src_prepare() {
+	if use uconsole; then
+		eapply "${FILESDIR}/rofi-2.1.2-toggle.patch"
+	fi
+	default
+}
 
 src_configure() {
 	# Doesn't work with reflex, bug #887049

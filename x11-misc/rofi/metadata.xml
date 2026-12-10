@@ -7,6 +7,7 @@
 	</maintainer>
 	<use>
 		<flag name="drun">Launch applications from desktop files</flag>
+		<flag name="uconsole">Add the -toggle option to open or close the launcher</flag>
 		<flag name="windowmode">List and switch windows</flag>
 	</use>
 	<upstream>

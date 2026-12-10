@@ -8,3 +8,4 @@ app-misc/keyd uconsole
 gui-apps/swayidle -elogind systemd uconsole
 gui-apps/swaylock uconsole
 gui-wm/niri uconsole
+x11-misc/rofi uconsole

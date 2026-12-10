@@ -59,4 +59,5 @@ virtual/linux-sources:firmware - Install the firmware of the kernel, sys-kernel/
 x11-misc/copyq:miniaudio - Enable audio playback in scripts via playSound()
 x11-misc/copyq:notification - Use KDE notifications and the status notifier tray icon
 x11-misc/rofi:drun - Launch applications from desktop files
+x11-misc/rofi:uconsole - Add the -toggle option to open or close the launcher
 x11-misc/rofi:windowmode - List and switch windows

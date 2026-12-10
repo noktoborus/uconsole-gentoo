@@ -1,0 +1,276 @@
+diff --git a/doc/rofi.1 b/doc/rofi.1
+index 3d2fc20..2651301 100644
+--- a/doc/rofi.1
++++ b/doc/rofi.1
+@@ -963,6 +963,12 @@ This is useful when running \f[B]rofi\f[R] from a key\-binding daemon.
+ If rofi is already running, based on pid file, try to kill that
+ instance.
+ .TP
++\f[B]\-toggle\f[R]
++Start rofi if no instance holds the pid file.
++Otherwise, send SIGINT to the running instance and exit successfully
++without opening a new window.
++This option cannot be combined with \f[B]\-replace\f[R].
++.TP
+ \f[B]\-display\-{mode}\f[R] \f[I]string\f[R]
+ Set the name to use for mode.
+ This is used as prompt and in combi\-browser.
+diff --git a/doc/rofi.1.markdown b/doc/rofi.1.markdown
+index 18f1836..e421091 100644
+--- a/doc/rofi.1.markdown
++++ b/doc/rofi.1.markdown
+@@ -901,6 +901,12 @@ useful when running **rofi** from a key-binding daemon.
+
+ If rofi is already running, based on pid file, try to kill that instance.
+
++`-toggle`
++
++Start rofi if no instance holds the pid file. Otherwise, send SIGINT to the
++running instance and exit successfully without opening a new window.
++This option cannot be combined with `-replace`.
++
+ `-display-{mode}` *string*
+
+ Set the name to use for mode. This is used as prompt and in combi-browser.
+diff --git a/include/helper.h b/include/helper.h
+index 00c64cf..250bd8f 100644
+--- a/include/helper.h
++++ b/include/helper.h
+@@ -147,13 +147,19 @@ int helper_token_match(rofi_int_matcher *const *tokens, const char *input);
+  */
+ int execute_generator(const char *cmd) __attribute__((nonnull));
+
++typedef enum {
++  ROFI_PID_FILE_OPEN,
++  ROFI_PID_FILE_REPLACE,
++  ROFI_PID_FILE_TOGGLE,
++} RofiPidFileMode;
++
++#define ROFI_PID_FILE_TOGGLED (-2)
++
+ /**
+- * @param pidfile The pidfile to create.
+- * @param kill_running Try killing running instance.
+- *
+- * returns file descriptor (or -1 when failed)
++ * @returns a file descriptor, ROFI_PID_FILE_TOGGLED after requesting closure,
++ * or -1 on failure.
+  */
+-int create_pid_file(const char *pidfile, gboolean kill_running);
++int create_pid_file(const char *pidfile, RofiPidFileMode mode);
+
+ /**
+  * Remove pid file
+diff --git a/source/helper.c b/source/helper.c
+index b06d1e6..a651b3a 100644
+--- a/source/helper.c
++++ b/source/helper.c
+@@ -46,6 +46,7 @@
+ #include <pango/pango.h>
+ #include <pango/pangocairo.h>
+ #include <pwd.h>
++#include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -582,7 +583,7 @@ int execute_generator(const char *cmd) {
+   return fd;
+ }
+
+-int create_pid_file(const char *pidfile, gboolean kill_running) {
++int create_pid_file(const char *pidfile, RofiPidFileMode mode) {
+   if (pidfile == NULL) {
+     return -1;
+   }
+@@ -600,12 +601,26 @@ int create_pid_file(const char *pidfile, gboolean kill_running) {
+     remove_pid_file(fd);
+     return -1;
+   }
+-  // Try to get exclusive write lock on FD
++  // The byte lock gives toggle a live owner PID, even if the file is stale.
++  struct flock owner = {
++      .l_type = F_WRLCK, .l_whence = SEEK_SET, .l_start = 0, .l_len = 1};
+   int retv = flock(fd, LOCK_EX | LOCK_NB);
+   if (retv != 0) {
++    if (mode == ROFI_PID_FILE_TOGGLE && errno == EWOULDBLOCK) {
++      gboolean closed = fcntl(fd, F_GETLK, &owner) == 0 &&
++                        owner.l_type == F_WRLCK && owner.l_pid > 0 &&
++                        kill(owner.l_pid, SIGINT) == 0;
++      remove_pid_file(fd);
++      if (closed) {
++        return ROFI_PID_FILE_TOGGLED;
++      }
++      g_warning("Failed to close the running rofi instance.");
++      return -1;
++    }
++
+     g_warning("Failed to set lock on pidfile: Rofi already running?");
+     g_warning("Got error: %d %s", retv, g_strerror(errno));
+-    if (kill_running) {
++    if (mode == ROFI_PID_FILE_REPLACE) {
+       char buffer[64] = {
+           0,
+       };
+@@ -623,12 +638,17 @@ int create_pid_file(const char *pidfile, gboolean kill_running) {
+         }
+       }
+       remove_pid_file(fd);
+-      return create_pid_file(pidfile, FALSE);
++      return create_pid_file(pidfile, ROFI_PID_FILE_OPEN);
+     }
+
+     remove_pid_file(fd);
+     return -1;
+   }
++  if (fcntl(fd, F_SETLK, &owner) < 0) {
++    g_warning("Failed to record the pid file lock owner: %s", g_strerror(errno));
++    remove_pid_file(fd);
++    return -1;
++  }
+   if (ftruncate(fd, (off_t)0) == 0) {
+     // Write pid, not needed, but for completeness sake.
+     char buffer[64];
+diff --git a/source/rofi.c b/source/rofi.c
+index 2e0de6d..c365c79 100644
+--- a/source/rofi.c
++++ b/source/rofi.c
+@@ -320,6 +320,8 @@ static void print_main_application_options(int is_term) {
+   print_help_msg("-v,-version", "", "Print the version number and exit.", NULL,
+                  is_term);
+   print_help_msg("-dmenu", "", "Start in dmenu mode.", NULL, is_term);
++  print_help_msg("-toggle", "", "Close the running instance or start a new one.",
++                 NULL, is_term);
+   print_help_msg("-display", "[string]", "X server to contact.", "${DISPLAY}",
+                  is_term);
+   print_help_msg("-h,-help", "", "This help message.", NULL, is_term);
+@@ -833,7 +835,7 @@ static gboolean setup_modes(void) {
+ void rofi_quit_main_loop(void) { g_main_loop_quit(main_loop); }
+
+ static gboolean main_loop_signal_handler_int(G_GNUC_UNUSED gpointer data) {
+-  // Break out of loop.
++  rofi_set_return_code(EXIT_SUCCESS);
+   g_main_loop_quit(main_loop);
+   return G_SOURCE_CONTINUE;
+ }
+@@ -1346,13 +1348,28 @@ int main(int argc, char *argv[]) {
+   rofi_icon_fetcher_init();
+   TICK_N("Icon fetcher initialize");
+
+-  gboolean kill_running = FALSE;
+-  if (find_arg("-replace") >= 0) {
+-    kill_running = TRUE;
++  gboolean toggle_running = find_arg("-toggle") >= 0;
++  gboolean replace_running = find_arg("-replace") >= 0;
++  if (toggle_running && replace_running) {
++    g_warning("-toggle and -replace cannot be used together.");
++    cleanup();
++    return EXIT_FAILURE;
++  }
++
++  // Handle SIGINT before publishing the pid file lock.
++  g_unix_signal_add(SIGINT, main_loop_signal_handler_int, NULL);
++  RofiPidFileMode pid_mode = ROFI_PID_FILE_OPEN;
++  if (toggle_running) {
++    pid_mode = ROFI_PID_FILE_TOGGLE;
++  } else if (replace_running) {
++    pid_mode = ROFI_PID_FILE_REPLACE;
+   }
+-  // Create pid file
+-  int pfd = create_pid_file(pidfile, kill_running);
++  int pfd = create_pid_file(pidfile, pid_mode);
+   TICK_N("Pid file created");
++  if (pfd == ROFI_PID_FILE_TOGGLED) {
++    cleanup();
++    return EXIT_SUCCESS;
++  }
+   if (pfd < 0) {
+     cleanup();
+     return EXIT_FAILURE;
+@@ -1372,10 +1389,6 @@ int main(int argc, char *argv[]) {
+   rofi_theme_parse_process_links();
+   TICK_N("Theme setup");
+
+-  // Setup signal handling sources.
+-  // SIGINT
+-  g_unix_signal_add(SIGINT, main_loop_signal_handler_int, NULL);
+-
+   g_idle_add(startup, NULL);
+
+   // Start mainloop.
+diff --git a/test/helper-pidfile.c b/test/helper-pidfile.c
+index b7a397e..6958452 100644
+--- a/test/helper-pidfile.c
++++ b/test/helper-pidfile.c
+@@ -34,8 +34,11 @@
+ #include <glib.h>
+ #include <helper.h>
+ #include <locale.h>
++#include <signal.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <sys/wait.h>
++#include <unistd.h>
+
+ static int test = 0;
+
+@@ -95,18 +98,54 @@ int main(G_GNUC_UNUSED int argc, G_GNUC_UNUSED char **argv) {
+   // Tests basic functionality of writing it, locking, seeing if I can write
+   // same again And close/reopen it again.
+   {
+-    const char *tmpd = g_get_tmp_dir();
++    char *tmpd = g_dir_make_tmp("rofi-pid-test-XXXXXX", NULL);
++    TASSERT(tmpd != NULL);
+     char *path = g_build_filename(tmpd, "rofi-pid.pid", NULL);
+-    TASSERT(create_pid_file(NULL, FALSE) == -1);
+-    int fd = create_pid_file(path, FALSE);
++    TASSERT(create_pid_file(NULL, ROFI_PID_FILE_OPEN) == -1);
++    int fd = create_pid_file(path, ROFI_PID_FILE_OPEN);
+     TASSERT(fd >= 0);
+-    int fd2 = create_pid_file(path, FALSE);
++    int fd2 = create_pid_file(path, ROFI_PID_FILE_OPEN);
+     TASSERT(fd2 < 0);
+
+     remove_pid_file(fd);
+-    fd = create_pid_file(path, FALSE);
++
++    int ready[2];
++    TASSERT(pipe(ready) == 0);
++    pid_t child = fork();
++    TASSERT(child >= 0);
++    if (child == 0) {
++      close(ready[0]);
++      alarm(5);
++      sigset_t signals;
++      sigemptyset(&signals);
++      sigaddset(&signals, SIGINT);
++      TASSERT(sigprocmask(SIG_BLOCK, &signals, NULL) == 0);
++      fd = create_pid_file(path, ROFI_PID_FILE_TOGGLE);
++      TASSERT(fd >= 0);
++      // Toggle must use the lock owner even before the file has a PID.
++      TASSERT(ftruncate(fd, 0) == 0);
++      TASSERT(write(ready[1], "1", 1) == 1);
++      int sig;
++      TASSERT(sigwait(&signals, &sig) == 0 && sig == SIGINT);
++      remove_pid_file(fd);
++      _exit(EXIT_SUCCESS);
++    }
++
++    close(ready[1]);
++    char flag;
++    TASSERT(read(ready[0], &flag, 1) == 1);
++    close(ready[0]);
++    TASSERT(create_pid_file(path, ROFI_PID_FILE_TOGGLE) == ROFI_PID_FILE_TOGGLED);
++    int status;
++    TASSERT(waitpid(child, &status, 0) == child);
++    TASSERT(WIFEXITED(status) && WEXITSTATUS(status) == EXIT_SUCCESS);
++
++    fd = create_pid_file(path, ROFI_PID_FILE_TOGGLE);
+     TASSERT(fd >= 0);
+     remove_pid_file(fd);
+-    free(path);
++    TASSERT(unlink(path) == 0);
++    TASSERT(rmdir(tmpd) == 0);
++    g_free(path);
++    g_free(tmpd);
+   }
+ }
