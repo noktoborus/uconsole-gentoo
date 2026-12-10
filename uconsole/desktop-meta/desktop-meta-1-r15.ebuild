@@ -51,5 +51,6 @@ RDEPEND="
 	niri? (
 		>=gui-wm/niri-26.04_p20261209[systemd,uconsole]
 		gui-apps/nirimod
+		gui-apps/xwayland-satellite
 	)
 "

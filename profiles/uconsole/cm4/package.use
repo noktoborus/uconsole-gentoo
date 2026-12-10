@@ -7,5 +7,6 @@ dev-embedded/rpi-eeprom pi4
 app-misc/keyd uconsole
 gui-apps/swayidle -elogind systemd uconsole
 gui-apps/swaylock uconsole
+gui-apps/xwayland-satellite fontconfig systemd
 gui-wm/niri uconsole
 x11-misc/rofi uconsole
