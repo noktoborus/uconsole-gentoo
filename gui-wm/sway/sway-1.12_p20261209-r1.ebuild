@@ -55,7 +55,7 @@ RDEPEND="
 		sys-apps/dbus
 		sys-apps/systemd
 		sys-apps/util-linux
-		!<uconsole/sway-desktop-1-r7
+		!<uconsole/desktop-meta-1-r7
 	)
 	x11-misc/xkeyboard-config
 "

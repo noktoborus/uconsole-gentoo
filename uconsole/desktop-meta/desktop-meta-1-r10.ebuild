@@ -1,26 +1,19 @@
-# The desktop of the uConsole on uconsole/system-base: sway and its pieces,
-# the login by greetd and ReGreet, Plymouth, homes of homed, the keyring,
-# PipeWire, drowse, the portals, Thunar, Bluetooth. Fonts, codecs and other
-# programs are the choice of the user. The services are turned on by the
-# user (repo-uconsole/README.md).
-
 EAPI=8
 
 S=${WORKDIR}
 
-DESCRIPTION="The desktop of the uConsole: sway, the login screen, the sound, the files"
+DESCRIPTION="Desktop packages for the uConsole with Sway or Niri"
 HOMEPAGE="https://www.clockworkpi.com/uconsole"
 
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="arm64"
+IUSE="+sway niri"
+REQUIRED_USE="|| ( sway niri )"
 
 RDEPEND="
 	uconsole/system-base
-	>=gui-wm/sway-1.12_p20261209[systemd]
-	gui-apps/swayidle
-	gui-apps/swaylock
-	gui-apps/waybar
+	gui-apps/waybar[niri?]
 	>=x11-misc/rofi-2.0.0[wayland]
 	gui-apps/swaync
 	gui-apps/grim
@@ -41,7 +34,6 @@ RDEPEND="
 	gnome-extra/polkit-gnome
 	sys-apps/xdg-desktop-portal
 	sys-apps/xdg-desktop-portal-gtk
-	gui-libs/xdg-desktop-portal-wlr
 	x11-misc/xdg-user-dirs
 	xfce-base/thunar
 	xfce-base/thunar-volman
@@ -49,4 +41,11 @@ RDEPEND="
 	sys-fs/udisks
 	net-wireless/blueman
 	gnome-extra/gnome-power-manager
+	sway? (
+		>=gui-wm/sway-1.12_p20261209[systemd]
+		gui-apps/swayidle
+		gui-apps/swaylock
+		gui-libs/xdg-desktop-portal-wlr
+	)
+	niri? ( >=gui-wm/niri-26.04_p20261209[systemd] )
 "

@@ -4,5 +4,8 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-
+	<use>
+		<flag name="niri">Install the Niri desktop session</flag>
+		<flag name="sway">Install the Sway desktop session</flag>
+	</use>
 </pkgmetadata>

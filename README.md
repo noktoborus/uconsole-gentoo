@@ -25,13 +25,24 @@ archives. See [kernel archives](.github/README.md#kernel-archives).
 
 ## Desktop defaults
 
-The `uconsole/sway-desktop` package installs the Sway desktop.
+The `uconsole/desktop-meta` package installs the uConsole desktop.
+Sway is enabled by default. To choose another setup, add one of these
+lines to `/etc/portage/package.use`:
+
+```text
+uconsole/desktop-meta -sway niri
+uconsole/desktop-meta sway niri
+```
+
+The first line installs Niri alone. The second installs both sessions.
+Select the session in ReGreet.
+
 Packages in `app-config` ship default settings for apps such as Sway,
 Waybar, and the ReGreet login screen.
 
-ReGreet starts Sway with `sway-session`. To start it from a TTY, run
-`sway-session`. It starts the systemd session and XDG Autostart after
-Sway sets up its display, then cleans up when Sway exits.
+To start a session from a TTY, run `sway-session` or `niri-session`.
+`sway-session` starts the systemd session and XDG Autostart after Sway
+sets up its display, then cleans up when Sway exits.
 
 The login screen uses the dark uConsole panel colors by default.
 Run `eselect regreet-theme list` to see the themes and which one is active.
