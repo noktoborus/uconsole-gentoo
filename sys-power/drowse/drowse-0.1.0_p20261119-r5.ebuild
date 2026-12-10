@@ -206,7 +206,8 @@ src_install() {
 	fi
 	if use sway; then
 		printf '%s\n' '# Set the idle hint of this session for logind.' \
-			'exec swayidle idlehint 1' > "${T}/80-idlehint.conf" || die
+			'exec test -r /etc/swayidle/config && exec swayidle -w || exec swayidle idlehint 1' \
+			> "${T}/80-idlehint.conf" || die
 		insinto /etc/sway/config.d
 		doins "${T}/80-idlehint.conf"
 	fi

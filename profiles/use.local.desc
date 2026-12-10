@@ -7,6 +7,7 @@ dev-embedded/rpi-eeprom:pi4 - Install bootloader firmware for Raspberry Pi 4 (BC
 dev-embedded/rpi-eeprom:pi5 - Install bootloader firmware for Raspberry Pi 5 (BCM2712)
 dev-libs/date:only-c-locale - Build only the C locale
 games-util/steam-arm64:beta - The first run installs the client of the channel publicbeta of Valve, not the stable one
+gui-apps/swayidle:uconsole - Install idle, lock, and display power settings for the uConsole
 gui-apps/swaync:pulseaudio - Build the volume widget of the control center with media-libs/libpulse
 gui-apps/waybar:backlight - Enable module that controls the current backlight level
 gui-apps/waybar:evdev - Enable libevdev support for evdev related features

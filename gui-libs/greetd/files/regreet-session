@@ -1,6 +1,6 @@
 #!/bin/sh
 
-swayidle -w idlehint 1 timeout 600 'systemctl poweroff' &
+swayidle -w -C /dev/null idlehint 1 timeout 600 'systemctl poweroff' &
 idle_pid=$!
 regreet --config /etc/greetd/uconsole/regreet.toml --style /etc/greetd/uconsole/regreet.css &
 regreet_pid=$!

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>noktoborus@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="uconsole">Install idle, lock, and display power settings for the uConsole</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">swaywm/swayidle</remote-id>
+	</upstream>
+</pkgmetadata>

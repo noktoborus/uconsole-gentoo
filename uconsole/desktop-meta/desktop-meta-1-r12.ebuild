@@ -19,6 +19,7 @@ RDEPEND="
 	gui-apps/grim
 	gui-apps/slurp
 	gui-apps/wl-clipboard
+	gui-apps/wlopm
 	app-misc/keyd[uconsole]
 	x11-terms/zyterm
 	gui-libs/greetd[uconsole(-)]

@@ -5,3 +5,4 @@ sys-boot/uconsole-pi-firmware cm5
 dev-embedded/rpi-eeprom pi5
 
 app-misc/keyd uconsole
+gui-apps/swayidle -elogind systemd uconsole

@@ -1,0 +1,3 @@
+idlehint 1
+lock 'swaylock -f'
+timeout 600 'loginctl lock-session && wlopm --off "*"' resume 'wlopm --on "*"'
