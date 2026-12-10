@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>noktoborus@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="gdk-pixbuf">Load background images in formats other than PNG</flag>
+		<flag name="uconsole">Install the uConsole lock screen settings and dark theme</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">swaywm/swaylock</remote-id>
+	</upstream>
+</pkgmetadata>

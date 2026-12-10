@@ -5,7 +5,7 @@
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
 	<use>
-		<flag name="uconsole">Install idle, lock, and display power settings for the uConsole</flag>
+		<flag name="uconsole">Start screen locking and display power control through XDG Autostart on the uConsole</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">swaywm/swayidle</remote-id>

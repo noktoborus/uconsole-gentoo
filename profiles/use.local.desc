@@ -7,7 +7,9 @@ dev-embedded/rpi-eeprom:pi4 - Install bootloader firmware for Raspberry Pi 4 (BC
 dev-embedded/rpi-eeprom:pi5 - Install bootloader firmware for Raspberry Pi 5 (BCM2712)
 dev-libs/date:only-c-locale - Build only the C locale
 games-util/steam-arm64:beta - The first run installs the client of the channel publicbeta of Valve, not the stable one
-gui-apps/swayidle:uconsole - Install idle, lock, and display power settings for the uConsole
+gui-apps/swayidle:uconsole - Start screen locking and display power control through XDG Autostart on the uConsole
+gui-apps/swaylock:gdk-pixbuf - Load background images in formats other than PNG
+gui-apps/swaylock:uconsole - Install the uConsole lock screen settings and dark theme
 gui-apps/swaync:pulseaudio - Build the volume widget of the control center with media-libs/libpulse
 gui-apps/waybar:backlight - Enable module that controls the current backlight level
 gui-apps/waybar:evdev - Enable libevdev support for evdev related features
@@ -27,6 +29,7 @@ gui-libs/greetd:uconsole - Use Cage and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind
 gui-wm/niri:screencast-gnome - Share screens and windows through sys-apps/xdg-desktop-portal-gnome
 gui-wm/niri:screencast-wlr - Share screens and windows through gui-libs/xdg-desktop-portal-wlr
+gui-wm/niri:uconsole - Install the uConsole settings in /etc/niri/config.kdl
 gui-wm/sway:drm - Build against gui-libs/wlroots with the DRM backend
 gui-wm/sway:libinput - Build against gui-libs/wlroots with the libinput backend
 gui-wm/sway:session - Build against gui-libs/wlroots with session support
@@ -48,7 +51,7 @@ sys-kernel/uconsole-pi-kernel-bin:cm4 - Install the CM4 kernel and its module bu
 sys-kernel/uconsole-pi-kernel-bin:cm5 - Install the 4 KiB CM5 kernel and its module build tree
 sys-kernel/uconsole-pi-kernel-bin:cm5-16k - Install the 16 KiB CM5 kernel and its module build tree alongside the 4 KiB kernel
 sys-power/drowse:cm5-tuned - Install the profiles of sys-apps/tuned cm5-powersave and cm5-powersave-no-radio (a Raspberry Pi 5 or CM5 while idle) as profiles, not only as examples
-sys-power/drowse:sway - Install /etc/sway/config.d/80-idlehint.conf: a gui-apps/swayidle that sets the idle hint of the session of sway for logind, which drowse needs
+sys-power/drowse:idlehint - Start gui-apps/swayidle with XDG Autostart to report session idle state to logind
 sys-power/drowse:waybar - Install the module of gui-apps/waybar and its style in /etc/xdg/waybar
 uconsole/desktop-meta:niri - Install the Niri desktop session
 uconsole/desktop-meta:sway - Install the Sway desktop session

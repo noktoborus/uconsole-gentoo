@@ -1,0 +1,6 @@
+#!/bin/sh
+
+[ -n "${WAYLAND_DISPLAY:-}" ] || exit 0
+
+# Screen lock and power timers run in a separate instance.
+exec swayidle -w -C /dev/null idlehint 1

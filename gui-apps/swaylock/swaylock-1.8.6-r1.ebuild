@@ -3,10 +3,10 @@
 
 EAPI=8
 
-inherit meson verify-sig
+inherit fcaps meson verify-sig
 
-DESCRIPTION="Idle management daemon for Wayland"
-HOMEPAGE="https://github.com/swaywm/swayidle"
+DESCRIPTION="Screen locker for Wayland"
+HOMEPAGE="https://github.com/swaywm/swaylock"
 SRC_URI="https://github.com/swaywm/${PN}/releases/download/v${PV}/${P}.tar.gz
 	verify-sig? ( https://github.com/swaywm/${PN}/releases/download/v${PV}/${P}.tar.gz.sig )
 "
@@ -14,28 +14,24 @@ SRC_URI="https://github.com/swaywm/${PN}/releases/download/v${PV}/${P}.tar.gz
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="elogind systemd uconsole"
-REQUIRED_USE="
-	?? ( elogind systemd )
-	uconsole? ( || ( elogind systemd ) )
-"
+IUSE="+gdk-pixbuf +pam uconsole"
 
 DEPEND="
 	dev-libs/wayland
-	elogind? ( >=sys-auth/elogind-237[policykit] )
-	systemd? ( >=sys-apps/systemd-237[policykit] )
-"
-RDEPEND="
-	${DEPEND}
-	uconsole? (
-		gui-apps/swaylock
-		gui-apps/wlopm
+	x11-libs/cairo
+	x11-libs/libxkbcommon
+	gdk-pixbuf? (
+		dev-libs/glib:2
+		x11-libs/gdk-pixbuf:2
 	)
+	pam? ( sys-libs/pam )
+	!pam? ( virtual/libcrypt:= )
 "
+RDEPEND="${DEPEND}"
 BDEPEND="
 	app-text/scdoc
-	>=dev-util/wayland-scanner-1.14.91
-	>=dev-libs/wayland-protocols-1.40
+	>=dev-libs/wayland-protocols-1.25
+	>=dev-util/wayland-scanner-1.15
 	virtual/pkgconfig
 	verify-sig? ( sec-keys/openpgp-keys-emersion )
 "
@@ -43,26 +39,26 @@ VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/openpgp-keys/emersion.asc"
 
 src_configure() {
 	local emesonargs=(
+		$(meson_feature pam)
+		$(meson_feature gdk-pixbuf)
 		-Dman-pages=enabled
 		-Dfish-completions=true
 		-Dzsh-completions=true
 		-Dbash-completions=true
 	)
-	if use systemd; then
-		emesonargs+=( -Dlogind=enabled -Dlogind-provider=systemd )
-	elif use elogind; then
-		emesonargs+=( -Dlogind=enabled -Dlogind-provider=elogind )
-	else
-		emesonargs+=( -Dlogind=disabled )
-	fi
 
 	meson_src_configure
 }
 
 src_install() {
 	meson_src_install
+	use pam || fperms u+s /usr/bin/swaylock
 	if use uconsole; then
-		insinto /etc/swayidle
+		insinto /etc/swaylock
 		doins "${FILESDIR}/config"
 	fi
+}
+
+pkg_postinst() {
+	use pam || fcaps -M u-s cap_dac_read_search usr/bin/swaylock
 }

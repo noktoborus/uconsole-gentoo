@@ -13,6 +13,8 @@ REQUIRED_USE="|| ( sway niri )"
 
 RDEPEND="
 	uconsole/system-base
+	gui-apps/swayidle[systemd,uconsole]
+	gui-apps/swaylock[uconsole]
 	gui-apps/waybar[niri?]
 	>=x11-misc/rofi-2.0.0[wayland]
 	gui-apps/swaync
@@ -44,12 +46,10 @@ RDEPEND="
 	gnome-extra/gnome-power-manager
 	sway? (
 		>=gui-wm/sway-1.12_p20261209[systemd]
-		gui-apps/swayidle
-		gui-apps/swaylock
 		gui-libs/xdg-desktop-portal-wlr
 	)
 	niri? (
-		>=gui-wm/niri-26.04_p20261209[systemd]
+		>=gui-wm/niri-26.04_p20261209[systemd,uconsole]
 		gui-apps/nirimod
 	)
 "

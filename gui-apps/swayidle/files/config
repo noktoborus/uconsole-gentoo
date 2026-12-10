@@ -1,3 +1,2 @@
-idlehint 1
 lock 'swaylock -f'
-timeout 600 'loginctl lock-session && wlopm --off "*"' resume 'wlopm --on "*"'
+timeout 300 'loginctl lock-session && if [ "$XDG_CURRENT_DESKTOP" = niri ]; then niri msg action power-off-monitors; else wlopm --off "*"; fi' resume 'if [ "$XDG_CURRENT_DESKTOP" = niri ]; then niri msg action power-on-monitors; else wlopm --on "*"; fi'

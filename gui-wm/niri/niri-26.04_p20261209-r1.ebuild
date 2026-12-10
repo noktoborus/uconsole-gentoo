@@ -490,7 +490,7 @@ LICENSE+="
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
-IUSE="+dbus screencast-gnome +screencast-wlr systemd"
+IUSE="+dbus screencast-gnome +screencast-wlr systemd uconsole"
 REQUIRED_USE="
 	?? ( screencast-gnome screencast-wlr )
 	screencast-gnome? ( dbus ${LLVM_REQUIRED_USE} )
@@ -574,8 +574,10 @@ src_install() {
 		> "${T}/default-config.kdl" || die
 	doins "${T}/default-config.kdl"
 
-	insinto /etc/niri
-	doins "${FILESDIR}/config.kdl"
+	if use uconsole; then
+		insinto /etc/niri
+		doins "${FILESDIR}/config.kdl"
+	fi
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop

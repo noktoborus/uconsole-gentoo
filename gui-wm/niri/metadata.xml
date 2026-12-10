@@ -8,6 +8,7 @@
 	<use>
 		<flag name="screencast-gnome">Share screens and windows through <pkg>sys-apps/xdg-desktop-portal-gnome</pkg></flag>
 		<flag name="screencast-wlr">Share screens and windows through <pkg>gui-libs/xdg-desktop-portal-wlr</pkg></flag>
+		<flag name="uconsole">Install the uConsole settings in /etc/niri/config.kdl</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">niri-wm/niri</remote-id>

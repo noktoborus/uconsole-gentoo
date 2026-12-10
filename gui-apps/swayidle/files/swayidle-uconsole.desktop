@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=uConsole screen idle settings
+Exec=swayidle -w
+NoDisplay=true

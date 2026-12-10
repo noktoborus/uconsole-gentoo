@@ -166,17 +166,14 @@ LICENSE="MIT"
 LICENSE+=" BSD LGPL-2.1+ MIT Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="cm5-tuned sway waybar"
+IUSE="cm5-tuned +idlehint waybar"
 
 DEPEND="sys-apps/systemd"
 RDEPEND="
 	${DEPEND}
 	sys-apps/dbus
 	cm5-tuned? ( sys-apps/tuned )
-	sway? (
-		gui-wm/sway
-		gui-apps/swayidle
-	)
+	idlehint? ( gui-apps/swayidle[systemd] )
 	waybar? ( gui-apps/waybar )
 "
 BDEPEND="virtual/pkgconfig"
@@ -204,12 +201,11 @@ src_install() {
 		insinto /etc/xdg/waybar
 		doins waybar/drowse.jsonc waybar/drowse.css
 	fi
-	if use sway; then
-		printf '%s\n' '# Set the idle hint of this session for logind.' \
-			'exec test -r /etc/swayidle/config && exec swayidle -w || exec swayidle idlehint 1' \
-			> "${T}/80-idlehint.conf" || die
-		insinto /etc/sway/config.d
-		doins "${T}/80-idlehint.conf"
+	if use idlehint; then
+		exeinto /usr/libexec/drowse
+		doexe "${FILESDIR}/drowse-idlehint"
+		insinto /etc/xdg/autostart
+		doins "${FILESDIR}/drowse-idlehint.desktop"
 	fi
 	dodoc README.md REQUIREMENTS.md
 	# The profile of TuneD is an example the user copies by hand; kept
