@@ -24,6 +24,7 @@ gui-apps/waybar:pipewire - Enable support for pipewire
 gui-apps/waybar:pulseaudio - Enable support for volume control via PulseAudio
 gui-apps/waybar:sndio - Enable support for volume control via sndio
 gui-apps/waybar:tray - Enable support for tray
+gui-apps/waybar:uconsole - Install Waybar settings for the Sway and Niri sessions on the uConsole
 gui-apps/waybar:wifi - Enable support for wifi/rfkill
 gui-libs/greetd:uconsole - Use Cage and ReGreet for the login screen
 gui-libs/xdg-desktop-portal-wlr:elogind - Enable support for rootless session via elogind

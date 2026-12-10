@@ -1,0 +1,7 @@
+{
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": ["sway/window"],
+    "sway/window": {
+        "max-length": 36
+    }
+}

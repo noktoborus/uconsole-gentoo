@@ -27,6 +27,7 @@
 		<flag name="pipewire">Enable support for pipewire</flag>
 		<flag name="pulseaudio">Enable support for volume control via PulseAudio</flag>
 		<flag name="tray">Enable support for tray</flag>
+		<flag name="uconsole">Install Waybar settings for the Sway and Niri sessions on the uConsole</flag>
 		<flag name="wifi">Enable support for wifi/rfkill</flag>
 	</use>
 	<upstream>

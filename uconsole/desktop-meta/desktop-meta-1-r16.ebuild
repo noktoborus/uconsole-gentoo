@@ -15,7 +15,7 @@ RDEPEND="
 	uconsole/system-base
 	gui-apps/swayidle[systemd,uconsole]
 	gui-apps/swaylock[uconsole]
-	gui-apps/waybar[niri?]
+	gui-apps/waybar[niri?,uconsole]
 	>=x11-misc/rofi-2.1.2-r1[uconsole,wayland]
 	gui-apps/swaync
 	gui-apps/grim

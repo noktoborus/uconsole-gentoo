@@ -1,0 +1,7 @@
+{
+    "modules-left": ["niri/workspaces"],
+    "modules-center": ["niri/window"],
+    "niri/window": {
+        "max-length": 36
+    }
+}
