@@ -47,5 +47,8 @@ RDEPEND="
 		gui-apps/swaylock
 		gui-libs/xdg-desktop-portal-wlr
 	)
-	niri? ( >=gui-wm/niri-26.04_p20261209[systemd] )
+	niri? (
+		>=gui-wm/niri-26.04_p20261209[systemd]
+		gui-apps/nirimod
+	)
 "

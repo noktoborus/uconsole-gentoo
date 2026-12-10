@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NiriMod
+GenericName=Compositor Settings
+Exec=nirimod
+Icon=io.github.nirimod
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true
