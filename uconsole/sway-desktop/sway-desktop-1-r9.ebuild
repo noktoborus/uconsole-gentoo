@@ -50,10 +50,3 @@ RDEPEND="
 	net-wireless/blueman
 	gnome-extra/gnome-power-manager
 "
-
-src_install() {
-	insinto /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
-	doins "${FILESDIR}"/thunar-volman.xml
-	insinto /etc/xdg/autostart
-	doins "${FILESDIR}"/thunar-daemon.desktop
-}
