@@ -1,17 +1,48 @@
 From ef9e75e67966b6cedefc70257c749b07907b00b0 Mon Sep 17 00:00:00 2001
 From: Noktoborus <noktoborus@gmail.com>
 Date: Mon, 16 Nov 2026 17:52:50 +0000
-Subject: [PATCH 16/16] overlays: clockworkpi-uconsole-cm5: toggle display or
- suspend with the power key
+Subject: [PATCH 16/16] overlays: uconsole: configure the CM4 and CM5 power key
 
-A short press of the AXP228 key sends KEY_DISPLAYTOGGLE. A press of
+On CM4 and CM5, a short press of the AXP22x key sends KEY_DISPLAYTOGGLE. A press of
 2.5 s sends KEY_SLEEP. Logind handles it with HandleSuspendKey=.
 A press of 10 s cuts the power.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
+ .../clockworkpi-uconsole-cm4-overlay.dts         | 14 ++++++++++++++
  .../clockworkpi-uconsole-cm5-overlay.dts         | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ 2 files changed, 30 insertions(+)
+
+diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
+--- a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
++++ b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm4-overlay.dts
+@@ -1,5 +1,6 @@
+ /dts-v1/;
+ /plugin/;
++#include <dt-bindings/input/input.h>
+ 
+ /{
+ 	compatible = "brcm,bcm2835";
+@@ -102,6 +103,19 @@
+ 				interrupt-parent = <&gpio>;
+ 				interrupts = <2 8>;  /* IRQ_TYPE_EDGE_FALLING */
+ 				irq-gpios = <&gpio 2 0>;
++
++				x-powers,pek-power-off-ms = <10000>;
++
++				pek-short-press {
++					linux,input-type = <EV_KEY>;
++					linux,code = <KEY_DISPLAYTOGGLE>;
++				};
++
++				pek-long-press {
++					linux,input-type = <EV_KEY>;
++					linux,code = <KEY_SLEEP>;
++					x-powers,time-ms = <2500>;
++				};
+ 
+ 				regulators {
+ 
 
 diff --git a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts b/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts
 --- a/arch/arm/boot/dts/overlays/clockworkpi-uconsole-cm5-overlay.dts

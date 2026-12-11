@@ -4,7 +4,7 @@
 
 [pi4]
 hdmi_enable_4kp60=1
-dtoverlay=clockworkpi-uconsole
+dtoverlay=clockworkpi-uconsole-cm4
 dtoverlay=vc4-kms-v3d-pi4,cma-384
 enable_uart=1
 arm_freq_min=400
