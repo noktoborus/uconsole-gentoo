@@ -108,6 +108,8 @@ src_install() {
 	meson_src_install
 	insinto /usr/share/xdg-desktop-portal
 	doins "${FILESDIR}/sway-portals.conf"
+	insinto /etc/sway/config.d
+	doins "${FILESDIR}/60-uconsole-display-toggle.conf"
 	if use systemd; then
 		dosym ../libexec/sway-session-systemd /usr/bin/sway-session
 		exeinto /usr/libexec
