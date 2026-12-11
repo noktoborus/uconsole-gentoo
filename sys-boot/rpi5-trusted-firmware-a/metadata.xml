@@ -4,10 +4,6 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-	<use>
-		<flag name="cm4">Build and install Trusted Firmware-A for Raspberry Pi Compute Module 4</flag>
-		<flag name="cm5">Build and install Trusted Firmware-A for Raspberry Pi Compute Module 5</flag>
-	</use>
 	<upstream>
 		<remote-id type="github">raspberrypi/arm-trusted-firmware</remote-id>
 	</upstream>

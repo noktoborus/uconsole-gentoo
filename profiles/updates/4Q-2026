@@ -7,3 +7,4 @@ move uconsole/wireplumber-sway app-config/wireplumber-sway
 move uconsole/zyterm-sway app-config/zyterm-sway
 move app-config/google-chrome-disable-ech www-client/google-chrome-disable-ech
 move uconsole/sway-desktop uconsole/desktop-meta
+move sys-boot/rpi-trusted-firmware-a sys-boot/rpi5-trusted-firmware-a

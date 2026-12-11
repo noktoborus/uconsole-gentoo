@@ -5,8 +5,8 @@ and CM5 16 KiB kernels are untested on hardware.
 
 The kernel includes patches for suspend to RAM and resume on CM5.
 Suspend also needs Trusted Firmware-A with system suspend support.
-On the uConsole CM5, install `sys-boot/rpi-trusted-firmware-a[cm5]`
-and set `armstub=bl31-cm5.bin` under `[pi5]` in `/boot/config.txt`.
+On the uConsole CM5, install `sys-boot/rpi5-trusted-firmware-a`
+and set `armstub=bl31-rpi5.bin` under `[pi5]` in `/boot/config.txt`.
 By default, the RTC wakes the CM5 every five seconds to check the AXP228
 power button. The kernel looks up the AXP228 on the I²C bus before suspend
 and checks that it has a register map and an IRQ. During polling it
