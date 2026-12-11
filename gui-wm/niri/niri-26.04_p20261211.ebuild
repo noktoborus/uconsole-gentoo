@@ -460,7 +460,7 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-NIRI_COMMIT="7aa0d0ea570a4d71cc709586a0a709ea9ca97a3a"
+NIRI_COMMIT="57fceb56f701c992954fa967fc828f9d378cc004"
 SMITHAY_COMMIT="2bfaac35071c939d093102ccb4edec072c55fe5b"
 declare -A GIT_CRATES=(
 	[smithay]="https://github.com/Smithay/smithay;${SMITHAY_COMMIT}"
