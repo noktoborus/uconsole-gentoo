@@ -1,2 +1,2 @@
 lock 'swaylock -f'
-timeout 300 'loginctl lock-session && if [ "$XDG_CURRENT_DESKTOP" = niri ]; then niri msg action power-off-monitors; else wlopm --off "*"; fi' resume 'if [ "$XDG_CURRENT_DESKTOP" = niri ]; then niri msg action power-on-monitors; else wlopm --on "*"; fi'
+timeout 300 'loginctl lock-session && /usr/libexec/uconsole-display-power off' resume '/usr/libexec/uconsole-display-power on'

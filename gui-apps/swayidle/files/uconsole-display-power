@@ -1,0 +1,70 @@
+#!/bin/sh
+
+niri_set_outputs() {
+    printf '%s\n' "$2" | while IFS= read -r output; do
+        niri msg output "$output" "$1" || exit
+    done
+}
+
+niri_toggle_outputs() {
+    outputs=$(niri msg outputs) || return
+    states=$(printf '%s\n' "$outputs" | awk '
+        /^Output .* \([[:alnum:]_-]+\)$/ {
+            name = $0
+            sub(/^.* \(/, "", name)
+            sub(/\)$/, "", name)
+        }
+        /^  Current mode:/ && name != "" { print "on " name; name = "" }
+        /^  Disabled$/ && name != "" { print "off " name; name = "" }
+    ')
+    connected=$(printf '%s\n' "$states" | sed -n 's/^[^ ]* //p')
+    enabled=$(printf '%s\n' "$states" | sed -n 's/^on //p')
+
+    case "$connected" in
+        '') return 0 ;;
+        *'
+'*) ;;
+        *)
+            case "$enabled" in
+                '') exec niri msg output "$connected" on ;;
+                *) exec niri msg output "$connected" off ;;
+            esac
+            ;;
+    esac
+
+    state="${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is required}/uconsole-display-power-${NIRI_SOCKET##*/}"
+    case "$enabled" in
+        '')
+            restore=$connected
+            if [ -s "$state" ]; then
+                saved=$(printf '%s\n' "$connected" | grep -Fx -f "$state")
+                restore=${saved:-$connected}
+            fi
+            niri_set_outputs on "$restore" && rm -f -- "$state"
+            ;;
+        *)
+            temporary=$(mktemp "$state.XXXXXX") || return
+            if ! { printf '%s\n' "$enabled" > "$temporary" && mv -f -- "$temporary" "$state"; }; then
+                rm -f -- "$temporary"
+                return 1
+            fi
+            niri_set_outputs off "$enabled"
+            ;;
+    esac
+}
+
+case "${1:-}" in
+    on|off|toggle) ;;
+    *) exit 2 ;;
+esac
+
+case ":${XDG_CURRENT_DESKTOP:-}:" in
+    *:niri:*)
+        case "$1" in
+            toggle) niri_toggle_outputs ;;
+            *) exec niri msg action "power-$1-monitors" ;;
+        esac
+        ;;
+    *:sway:*) exec swaymsg "output * power $1" ;;
+    *) exec wlopm "--$1" '*' ;;
+esac

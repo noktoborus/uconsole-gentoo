@@ -27,10 +27,7 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
-	uconsole? (
-		gui-apps/swaylock
-		gui-apps/wlopm
-	)
+	uconsole? ( gui-apps/swaylock )
 "
 BDEPEND="
 	app-text/scdoc
@@ -66,5 +63,7 @@ src_install() {
 		doins "${FILESDIR}/config"
 		insinto /etc/xdg/autostart
 		doins "${FILESDIR}/swayidle-uconsole.desktop"
+		exeinto /usr/libexec
+		doexe "${FILESDIR}/uconsole-display-power"
 	fi
 }
