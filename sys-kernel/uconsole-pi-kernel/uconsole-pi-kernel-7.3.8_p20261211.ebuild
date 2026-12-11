@@ -1,5 +1,5 @@
 # The kernel of the ClockworkPi uConsole: Raspberry Pi rpi-7.3.y with the
-# series of files/7.3.7/patches, for each platform of USE (cm5,
+# series of files/7.3.8/patches, for each platform of USE (cm5,
 # cm4, both side by side; cm5-16k: also the CM5 with 16K pages, beside the
 # kernel of the CM5 with 4K pages). Built in the
 # builder as each other package; the uConsole takes its binary package.
@@ -18,7 +18,7 @@ inherit mount-boot toolchain-funcs
 DESCRIPTION="Kernel of the ClockworkPi uConsole: Raspberry Pi rpi-7.3.y and its patches"
 HOMEPAGE="https://github.com/raspberrypi/linux"
 
-UCONSOLE_BASE=ca2a655ab584baa5b7b284ed3b1e0db0a56dc37a
+UCONSOLE_BASE=e7399099dc6a047f0d15383ce0f893a3359e6805
 SRC_URI="https://github.com/raspberrypi/linux/archive/${UCONSOLE_BASE}.tar.gz -> raspberrypi-linux-${UCONSOLE_BASE}.tar.gz"
 S=${WORKDIR}/linux-${UCONSOLE_BASE}
 
@@ -47,7 +47,7 @@ RDEPEND="sys-boot/uconsole-pi-firmware[cm4?,cm5?]"
 # of its kernel file (the name the firmware looks for: kernel_2712.img on
 # the CM5, kernel8.img on the CM4), its device trees, the CPU it is tuned
 # for (KCFLAGS). The fragment of the platform is
-# files/7.3.7/uconsole-<platform>.config. The device trees "-": none, the kernel
+# files/7.3.8/uconsole-<platform>.config. The device trees "-": none, the kernel
 # of the CM5 with 4K pages has the same. cm5-16k is before cm5: the last
 # kernel takes /usr/src/linux (src_install).
 pkg_setup() {
@@ -57,7 +57,7 @@ pkg_setup() {
 	use cm5 && UCONSOLE_KERNELS+=( "cm5 bcm2712_defconfig kernel_2712 bcm2712 cortex-a76" )
 }
 
-UCONSOLE_FILES="7.3.7"
+UCONSOLE_FILES="7.3.8"
 
 src_prepare() {
 	eapply "${FILESDIR}/${UCONSOLE_FILES}/patches"

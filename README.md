@@ -8,7 +8,7 @@ Suspend and resume on CM5 are a priority.
 
 ## Current status and kernel
 
-The current kernel is Linux 7.3.7. The `sys-kernel/uconsole-pi-kernel`
+The current kernel is Linux 7.3.8. The `sys-kernel/uconsole-pi-kernel`
 package has build options for both CM4 and CM5.
 The `sys-kernel/uconsole-pi-kernel-bin` package installs the published
 archives. See [kernel archives](.github/README.md#kernel-archives).
