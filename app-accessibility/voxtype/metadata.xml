@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>noktoborus@gmail.com</email>
+	</maintainer>
+	<use>
+		<flag name="meetings">Install the GTK4 window for meetings</flag>
+		<flag name="osd">Install the GTK4 on-screen indicator for dictation</flag>
+		<flag name="parakeet">Install the GGUF worker for Parakeet speech recognition</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">peteonrails/voxtype</remote-id>
+	</upstream>
+</pkgmetadata>

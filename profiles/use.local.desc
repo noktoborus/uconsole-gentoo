@@ -1,5 +1,8 @@
 # This file is generated from the metadata.xml of the packages.
 # Do not edit by hand: run use-local-desc.py of the skill gentoo-overlay.
+app-accessibility/voxtype:meetings - Install the GTK4 window for meetings
+app-accessibility/voxtype:osd - Install the GTK4 on-screen indicator for dictation
+app-accessibility/voxtype:parakeet - Install the GGUF worker for Parakeet speech recognition
 app-emulation/FEX:fexconfig - Build the FEXConfig tool
 app-emulation/FEX:qt6 - Build FEXConfig using Qt 6
 app-misc/keyd:uconsole - Handle brightness and volume keys on the uConsole

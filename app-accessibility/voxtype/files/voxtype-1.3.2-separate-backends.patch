@@ -1,0 +1,32 @@
+Keep Whisper Vulkan independent of GGUF support. Parakeet-only GGUF builds
+still compile the shared worker client, which uses the Cohere chunking checks.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -212,12 +212,7 @@
+ # The meetings window (voxtype-meetings-gtk4): plain GTK4 in a normal
+ # window, so no layer-shell and no cairo.
+ meetings-gtk4 = ["dep:gtk4"]
+-gpu-vulkan = [
+-    "whisper-rs/vulkan",
+-    "cohere-gguf",
+-    "parakeet-gguf",
+-    "gguf",
+-]
++gpu-vulkan = ["whisper-rs/vulkan"]
+ gpu-cuda = ["whisper-rs/cuda"]
+ gpu-metal = ["whisper-rs/metal"]
+ gpu-hipblas = ["whisper-rs/hipblas"]
+--- a/src/transcribe/mod.rs
++++ b/src/transcribe/mod.rs
+@@ -89,4 +89,9 @@
+-#[cfg(any(feature = "cohere", feature = "cohere-gguf", feature = "gguf"))]
++#[cfg(any(
++    feature = "cohere",
++    feature = "cohere-gguf",
++    feature = "parakeet-gguf",
++    feature = "gguf"
++))]
+ // Without the ONNX engine, voxtype only validates the settings; the chunker
+ // itself runs in voxtype-gguf-worker, which compiles this same file.
+ #[cfg_attr(not(feature = "cohere"), allow(dead_code))]

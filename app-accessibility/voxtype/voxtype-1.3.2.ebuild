@@ -1,0 +1,866 @@
+EAPI=8
+
+RUST_MIN_VER="1.92.0"
+
+CRATES="
+	accesskit@0.24.0
+	adler2@2.0.1
+	ahash@0.8.12
+	aho-corasick@1.1.4
+	allocator-api2@0.2.21
+	alsa@0.9.1
+	alsa-sys@0.3.1
+	android_system_properties@0.1.5
+	anstream@0.6.21
+	anstream@1.0.0
+	anstyle@1.0.13
+	anstyle-parse@0.2.7
+	anstyle-parse@1.0.0
+	anstyle-query@1.1.5
+	anstyle-wincon@3.0.11
+	anyhow@1.0.100
+	arc-swap@1.9.4
+	arrayvec@0.7.6
+	ash@0.38.0+1.3.281
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-io@2.6.0
+	async-lock@3.4.2
+	async-process@2.5.0
+	async-recursion@1.1.1
+	async-signal@0.2.14
+	async-task@4.7.1
+	async-trait@0.1.92
+	atk@0.18.2
+	atk-sys@0.18.2
+	atomic-waker@1.1.2
+	autocfg@1.5.0
+	base64@0.13.1
+	base64@0.22.1
+	bindgen@0.72.1
+	bit-set@0.9.1
+	bit-vec@0.9.1
+	bitflags@1.3.2
+	bitflags@2.10.0
+	bitvec@1.0.1
+	block@0.1.6
+	block-buffer@0.10.4
+	block2@0.6.2
+	blocking@1.6.2
+	bumpalo@3.19.0
+	bytemuck@1.25.0
+	bytemuck_derive@1.10.2
+	byteorder@1.5.0
+	bytes@1.12.1
+	cachedir@0.3.1
+	cairo-rs@0.18.5
+	cairo-rs@0.22.0
+	cairo-sys-rs@0.18.2
+	cairo-sys-rs@0.22.0
+	calloop@0.14.4
+	calloop-wayland-source@0.4.1
+	cassowary@0.3.0
+	castaway@0.2.4
+	cc@1.2.47
+	cesu8@1.1.0
+	cexpr@0.6.0
+	cfg-expr@0.15.8
+	cfg-expr@0.20.7
+	cfg-if@1.0.4
+	cfg_aliases@0.2.1
+	chacha20@0.10.2
+	chrono@0.4.43
+	chrono-tz@0.10.4
+	clang-sys@1.8.1
+	clap@4.5.53
+	clap_builder@4.5.53
+	clap_derive@4.5.49
+	clap_lex@0.7.6
+	clap_mangen@0.2.31
+	cmake@0.1.54
+	cocoa@0.22.0
+	codespan-reporting@0.13.1
+	color@0.3.2
+	colorchoice@1.0.4
+	combine@4.6.7
+	compact_str@0.8.1
+	compact_str@0.9.0
+	concurrent-queue@2.5.0
+	core-foundation@0.10.1
+	core-foundation@0.7.0
+	core-foundation@0.9.4
+	core-foundation-sys@0.7.0
+	core-foundation-sys@0.8.7
+	core-graphics@0.19.2
+	core-graphics@0.21.0
+	core-graphics@0.24.0
+	core-graphics-types@0.2.0
+	coreaudio-rs@0.11.3
+	coreaudio-sys@0.2.17
+	cpal@0.15.3
+	cpufeatures@0.2.17
+	cpufeatures@0.3.1
+	crc32fast@1.5.0
+	crossbeam-channel@0.5.15
+	crossbeam-deque@0.8.6
+	crossbeam-epoch@0.9.21
+	crossbeam-queue@0.3.14
+	crossbeam-utils@0.8.21
+	crossterm@0.28.1
+	crossterm_winapi@0.9.1
+	crunchy@0.2.4
+	crypto-common@0.1.7
+	cursor-icon@1.2.0
+	darling@0.20.11
+	darling@0.23.0
+	darling_core@0.20.11
+	darling_core@0.23.0
+	darling_macro@0.20.11
+	darling_macro@0.23.0
+	dary_heap@0.3.8
+	dasp_sample@0.11.0
+	data-encoding@2.11.0
+	defmt@1.1.1
+	defmt-macros@1.1.1
+	defmt-parser@1.0.0
+	deranged@0.5.8
+	derive_builder@0.20.2
+	derive_builder_core@0.20.2
+	derive_builder_macro@0.20.2
+	digest@0.10.7
+	directories@5.0.1
+	dirs@5.0.1
+	dirs@6.0.0
+	dirs-sys@0.4.1
+	dirs-sys@0.5.0
+	dispatch@0.2.0
+	dispatch2@0.3.1
+	displaydoc@0.2.5
+	dlib@0.5.3
+	dlopen2@0.7.0
+	dlopen2_derive@0.4.3
+	document-features@0.2.12
+	downcast-rs@1.2.1
+	dpi@0.1.2
+	ecolor@0.34.1
+	egui@0.34.1
+	egui-wgpu@0.34.1
+	either@1.15.0
+	emath@0.34.1
+	endi@1.1.1
+	enum-iterator@2.3.0
+	enum-iterator-derive@1.5.0
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	env_filter@2.0.0
+	env_home@0.1.0
+	env_logger@0.11.11
+	epaint@0.34.1
+	epaint_default_fonts@0.34.1
+	equivalent@1.0.2
+	errno@0.3.14
+	esaxx-rs@0.1.10
+	euclid@0.22.14
+	evdev@0.13.2
+	event-listener@5.4.1
+	event-listener-strategy@0.5.4
+	eyre@0.6.12
+	fallible-iterator@0.3.0
+	fallible-streaming-iterator@0.1.9
+	fastrand@2.3.0
+	fdeflate@0.3.7
+	fearless_simd@0.3.0
+	field-offset@0.3.6
+	filetime@0.2.26
+	find-msvc-tools@0.1.5
+	flate2@1.1.5
+	fnv@1.0.7
+	foldhash@0.1.5
+	foldhash@0.2.0
+	font-types@0.11.3
+	foreign-types@0.3.2
+	foreign-types@0.5.0
+	foreign-types-macros@0.2.3
+	foreign-types-shared@0.1.1
+	foreign-types-shared@0.3.1
+	form_urlencoded@1.2.2
+	fs_extra@1.3.0
+	fsevent-sys@4.1.0
+	funty@2.0.0
+	futures-channel@0.3.32
+	futures-core@0.3.32
+	futures-executor@0.3.32
+	futures-io@0.3.32
+	futures-lite@2.6.1
+	futures-macro@0.3.32
+	futures-sink@0.3.32
+	futures-task@0.3.32
+	futures-util@0.3.32
+	gdk@0.18.2
+	gdk-pixbuf@0.18.5
+	gdk-pixbuf@0.22.0
+	gdk-pixbuf-sys@0.18.0
+	gdk-pixbuf-sys@0.22.0
+	gdk-sys@0.18.2
+	gdk4@0.11.2
+	gdk4-sys@0.11.2
+	gdkwayland-sys@0.18.2
+	gdkx11-sys@0.18.2
+	generic-array@0.14.7
+	getrandom@0.2.16
+	getrandom@0.3.4
+	getrandom@0.4.1
+	gio@0.18.4
+	gio@0.22.6
+	gio-sys@0.18.1
+	gio-sys@0.22.0
+	gl@0.14.0
+	gl_generator@0.14.0
+	glib@0.18.5
+	glib@0.22.7
+	glib-macros@0.18.5
+	glib-macros@0.22.6
+	glib-sys@0.18.1
+	glib-sys@0.22.6
+	glob@0.3.3
+	glow@0.17.0
+	glutin_wgl_sys@0.6.1
+	gobject-sys@0.18.0
+	gobject-sys@0.22.6
+	gpu-allocator@0.28.0
+	gpu-descriptor@0.3.2
+	gpu-descriptor-types@0.2.0
+	graphene-rs@0.22.0
+	graphene-sys@0.22.0
+	gsk4@0.11.1
+	gsk4-sys@0.11.1
+	gtk@0.18.2
+	gtk-sys@0.18.2
+	gtk3-macros@0.18.2
+	gtk4@0.11.3
+	gtk4-layer-shell@0.8.0
+	gtk4-layer-shell-sys@0.6.0
+	gtk4-macros@0.11.0
+	gtk4-sys@0.11.3
+	half@2.7.1
+	hashbrown@0.14.5
+	hashbrown@0.15.5
+	hashbrown@0.16.1
+	hashlink@0.9.1
+	heck@0.4.1
+	heck@0.5.0
+	hermit-abi@0.5.2
+	hex@0.4.3
+	hexf-parse@0.2.1
+	hmac-sha256@1.1.12
+	hound@3.5.1
+	http@1.4.0
+	http-body@1.0.1
+	http-body-util@0.1.3
+	httparse@1.10.1
+	hyper@1.9.0
+	hyper-rustls@0.27.9
+	hyper-util@0.1.20
+	iana-time-zone@0.1.65
+	iana-time-zone-haiku@0.1.2
+	icalendar@0.16.17
+	icu_collections@2.1.1
+	icu_locale_core@2.1.1
+	icu_normalizer@2.1.1
+	icu_normalizer_data@2.1.1
+	icu_properties@2.1.2
+	icu_properties_data@2.1.2
+	icu_provider@2.1.1
+	id-arena@2.3.0
+	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.1
+	indenter@0.3.4
+	indexmap@2.12.1
+	indoc@2.0.7
+	inotify@0.10.2
+	inotify@0.9.6
+	inotify-sys@0.1.5
+	instability@0.3.12
+	ipnet@2.12.0
+	is_terminal_polyfill@1.70.2
+	iso8601@0.6.6
+	itertools@0.11.0
+	itertools@0.12.1
+	itertools@0.13.0
+	itertools@0.14.0
+	itoa@1.0.17
+	jiff@0.2.35
+	jiff-core@0.1.0
+	jiff-static@0.2.35
+	jni@0.21.1
+	jni-sys@0.3.0
+	jobserver@0.1.34
+	js-sys@0.3.97
+	keyboard-types@0.7.0
+	khronos-egl@6.0.0
+	khronos_api@3.1.0
+	kqueue@1.1.1
+	kqueue-sys@1.0.4
+	ksni@0.3.7
+	kurbo@0.13.0
+	lazy_static@1.5.0
+	leb128fmt@0.1.0
+	libappindicator@0.9.0
+	libappindicator-sys@0.9.0
+	libc@0.2.177
+	libloading@0.7.4
+	libloading@0.8.9
+	libloading@0.9.0
+	libm@0.2.16
+	libredox@0.1.10
+	libsqlite3-sys@0.30.1
+	libxdo@0.6.0
+	libxdo-sys@0.11.0
+	linebender_resource_handle@0.1.1
+	linux-raw-sys@0.11.0
+	linux-raw-sys@0.4.15
+	litemap@0.8.1
+	litrs@1.0.0
+	lock_api@0.4.14
+	log@0.4.29
+	lru@0.12.5
+	lru-slab@0.1.2
+	lzma-rust2@0.15.6
+	mac-notification-sys@0.6.12
+	mach2@0.4.3
+	macro_rules_attribute@0.2.2
+	macro_rules_attribute-proc_macro@0.2.2
+	malloc_buf@0.0.6
+	matchers@0.2.0
+	matrixmultiply@0.3.10
+	memchr@2.8.0
+	memmap2@0.9.10
+	memoffset@0.9.1
+	mime@0.3.17
+	mime_guess@2.0.5
+	minimal-lexical@0.2.1
+	miniz_oxide@0.8.9
+	mio@0.8.11
+	mio@1.1.0
+	monostate@0.1.18
+	monostate-impl@0.1.18
+	muda@0.17.2
+	naga@29.0.1
+	ndarray@0.16.1
+	ndarray@0.17.1
+	ndk@0.8.0
+	ndk@0.9.0
+	ndk-context@0.1.1
+	ndk-sys@0.5.0+25.2.9519653
+	ndk-sys@0.6.0+11769913
+	nix@0.29.0
+	nohash-hasher@0.2.0
+	nom@7.1.3
+	nom@8.0.0
+	nom-language@0.1.0
+	notify@6.1.1
+	nu-ansi-term@0.50.3
+	num-complex@0.4.6
+	num-conv@0.2.1
+	num-derive@0.4.2
+	num-integer@0.1.46
+	num-traits@0.2.19
+	num_cpus@1.17.0
+	num_enum@0.7.5
+	num_enum_derive@0.7.5
+	objc@0.2.7
+	objc2@0.6.4
+	objc2-app-kit@0.3.2
+	objc2-core-foundation@0.3.2
+	objc2-core-graphics@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2-metal@0.3.2
+	objc2-quartz-core@0.3.2
+	oboe@0.6.1
+	oboe-sys@0.6.1
+	once_cell@1.21.3
+	once_cell_polyfill@1.70.2
+	onig@6.5.1
+	onig_sys@69.9.1
+	option-ext@0.2.0
+	ordered-float@5.3.0
+	ordered-stream@0.2.0
+	ort@2.0.0-rc.12
+	ort-sys@2.0.0-rc.12
+	pango@0.18.3
+	pango@0.22.6
+	pango-sys@0.18.0
+	pango-sys@0.22.0
+	parakeet-rs@0.3.5
+	parking@2.2.1
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	paste@1.0.15
+	pastey@0.2.3
+	peniko@0.6.0
+	percent-encoding@2.3.2
+	phf@0.12.1
+	phf_shared@0.12.1
+	pidlock@0.1.6
+	pin-project-lite@0.2.16
+	piper@0.2.5
+	pkg-config@0.3.32
+	png@0.17.16
+	polling@3.11.0
+	pollster@0.4.0
+	portable-atomic@1.13.0
+	portable-atomic-util@0.2.4
+	potential_utf@0.1.4
+	powerfmt@0.2.0
+	ppv-lite86@0.2.21
+	presser@0.3.1
+	prettyplease@0.2.37
+	primal-check@0.3.4
+	proc-macro-crate@1.3.1
+	proc-macro-crate@2.0.0
+	proc-macro-crate@3.4.0
+	proc-macro-error@1.0.4
+	proc-macro-error-attr@1.0.4
+	proc-macro2@1.0.103
+	profiling@1.0.17
+	quick-xml@0.39.2
+	quinn@0.11.9
+	quinn-proto@0.11.19
+	quinn-udp@0.5.14
+	quote@1.0.42
+	r-efi@5.3.0
+	radium@0.7.0
+	rand@0.10.3
+	rand@0.8.5
+	rand@0.9.2
+	rand_chacha@0.3.1
+	rand_chacha@0.9.0
+	rand_core@0.10.1
+	rand_core@0.6.4
+	rand_core@0.9.3
+	rand_pcg@0.10.2
+	ratatui@0.29.0
+	raw-window-handle@0.6.2
+	raw-window-metal@1.1.0
+	rawpointer@0.2.1
+	rayon@1.11.0
+	rayon-cond@0.3.0
+	rayon-cond@0.4.0
+	rayon-core@1.13.0
+	rdev@0.5.3
+	read-fonts@0.37.0
+	realfft@3.5.0
+	redox_syscall@0.5.18
+	redox_users@0.4.6
+	redox_users@0.5.2
+	regex@1.13.1
+	regex-automata@0.4.16
+	regex-syntax@0.8.11
+	renderdoc-sys@1.1.0
+	reqwest@0.12.28
+	ring@0.17.14
+	rodio@0.19.0
+	roff@0.2.2
+	rphonetic@4.0.0
+	rrule@0.14.0
+	rubato@0.16.2
+	rusqlite@0.32.1
+	rustc-hash@1.1.0
+	rustc-hash@2.1.1
+	rustc_version@0.4.1
+	rustfft@6.4.1
+	rustix@0.38.44
+	rustix@1.1.2
+	rustls@0.23.46
+	rustls-pki-types@1.13.2
+	rustls-webpki@0.103.16
+	rustversion@1.0.22
+	ryu@1.0.22
+	same-file@1.0.6
+	scoped-tls@1.0.1
+	scopeguard@1.2.0
+	self_cell@1.2.2
+	semver@1.0.27
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_json@1.0.149
+	serde_repr@0.1.20
+	serde_spanned@0.6.9
+	serde_spanned@1.1.1
+	serde_urlencoded@0.7.1
+	sha1@0.10.6
+	sha2@0.10.9
+	sharded-slab@0.1.7
+	shlex@1.3.0
+	signal-hook@0.3.18
+	signal-hook-mio@0.2.5
+	signal-hook-registry@1.4.8
+	simd-adler32@0.3.8
+	siphasher@1.0.4
+	skrifa@0.40.0
+	slab@0.4.12
+	slotmap@1.1.1
+	smallvec@1.15.1
+	smithay-client-toolkit@0.20.0
+	socket2@0.6.1
+	socks@0.3.4
+	spirv@0.4.0+sdk-1.4.341.0
+	spm_precompiled@0.1.4
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	strength_reduce@0.2.4
+	strsim@0.11.1
+	strum@0.26.3
+	strum_macros@0.26.4
+	subtle@2.6.1
+	syn@1.0.109
+	syn@2.0.117
+	syn@3.0.9
+	sync_wrapper@1.0.2
+	synstructure@0.13.2
+	system-deps@6.2.2
+	system-deps@7.0.8
+	tao@0.32.8
+	tao-macros@0.1.3
+	tap@1.0.1
+	target-lexicon@0.12.16
+	target-lexicon@0.13.3
+	tempfile@3.23.0
+	text-processing-rs@0.2.2
+	thiserror@1.0.69
+	thiserror@2.0.17
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.17
+	thread_local@1.1.9
+	time@0.3.47
+	time-core@0.1.8
+	tinystr@0.8.2
+	tinyvec@1.11.0
+	tinyvec_macros@0.1.1
+	tokenizers@0.20.4
+	tokenizers@0.22.2
+	tokio@1.48.0
+	tokio-macros@2.6.0
+	tokio-rustls@0.26.4
+	tokio-tungstenite@0.24.0
+	toml@0.8.23
+	toml@1.1.0+spec-1.1.0
+	toml_datetime@0.6.11
+	toml_datetime@0.7.3
+	toml_datetime@1.1.1+spec-1.1.0
+	toml_edit@0.19.15
+	toml_edit@0.20.7
+	toml_edit@0.22.27
+	toml_edit@0.23.7
+	toml_parser@1.1.2+spec-1.1.0
+	toml_write@0.1.2
+	toml_writer@1.1.1+spec-1.1.0
+	tower@0.5.3
+	tower-http@0.6.10
+	tower-layer@0.3.3
+	tower-service@0.3.3
+	tracing@0.1.41
+	tracing-attributes@0.1.31
+	tracing-core@0.1.35
+	tracing-log@0.2.0
+	tracing-subscriber@0.3.20
+	transcribe-cpp@0.2.3
+	transcribe-cpp-sys@0.2.3
+	transpose@0.2.3
+	tray-icon@0.21.3
+	try-lock@0.2.5
+	tungstenite@0.24.0
+	type-map@0.5.1
+	typenum@1.20.0
+	uds_windows@1.2.1
+	unicase@2.9.0
+	unicode-ident@1.0.22
+	unicode-normalization-alignments@0.1.12
+	unicode-segmentation@1.12.0
+	unicode-truncate@1.1.0
+	unicode-width@0.1.14
+	unicode-width@0.2.0
+	unicode-xid@0.2.6
+	unicode_categories@0.1.1
+	untrusted@0.9.0
+	ureq@2.12.1
+	ureq@3.1.4
+	ureq-proto@0.5.3
+	url@2.5.8
+	utf-8@0.7.6
+	utf8_iter@1.0.4
+	utf8parse@0.2.2
+	uuid@1.21.0
+	valuable@0.1.1
+	vcpkg@0.2.15
+	vello_common@0.0.6
+	vello_cpu@0.0.6
+	version-compare@0.2.1
+	version_check@0.9.5
+	walkdir@2.5.0
+	want@0.3.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasip2@1.0.1+wasi-0.2.4
+	wasip3@0.4.0+wasi-0.3.0-rc-2026-01-06
+	wasm-bindgen@0.2.120
+	wasm-bindgen-futures@0.4.70
+	wasm-bindgen-macro@0.2.120
+	wasm-bindgen-macro-support@0.2.120
+	wasm-bindgen-shared@0.2.120
+	wasm-encoder@0.244.0
+	wasm-metadata@0.244.0
+	wasmparser@0.244.0
+	wayland-backend@0.3.15
+	wayland-client@0.31.14
+	wayland-csd-frame@0.3.0
+	wayland-cursor@0.31.14
+	wayland-protocols@0.32.12
+	wayland-protocols-experimental@20250721.0.1
+	wayland-protocols-misc@0.3.12
+	wayland-protocols-wlr@0.3.12
+	wayland-scanner@0.31.10
+	wayland-sys@0.31.11
+	web-sys@0.3.97
+	web-time@1.1.0
+	webpki-roots@0.26.11
+	webpki-roots@1.0.11
+	wgpu@29.0.1
+	wgpu-core@29.0.1
+	wgpu-core-deps-emscripten@29.0.0
+	wgpu-core-deps-windows-linux-android@29.0.0
+	wgpu-hal@29.0.1
+	wgpu-naga-bridge@29.0.1
+	wgpu-types@29.0.1
+	which@7.0.3
+	whisper-rs@0.16.0
+	whisper-rs-sys@0.15.0
+	winapi@0.3.9
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-util@0.1.11
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	windows@0.54.0
+	windows@0.60.0
+	windows@0.62.2
+	windows-collections@0.1.1
+	windows-collections@0.3.2
+	windows-core@0.54.0
+	windows-core@0.60.1
+	windows-core@0.62.2
+	windows-future@0.1.1
+	windows-future@0.3.2
+	windows-implement@0.59.0
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.1.3
+	windows-link@0.2.1
+	windows-numerics@0.1.1
+	windows-numerics@0.3.1
+	windows-result@0.1.2
+	windows-result@0.3.4
+	windows-result@0.4.1
+	windows-strings@0.3.1
+	windows-strings@0.5.1
+	windows-sys@0.45.0
+	windows-sys@0.48.0
+	windows-sys@0.52.0
+	windows-sys@0.59.0
+	windows-sys@0.60.2
+	windows-sys@0.61.2
+	windows-targets@0.42.2
+	windows-targets@0.48.5
+	windows-targets@0.52.6
+	windows-targets@0.53.5
+	windows-threading@0.2.1
+	windows-version@0.1.7
+	windows_aarch64_gnullvm@0.42.2
+	windows_aarch64_gnullvm@0.48.5
+	windows_aarch64_gnullvm@0.52.6
+	windows_aarch64_gnullvm@0.53.1
+	windows_aarch64_msvc@0.42.2
+	windows_aarch64_msvc@0.48.5
+	windows_aarch64_msvc@0.52.6
+	windows_aarch64_msvc@0.53.1
+	windows_i686_gnu@0.42.2
+	windows_i686_gnu@0.48.5
+	windows_i686_gnu@0.52.6
+	windows_i686_gnu@0.53.1
+	windows_i686_gnullvm@0.52.6
+	windows_i686_gnullvm@0.53.1
+	windows_i686_msvc@0.42.2
+	windows_i686_msvc@0.48.5
+	windows_i686_msvc@0.52.6
+	windows_i686_msvc@0.53.1
+	windows_x86_64_gnu@0.42.2
+	windows_x86_64_gnu@0.48.5
+	windows_x86_64_gnu@0.52.6
+	windows_x86_64_gnu@0.53.1
+	windows_x86_64_gnullvm@0.42.2
+	windows_x86_64_gnullvm@0.48.5
+	windows_x86_64_gnullvm@0.52.6
+	windows_x86_64_gnullvm@0.53.1
+	windows_x86_64_msvc@0.42.2
+	windows_x86_64_msvc@0.48.5
+	windows_x86_64_msvc@0.52.6
+	windows_x86_64_msvc@0.53.1
+	winnow@0.5.40
+	winnow@0.7.14
+	winnow@1.0.2
+	winsafe@0.0.19
+	wit-bindgen@0.46.0
+	wit-bindgen@0.51.0
+	wit-bindgen-core@0.51.0
+	wit-bindgen-rust@0.51.0
+	wit-bindgen-rust-macro@0.51.0
+	wit-component@0.244.0
+	wit-parser@0.244.0
+	writeable@0.6.2
+	wyz@0.5.1
+	x11@2.21.0
+	x11-dl@2.21.0
+	xcursor@0.3.10
+	xdg-home@1.3.0
+	xkbcommon@0.8.0
+	xkeysym@0.2.1
+	xml-rs@0.8.28
+	yoke@0.8.1
+	yoke-derive@0.8.1
+	zbus@4.4.0
+	zbus@5.19.0
+	zbus_macros@4.4.0
+	zbus_macros@5.19.0
+	zbus_names@3.0.0
+	zbus_names@4.3.5
+	zcheapstr@1.2.0
+	zerocopy@0.8.33
+	zerocopy-derive@0.8.33
+	zerofrom@0.1.6
+	zerofrom-derive@0.1.6
+	zeroize@1.8.2
+	zerotrie@0.2.3
+	zerovec@0.11.5
+	zerovec-derive@0.11.2
+	zmij@1.0.12
+	zvariant@4.2.0
+	zvariant@5.15.1
+	zvariant_derive@4.2.0
+	zvariant_derive@5.15.1
+	zvariant_utils@2.1.0
+	zvariant_utils@4.2.0
+"
+
+OPENVINO_COMMIT="8109638cfc78eb16953316627bf194d59ca521ab"
+
+LLVM_COMPAT=( {19..23} )
+LLVM_OPTIONAL=1
+
+inherit llvm-r2 cargo shell-completion systemd
+
+DESCRIPTION="Push-to-talk voice typing for Wayland"
+HOMEPAGE="https://github.com/peteonrails/voxtype"
+SRC_URI="
+	https://github.com/peteonrails/voxtype/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	https://github.com/voxtype/openvino-rs/archive/${OPENVINO_COMMIT}.tar.gz -> openvino-rs-${OPENVINO_COMMIT}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+LICENSE="MIT"
+# Dependent crate licenses
+LICENSE+="
+	0BSD Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD CC0-1.0
+	CDLA-Permissive-2.0 ISC MPL-2.0
+	Unicode-3.0 Unlicense ZLIB
+"
+SLOT="0"
+KEYWORDS="amd64 arm64"
+IUSE="meetings osd parakeet +vulkan"
+REQUIRED_USE="vulkan? ( ${LLVM_REQUIRED_USE} )"
+
+DEPEND="
+	media-libs/alsa-lib
+	meetings? ( gui-libs/gtk:4 )
+	osd? (
+		gui-libs/gtk:4[wayland]
+		>=gui-libs/gtk4-layer-shell-1.0.0
+	)
+	vulkan? ( media-libs/vulkan-loader )
+"
+RDEPEND="
+	${DEPEND}
+	gui-apps/wtype
+"
+BDEPEND="
+	dev-build/cmake
+	virtual/pkgconfig
+	vulkan? (
+		media-libs/shaderc
+		$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}=')
+	)
+"
+DEPEND+=" vulkan? ( dev-util/vulkan-headers )"
+
+PATCHES=( "${FILESDIR}/${P}-separate-backends.patch" )
+
+pkg_setup() {
+	use vulkan && llvm-r2_pkg_setup
+	rust_pkg_setup
+}
+
+src_prepare() {
+	default
+	# Cargo resolves the optional OpenVINO crate even in the CPU build.
+	sed -i '/^openvino-genai = { git = /c\openvino-genai = { path = "../openvino-rs-'${OPENVINO_COMMIT}'/crates/openvino-genai" }' \
+		Cargo.toml || die
+}
+
+src_configure() {
+	# The shipped bindings cover the CPU backend.
+	if use vulkan; then
+		export LIBCLANG_PATH="$(get_llvm_prefix -b)/$(get_libdir)"
+	else
+		export WHISPER_DONT_GENERATE_BINDINGS=1
+	fi
+	# Keep the binary usable on CPUs without the build host's extensions.
+	export GGML_NATIVE=OFF GGML_SSE42=OFF GGML_AVX=OFF GGML_AVX2=OFF
+	export GGML_BMI2=OFF GGML_FMA=OFF GGML_F16C=OFF
+	export CARGO_PROFILE_RELEASE_STRIP=none VOXTYPE_GEN_MANPAGES=1
+	local myfeatures=(
+		$(usev meetings meetings-gtk4)
+		$(usev osd osd-gtk4)
+		$(usev parakeet parakeet-gguf)
+		$(usev vulkan gpu-vulkan)
+	)
+	cargo_src_configure
+}
+
+src_compile() {
+	local binaries=( --bin voxtype )
+	use meetings && binaries+=( --bin voxtype-meetings-gtk4 )
+	use osd && binaries+=( --bin voxtype-osd --bin voxtype-osd-gtk4 )
+	cargo_src_compile "${binaries[@]}"
+
+	if use parakeet; then
+		local worker_features=()
+		use vulkan && worker_features+=( --features vulkan )
+		# The worker links its own copy of ggml.
+		local -x TRANSCRIBE_CMAKE_ARGS="-DTRANSCRIBE_USE_SYSTEM_BLAS=OFF -DTRANSCRIBE_X86_CONSERVATIVE=ON -DGGML_NATIVE=OFF"
+		cargo_env "${CARGO}" build $(usex debug "" --release) \
+			--package voxtype-gguf-worker "${worker_features[@]}" || die
+	fi
+}
+
+src_install() {
+	local target_dir=$(cargo_target_dir)
+	dobin "${target_dir}/voxtype"
+	use meetings && dobin "${target_dir}/voxtype-meetings-gtk4"
+	use osd && dobin "${target_dir}"/voxtype-osd{,-gtk4}
+	use parakeet && dobin "${target_dir}/voxtype-gguf-worker"
+	doman "${target_dir}"/build/voxtype-*/out/man/*.1
+	dobashcomp packaging/completions/voxtype.bash
+	newfishcomp packaging/completions/voxtype.fish voxtype.fish
+	newzshcomp packaging/completions/voxtype.zsh _voxtype
+	systemd_douserunit packaging/systemd/voxtype.service
+	einstalldocs
+}
