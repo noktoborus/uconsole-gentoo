@@ -1,0 +1,223 @@
+# Copyright 1999-2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+RUST_MIN_VER="1.87.0"
+
+CRATES="
+	aho-corasick@1.1.4
+	anyhow@1.0.100
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-executor@1.13.3
+	async-io@2.6.0
+	async-lock@3.4.1
+	async-process@2.5.0
+	async-recursion@1.1.1
+	async-signal@0.2.13
+	async-task@4.7.1
+	async-trait@0.1.89
+	atk@0.18.2
+	atk-sys@0.18.2
+	atomic-waker@1.1.2
+	autocfg@1.5.0
+	bitflags@1.3.2
+	bitflags@2.10.0
+	bitvec@1.0.1
+	blocking@1.6.2
+	bumpalo@3.19.0
+	cairo-rs@0.18.5
+	cairo-sys-rs@0.18.2
+	cc@1.2.57
+	cfg-expr@0.15.8
+	cfg-if@1.0.4
+	cfg_aliases@0.2.1
+	concurrent-queue@2.5.0
+	crossbeam-utils@0.8.21
+	either@1.15.0
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	equivalent@1.0.2
+	errno@0.3.14
+	evdev@0.12.2
+	event-listener@5.4.1
+	event-listener-strategy@0.5.4
+	fastrand@2.3.0
+	field-offset@0.3.6
+	find-msvc-tools@0.1.9
+	funty@2.0.0
+	futures@0.3.31
+	futures-channel@0.3.31
+	futures-core@0.3.31
+	futures-executor@0.3.31
+	futures-io@0.3.31
+	futures-lite@2.6.1
+	futures-macro@0.3.31
+	futures-sink@0.3.31
+	futures-task@0.3.31
+	futures-util@0.3.31
+	gdk@0.18.2
+	gdk-pixbuf@0.18.5
+	gdk-pixbuf-sys@0.18.0
+	gdk-sys@0.18.2
+	getrandom@0.3.4
+	gio@0.18.4
+	gio-sys@0.18.1
+	glib@0.18.5
+	glib-macros@0.18.5
+	glib-sys@0.18.1
+	gobject-sys@0.18.0
+	gtk@0.18.2
+	gtk-sys@0.18.2
+	gtk3-macros@0.18.2
+	hashbrown@0.16.1
+	heck@0.4.1
+	heck@0.5.0
+	hermit-abi@0.5.2
+	hex@0.4.3
+	indexmap@2.12.1
+	itertools@0.14.0
+	itoa@1.0.15
+	js-sys@0.3.83
+	lazy_static@1.5.0
+	libc@0.2.177
+	libpulse-binding@2.30.1
+	libpulse-glib-binding@2.29.0
+	libpulse-mainloop-glib-sys@1.22.0
+	libpulse-sys@1.23.0
+	linux-raw-sys@0.11.0
+	log@0.4.28
+	matchers@0.2.0
+	memchr@2.7.6
+	memoffset@0.6.5
+	memoffset@0.9.1
+	niri-ipc@26.4.0
+	nix@0.23.2
+	nix@0.30.1
+	nu-ansi-term@0.50.3
+	num-derive@0.4.2
+	num-traits@0.2.19
+	once_cell@1.21.3
+	ordered-stream@0.2.0
+	pango@0.18.3
+	pango-sys@0.18.0
+	parking@2.2.1
+	pin-project-lite@0.2.16
+	pin-utils@0.1.0
+	piper@0.2.4
+	pkg-config@0.3.32
+	polling@3.11.0
+	proc-macro-crate@1.3.1
+	proc-macro-crate@2.0.2
+	proc-macro-crate@3.4.0
+	proc-macro-error@1.0.4
+	proc-macro-error-attr@1.0.4
+	proc-macro2@1.0.103
+	quote@1.0.42
+	r-efi@5.3.0
+	radium@0.7.0
+	regex@1.12.2
+	regex-automata@0.4.13
+	regex-syntax@0.8.8
+	rustc_version@0.4.1
+	rustix@1.1.2
+	rustversion@1.0.22
+	ryu@1.0.20
+	semver@1.0.27
+	serde@1.0.228
+	serde_core@1.0.228
+	serde_derive@1.0.228
+	serde_json@1.0.149
+	serde_jsonc@1.0.108
+	serde_repr@0.1.20
+	serde_spanned@0.6.9
+	sharded-slab@0.1.7
+	shlex@1.3.0
+	signal-hook-registry@1.4.7
+	slab@0.4.11
+	smallvec@1.15.1
+	static_assertions@1.1.0
+	syn@1.0.109
+	syn@2.0.111
+	system-deps@6.2.2
+	tap@1.0.1
+	target-lexicon@0.12.16
+	tempfile@3.23.0
+	thiserror@1.0.69
+	thiserror@2.0.17
+	thiserror-impl@1.0.69
+	thiserror-impl@2.0.17
+	thread_local@1.1.9
+	toml@0.8.2
+	toml_datetime@0.6.3
+	toml_datetime@0.7.3
+	toml_edit@0.19.15
+	toml_edit@0.20.2
+	toml_edit@0.23.7
+	toml_parser@1.0.4
+	tracing@0.1.43
+	tracing-attributes@0.1.31
+	tracing-core@0.1.35
+	tracing-log@0.2.0
+	tracing-subscriber@0.3.22
+	uds_windows@1.1.0
+	unicode-ident@1.0.22
+	uuid@1.18.1
+	valuable@0.1.1
+	version-compare@0.2.1
+	version_check@0.9.5
+	wasip2@1.0.1+wasi-0.2.4
+	wasm-bindgen@0.2.106
+	wasm-bindgen-macro@0.2.106
+	wasm-bindgen-macro-support@0.2.106
+	wasm-bindgen-shared@0.2.106
+	waybar-cffi@0.1.1
+	waybar-cffi-sys@0.1.1
+	winapi@0.3.9
+	winapi-i686-pc-windows-gnu@0.4.0
+	winapi-x86_64-pc-windows-gnu@0.4.0
+	windows-link@0.2.1
+	windows-sys@0.61.2
+	winnow@0.5.40
+	winnow@0.7.14
+	wit-bindgen@0.46.0
+	wyz@0.5.1
+	zbus@5.12.0
+	zbus_macros@5.12.0
+	zbus_names@4.2.0
+	zmij@1.0.21
+	zvariant@5.8.0
+	zvariant_derive@5.8.0
+	zvariant_utils@3.2.1
+"
+
+inherit cargo
+
+DESCRIPTION="Window buttons for Niri in Waybar"
+HOMEPAGE="https://github.com/adelmonte/niri_window_buttons"
+SRC_URI="
+	https://github.com/adelmonte/niri_window_buttons/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+S="${WORKDIR}/niri_window_buttons-${PV}"
+
+LICENSE="GPL-3+"
+# Dependent crate licenses
+LICENSE+=" Apache-2.0 Apache-2.0-with-LLVM-exceptions MIT Unicode-3.0"
+SLOT="0"
+KEYWORDS="amd64 arm64"
+
+DEPEND="
+	media-libs/libpulse:=[glib]
+	x11-libs/gtk+:3
+"
+RDEPEND="${DEPEND}"
+BDEPEND="virtual/pkgconfig"
+
+src_install() {
+	exeinto /usr/libexec/waybar
+	doexe "$(cargo_target_dir)/libniri_window_buttons.so"
+	einstalldocs
+}

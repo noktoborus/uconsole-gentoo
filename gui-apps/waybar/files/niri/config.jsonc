@@ -1,7 +1,13 @@
 {
     "modules-left": ["niri/workspaces"],
-    "modules-center": ["niri/window"],
-    "niri/window": {
-        "max-length": 36
+    "modules-center": ["cffi/niri_window_buttons"],
+    "cffi/niri_window_buttons": {
+        "module_path": "/usr/libexec/waybar/libniri_window_buttons.so",
+        "only_current_workspace": true,
+        "show_window_titles": false,
+        "fill_available_width": true,
+        "icon_size": 18,
+        "min_button_width": 28,
+        "max_button_width": 28
     }
 }

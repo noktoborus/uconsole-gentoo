@@ -79,6 +79,7 @@ DEPEND="${RDEPEND}
 	dev-libs/wayland-protocols
 	test? ( dev-cpp/catch:0 )
 "
+RDEPEND+=" uconsole? ( niri? ( gui-apps/niri-window-buttons ) )"
 
 src_configure() {
 	local cxx_stdlib=$(tc-get-cxx-stdlib)
@@ -123,7 +124,10 @@ src_install() {
 	if use uconsole; then
 		insinto /etc/xdg/waybar
 		doins "${FILESDIR}/config.jsonc"
-		doins -r "${FILESDIR}/sway" "${FILESDIR}/niri"
+		doins -r "${FILESDIR}/sway"
+		if use niri; then
+			doins -r "${FILESDIR}/niri"
+		fi
 	fi
 }
 
