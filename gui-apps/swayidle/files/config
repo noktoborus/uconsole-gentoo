@@ -1,2 +1,4 @@
 lock 'swaylock -f'
+before-sleep 'swaylock -f'
+after-resume '/usr/libexec/uconsole-display-power on'
 timeout 300 'loginctl lock-session && /usr/libexec/uconsole-display-power off' resume '/usr/libexec/uconsole-display-power on'
