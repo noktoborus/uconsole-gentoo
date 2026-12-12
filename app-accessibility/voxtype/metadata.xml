@@ -8,6 +8,7 @@
 		<flag name="meetings">Install the GTK4 window for meetings</flag>
 		<flag name="osd">Install the GTK4 on-screen indicator for dictation</flag>
 		<flag name="parakeet">Install the GGUF worker for Parakeet speech recognition</flag>
+		<flag name="voxtype-vulkan">Enable Vulkan acceleration for Whisper and the optional GGUF worker</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">peteonrails/voxtype</remote-id>

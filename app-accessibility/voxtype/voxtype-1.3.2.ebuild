@@ -775,8 +775,8 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="+meetings +osd parakeet vulkan"
-REQUIRED_USE="vulkan? ( ${LLVM_REQUIRED_USE} )"
+IUSE="+meetings +osd parakeet voxtype-vulkan"
+REQUIRED_USE="voxtype-vulkan? ( ${LLVM_REQUIRED_USE} )"
 
 DEPEND="
 	media-libs/alsa-lib
@@ -785,7 +785,7 @@ DEPEND="
 		gui-libs/gtk:4[wayland]
 		>=gui-libs/gtk4-layer-shell-1.0.0
 	)
-	vulkan? ( media-libs/vulkan-loader )
+	voxtype-vulkan? ( media-libs/vulkan-loader )
 "
 RDEPEND="
 	${DEPEND}
@@ -796,17 +796,17 @@ RDEPEND="
 BDEPEND="
 	dev-build/cmake
 	virtual/pkgconfig
-	vulkan? (
+	voxtype-vulkan? (
 		media-libs/shaderc
 		$(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}=')
 	)
 "
-DEPEND+=" vulkan? ( dev-util/vulkan-headers )"
+DEPEND+=" voxtype-vulkan? ( dev-util/vulkan-headers )"
 
 PATCHES=( "${FILESDIR}/${P}-separate-backends.patch" )
 
 pkg_setup() {
-	use vulkan && llvm-r2_pkg_setup
+	use voxtype-vulkan && llvm-r2_pkg_setup
 	rust_pkg_setup
 }
 
@@ -819,7 +819,7 @@ src_prepare() {
 
 src_configure() {
 	# The shipped bindings cover the CPU backend.
-	if use vulkan; then
+	if use voxtype-vulkan; then
 		export LIBCLANG_PATH="$(get_llvm_prefix -b)/$(get_libdir)"
 	else
 		export WHISPER_DONT_GENERATE_BINDINGS=1
@@ -832,7 +832,7 @@ src_configure() {
 		$(usev meetings meetings-gtk4)
 		$(usev osd osd-gtk4)
 		$(usev parakeet parakeet-gguf)
-		$(usev vulkan gpu-vulkan)
+		$(usev voxtype-vulkan gpu-vulkan)
 	)
 	cargo_src_configure
 }
@@ -845,7 +845,7 @@ src_compile() {
 
 	if use parakeet; then
 		local worker_features=()
-		use vulkan && worker_features+=( --features vulkan )
+		use voxtype-vulkan && worker_features+=( --features vulkan )
 		# The worker links its own copy of ggml.
 		local -x TRANSCRIBE_CMAKE_ARGS="-DTRANSCRIBE_USE_SYSTEM_BLAS=OFF -DTRANSCRIBE_X86_CONSERVATIVE=ON -DGGML_NATIVE=OFF"
 		cargo_env "${CARGO}" build $(usex debug "" --release) \
