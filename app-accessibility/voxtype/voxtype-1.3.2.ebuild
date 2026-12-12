@@ -775,7 +775,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="+meetings osd parakeet vulkan"
+IUSE="+meetings +osd parakeet vulkan"
 REQUIRED_USE="vulkan? ( ${LLVM_REQUIRED_USE} )"
 
 DEPEND="
