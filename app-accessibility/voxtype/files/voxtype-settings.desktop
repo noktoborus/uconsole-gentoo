@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Voxtype Settings
+Exec=voxtype configure
+Terminal=true
+Categories=Settings;

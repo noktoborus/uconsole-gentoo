@@ -1,0 +1,2 @@
+#!/bin/sh
+exec gio launch "${0%/*}/../share/applications/voxtype-settings.desktop"

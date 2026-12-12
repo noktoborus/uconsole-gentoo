@@ -775,7 +775,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="meetings osd parakeet +vulkan"
+IUSE="+meetings osd parakeet vulkan"
 REQUIRED_USE="vulkan? ( ${LLVM_REQUIRED_USE} )"
 
 DEPEND="
@@ -789,7 +789,9 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
+	dev-libs/glib:2
 	gui-apps/wtype
+	x11-misc/xdg-terminal-exec
 "
 BDEPEND="
 	dev-build/cmake
@@ -854,6 +856,9 @@ src_compile() {
 src_install() {
 	local target_dir=$(cargo_target_dir)
 	dobin "${target_dir}/voxtype"
+	dobin "${FILESDIR}/voxtype-configure-launcher"
+	insinto /usr/share/applications
+	doins "${FILESDIR}/voxtype-settings.desktop"
 	use meetings && dobin "${target_dir}/voxtype-meetings-gtk4"
 	use osd && dobin "${target_dir}"/voxtype-osd{,-gtk4}
 	use parakeet && dobin "${target_dir}/voxtype-gguf-worker"
