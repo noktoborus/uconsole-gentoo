@@ -10,7 +10,7 @@ import tempfile
 
 PACKAGE = Path("sys-kernel/uconsole-pi-kernel-bin")
 TAG_PREFIX = "uconsole-pi-kernel-"
-VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+_p[0-9]{8}(?:-r[0-9]+)?")
+VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:_p[0-9]{8})?(?:-r[1-9][0-9]*)?")
 
 
 def gh(*args):

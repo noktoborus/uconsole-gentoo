@@ -20,7 +20,9 @@ EXC  do not add a platform's keyword if the package does not apply to
 EX+  the Raspberry Pi kernel uses `KEYWORDS="arm64"`
 RULE kernel.files : each kernel release has its own patches and configs
 THEN keep the old release buildable while its ebuild is present
-RULE kernel.virtual : the kernel and virtual/dist-kernel use the same PV
+RULE kernel.version : use the Linux release without a date
+THEN start each release without a revision; use -r1, -r2 and so on for updates
+RULE kernel.virtual : the source kernel and virtual/dist-kernel use the same PVR
 RULE profiles.flags : use.local.desc lists the local flags from metadata.xml
 RULE checks.portage : run package checks on a Gentoo system with its main tree
 

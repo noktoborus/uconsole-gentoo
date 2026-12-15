@@ -12,6 +12,11 @@ Release. A later build of the same version leaves the published release
 intact. For a manual release, push a tag with that name to build the
 exact ebuild. The tag uses the full version, including any revision.
 
+Use the Linux version for the first build, for example `7.3.9`. For
+changes to the same kernel, use `7.3.9-r1`, then `7.3.9-r2`. Start the
+next release at `7.3.10`. Keep the source kernel and `virtual/dist-kernel`
+at the same revision.
+
 Each release has two archives for CM4 and two for CM5. The CM5 pair
 contains both the 4 KiB and 16 KiB kernels.
 
