@@ -151,7 +151,7 @@ CRATES="
 
 inherit cargo systemd
 
-MY_COMMIT="eff20cc9b74c2b17cf0c34634e906c7bdeba8ebc"
+MY_COMMIT="fbb5ba6f5f95b3fe42c40bf1055629c348af5508"
 
 DESCRIPTION="Enters the sections of its chains while every session of logind is idle"
 HOMEPAGE="https://github.com/noktoborus/drowse"
@@ -177,8 +177,6 @@ RDEPEND="
 	waybar? ( gui-apps/waybar )
 "
 BDEPEND="virtual/pkgconfig"
-
-PATCHES=( "${FILESDIR}/no-radio-services.patch" )
 
 src_install() {
 	cargo_src_install
