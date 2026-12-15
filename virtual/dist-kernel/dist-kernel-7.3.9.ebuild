@@ -1,4 +1,4 @@
-# Keep the kernel version (PV) in sync with sys-kernel/uconsole-pi-kernel.
+# Keep the kernel version (PVR) in sync with sys-kernel/uconsole-pi-kernel.
 # The subslot changes when external module packages need to rebuild.
 
 EAPI=8
