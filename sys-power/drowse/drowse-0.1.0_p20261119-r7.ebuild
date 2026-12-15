@@ -178,6 +178,8 @@ RDEPEND="
 "
 BDEPEND="virtual/pkgconfig"
 
+PATCHES=( "${FILESDIR}/no-radio-services.patch" )
+
 src_install() {
 	cargo_src_install
 	systemd_dounit systemd/drowsed.service systemd/drowsed-stage@.service \
