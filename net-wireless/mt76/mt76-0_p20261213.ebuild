@@ -2,7 +2,7 @@ EAPI=8
 
 inherit linux-mod-r1 udev
 
-MY_COMMIT=989f95daf6c4d8ccfe1745c423fe26b1859a8202
+MY_COMMIT=2201c80cb20c7436f06e22de328d2c0d31f471c6
 DESCRIPTION="External MediaTek MT7921 USB Wi-Fi driver"
 HOMEPAGE="https://github.com/morrownr/mt76"
 SRC_URI="https://github.com/morrownr/mt76/archive/${MY_COMMIT}.tar.gz -> mt76-${MY_COMMIT}.tar.gz"
