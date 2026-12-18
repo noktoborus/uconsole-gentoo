@@ -90,6 +90,7 @@ CRATES="
 	dispatch2@0.3.1
 	dlib@0.5.3
 	downcast-rs@1.2.1
+	downcast-rs@2.0.2
 	dpi@0.1.2
 	drm@0.14.1
 	drm-ffi@0.9.1
@@ -136,7 +137,7 @@ CRATES="
 	git-version@0.3.9
 	git-version-macro@0.3.9
 	gl_generator@0.14.0
-	glam@0.33.7
+	glam@0.34.3
 	glib@0.21.5
 	glib-macros@0.21.5
 	glib-sys@0.21.5
@@ -182,9 +183,6 @@ CRATES="
 	libadwaita@0.8.1
 	libadwaita-sys@0.8.1
 	libc@0.2.189
-	libdisplay-info@0.3.0
-	libdisplay-info-derive@0.1.1
-	libdisplay-info-sys@0.3.0
 	libloading@0.8.9
 	libm@0.2.16
 	libredox@0.1.23
@@ -193,9 +191,9 @@ CRATES="
 	libspa@0.10.1
 	libspa-sys@0.10.1
 	libudev-sys@0.1.4
-	linux-raw-sys@0.12.1
 	linux-raw-sys@0.4.15
 	linux-raw-sys@0.9.4
+	linux-raw-sys@0.12.1
 	log@0.4.34
 	loom@0.7.2
 	matchers@0.2.0
@@ -275,11 +273,11 @@ CRATES="
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
-	rand@0.10.2
 	rand@0.9.5
+	rand@0.10.2
 	rand_chacha@0.9.0
-	rand_core@0.10.1
 	rand_core@0.9.5
+	rand_core@0.10.1
 	rand_xorshift@0.4.0
 	raw-window-handle@0.6.2
 	rayon@1.12.0
@@ -420,17 +418,17 @@ CRATES="
 	windows_x86_64_gnullvm@0.52.6
 	windows_x86_64_msvc@0.48.5
 	windows_x86_64_msvc@0.52.6
-	winit@0.31.0-beta.4
-	winit-android@0.31.0-beta.4
-	winit-appkit@0.31.0-beta.4
-	winit-common@0.31.0-beta.4
-	winit-core@0.31.0-beta.4
-	winit-orbital@0.31.0-beta.4
-	winit-uikit@0.31.0-beta.4
-	winit-wayland@0.31.0-beta.4
-	winit-web@0.31.0-beta.4
-	winit-win32@0.31.0-beta.4
-	winit-x11@0.31.0-beta.4
+	winit@0.31.0-beta.5
+	winit-android@0.31.0-beta.5
+	winit-appkit@0.31.0-beta.5
+	winit-common@0.31.0-beta.5
+	winit-core@0.31.0-beta.5
+	winit-orbital@0.31.0-beta.5
+	winit-uikit@0.31.0-beta.5
+	winit-wayland@0.31.0-beta.5
+	winit-web@0.31.0-beta.5
+	winit-win32@0.31.0-beta.5
+	winit-x11@0.31.0-beta.5
 	winnow@1.0.4
 	wit-bindgen@0.57.1
 	x11-dl@2.21.0
@@ -460,8 +458,9 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-NIRI_COMMIT="57fceb56f701c992954fa967fc828f9d378cc004"
-SMITHAY_COMMIT="2bfaac35071c939d093102ccb4edec072c55fe5b"
+NIRI_COMMIT="a39237aae728bc79331603437fd43dc392cfdc97"
+SMITHAY_COMMIT="82b88fd40dfe0c15bf2823d20964082911909d1c"
+LIBDISPLAY_INFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
 declare -A GIT_CRATES=(
 	[smithay]="https://github.com/Smithay/smithay;${SMITHAY_COMMIT}"
 	[smithay-drm-extras]="https://github.com/Smithay/smithay;${SMITHAY_COMMIT};smithay-%commit%/smithay-drm-extras"
@@ -471,13 +470,15 @@ LLVM_COMPAT=( {19..22} )
 LLVM_OPTIONAL=1
 RUST_MIN_VER="1.88.0"
 
-inherit cargo llvm-r2 optfeature shell-completion systemd
+inherit cargo desktop llvm-r2 optfeature shell-completion systemd
 
 DESCRIPTION="Scrollable-tiling Wayland compositor"
 HOMEPAGE="https://github.com/niri-wm/niri"
 
 SRC_URI="
 	https://github.com/niri-wm/niri/archive/${NIRI_COMMIT}.tar.gz -> ${P}-${NIRI_COMMIT}.tar.gz
+	https://github.com/PolyMeilex/libdisplay-info-rs/archive/${LIBDISPLAY_INFO_COMMIT}.tar.gz
+		-> libdisplay-info-rs-${LIBDISPLAY_INFO_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
 KEYWORDS="amd64 arm64"
@@ -503,7 +504,7 @@ DEPEND="
 	dev-libs/libinput:=
 	dev-libs/wayland
 	>=media-libs/libdisplay-info-0.3.0:=
-	<media-libs/libdisplay-info-0.4.0:=
+	<media-libs/libdisplay-info-0.5.0:=
 	media-libs/mesa
 	sys-auth/seatd:=
 	virtual/libudev:=
@@ -537,6 +538,10 @@ pkg_setup() {
 }
 
 src_prepare() {
+	# Cargo resolves the upstream crates.io patch before applying git overrides.
+	sed -i "/^libdisplay-info = { git = /c\libdisplay-info = { path = \"${WORKDIR}/libdisplay-info-rs-${LIBDISPLAY_INFO_COMMIT}/libdisplay-info\" }" \
+		Cargo.toml || die
+
 	# niri-session doesn't work on OpenRC
 	if ! use systemd; then
 		local cmd="niri --session"
@@ -585,6 +590,9 @@ src_install() {
 
 	insinto /usr/share/wayland-sessions
 	doins resources/niri.desktop
+	domenu resources/rs.bxt.niri.desktop
+	doicon -s 256 resources/niri.png
+	doicon -s scalable resources/niri.svg
 
 	local portal_defaults=gtk screencast_backend=none
 	if use screencast-gnome; then
