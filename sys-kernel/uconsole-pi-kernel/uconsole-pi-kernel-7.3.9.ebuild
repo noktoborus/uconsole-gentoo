@@ -18,7 +18,7 @@ inherit mount-boot toolchain-funcs
 DESCRIPTION="Kernel of the ClockworkPi uConsole: Raspberry Pi rpi-7.3.y and its patches"
 HOMEPAGE="https://github.com/raspberrypi/linux"
 
-UCONSOLE_BASE=526d55fb9440dd55a74c25aac4d876aad3ffef63
+UCONSOLE_BASE=1328f893025bb52125eb781b429c4e96fb8bc594
 SRC_URI="https://github.com/raspberrypi/linux/archive/${UCONSOLE_BASE}.tar.gz -> raspberrypi-linux-${UCONSOLE_BASE}.tar.gz"
 S=${WORKDIR}/linux-${UCONSOLE_BASE}
 
