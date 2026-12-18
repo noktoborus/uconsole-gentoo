@@ -15,6 +15,7 @@ CRATES="
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
 	anyhow@1.0.102
+	arrayvec@0.7.8
 	async-broadcast@0.7.2
 	async-recursion@1.1.1
 	async-trait@0.1.89
@@ -39,9 +40,11 @@ CRATES="
 	cfg-if@1.0.4
 	cfg_aliases@0.2.1
 	chrono@0.4.44
-	clap@4.6.0
-	clap_builder@4.6.0
-	clap_derive@4.6.0
+	clap@4.6.9
+	clap_builder@4.6.7
+	clap_complete@4.6.12
+	clap_complete_nushell@4.6.3
+	clap_derive@4.6.9
 	clap_lex@1.1.0
 	colorchoice@1.0.5
 	compact_str@0.9.0
@@ -190,14 +193,14 @@ CRATES="
 	phf_generator@0.11.3
 	phf_macros@0.11.3
 	phf_shared@0.11.3
-	pin-project-lite@0.2.17
+	pin-project-lite@0.2.19
 	pkg-config@0.3.33
 	portable-atomic@1.13.1
 	powerfmt@0.2.0
 	prettyplease@0.2.37
 	proc-macro-crate@3.5.0
-	proc-macro2@1.0.106
-	quote@1.0.45
+	proc-macro2@1.0.107
+	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
 	rand@0.8.5
@@ -245,6 +248,7 @@ CRATES="
 	strum_macros@0.27.2
 	syn@1.0.109
 	syn@2.0.117
+	syn@3.0.10
 	system-deps@7.0.8
 	target-lexicon@0.13.5
 	tempfile@3.27.0
@@ -291,6 +295,7 @@ CRATES="
 	valuable@0.1.1
 	version-compare@0.2.1
 	version_check@0.9.5
+	vte@0.15.0
 	vtparse@0.6.2
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.2+wasi-0.2.9
@@ -345,6 +350,8 @@ CRATES="
 	zvariant_derive@5.10.0
 	zvariant_utils@3.3.0
 "
+
+RUST_MIN_VER="1.88.0"
 
 inherit cargo
 

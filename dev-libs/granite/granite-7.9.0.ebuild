@@ -25,7 +25,7 @@ DEPEND="
 	dev-lang/sassc
 	>=dev-libs/glib-2.50:2
 	dev-libs/libgee:0.8[introspection]
-	gui-libs/gtk:4[introspection]
+	>=gui-libs/gtk-4.12:4[introspection]
 	media-libs/libshumate[introspection,vala]
 "
 RDEPEND="${DEPEND}"

@@ -70,6 +70,8 @@ CRATES="
 	block2@0.5.1
 	block2@0.6.2
 	blocking@1.7.0
+	bollard@0.22.0
+	bollard-stubs@1.57.0-rc.29.10.0
 	bstr@1.13.1
 	bumpalo@3.20.3
 	by_address@1.2.1
@@ -140,6 +142,7 @@ CRATES="
 	dirs-sys@0.5.0
 	dispatch@0.2.0
 	dispatch2@0.3.1
+	displaydoc@0.2.7
 	dlib@0.5.3
 	document-features@0.2.12
 	downcast-rs@1.2.1
@@ -191,11 +194,13 @@ CRATES="
 	foreign-types@0.5.0
 	foreign-types-macros@0.2.4
 	foreign-types-shared@0.3.1
+	form_urlencoded@1.2.3
 	futures-channel@0.3.34
 	futures-core@0.3.34
 	futures-io@0.3.34
 	futures-lite@2.6.1
 	futures-macro@0.3.34
+	futures-sink@0.3.34
 	futures-task@0.3.34
 	futures-util@0.3.34
 	generic-array@0.14.7
@@ -227,10 +232,28 @@ CRATES="
 	hermit-abi@0.5.3
 	hex@0.4.3
 	home@0.5.12
+	http@1.6.0
+	http-body@1.1.0
+	http-body-util@0.1.5
+	httparse@1.10.1
+	httpdate@1.0.3
 	hybrid-array@0.4.15
+	hyper@1.13.1
+	hyper-named-pipe@0.1.1
+	hyper-util@0.1.22
+	hyperlocal@0.9.1
 	iana-time-zone@0.1.65
 	iana-time-zone-haiku@0.1.2
+	icu_collections@2.4.0
+	icu_locale_core@2.4.0
+	icu_normalizer@2.4.0
+	icu_normalizer_data@2.4.0
+	icu_properties@2.4.0
+	icu_properties_data@2.4.0
+	icu_provider@2.4.0
 	ident_case@1.0.1
+	idna@1.1.0
+	idna_adapter@1.2.2
 	ignore@0.4.33
 	image@0.25.10
 	indexmap@2.14.2
@@ -274,6 +297,7 @@ CRATES="
 	linebender_resource_handle@0.1.1
 	linux-raw-sys@0.4.15
 	linux-raw-sys@0.12.1
+	litemap@0.8.3
 	litrs@1.0.0
 	lock_api@0.4.14
 	log@0.4.34
@@ -392,6 +416,7 @@ CRATES="
 	portable-atomic@1.15.0
 	portable-atomic-util@0.2.8
 	portable-pty@0.9.0
+	potential_utf@0.1.6
 	powerfmt@0.2.0
 	presser@0.3.1
 	proc-macro-crate@3.5.0
@@ -448,10 +473,11 @@ CRATES="
 	serde-saphyr@1.2.0
 	serde_core@1.0.229
 	serde_derive@1.0.229
-	serde_json@1.0.151
+	serde_json@1.0.157
 	serde_repr@0.1.21
 	serde_spanned@0.6.9
 	serde_spanned@1.1.1
+	serde_urlencoded@0.7.1
 	serde_yaml_ng@0.10.0
 	serial2@0.2.38
 	serialport@4.10.1
@@ -480,6 +506,7 @@ CRATES="
 	smithay-client-toolkit@0.20.0
 	smithay-clipboard@0.7.3
 	smol_str@0.2.2
+	socket2@0.6.5
 	spirv@0.4.0+sdk-1.4.341.0
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
@@ -489,6 +516,8 @@ CRATES="
 	syn@1.0.109
 	syn@2.0.119
 	syn@3.0.5
+	sync_wrapper@1.0.3
+	synstructure@0.14.0
 	sys-locale@0.3.2
 	sysinfo@0.40.3
 	tauri-winrt-notification@0.7.3
@@ -505,7 +534,11 @@ CRATES="
 	tiff@0.11.3
 	time@0.3.55
 	time-core@0.1.9
+	tinystr@0.8.5
 	tinyvec@1.13.3
+	tokio@1.54.2
+	tokio-macros@2.7.2
+	tokio-util@0.7.20
 	toml@0.8.23
 	toml@1.1.6+spec-1.1.0
 	toml_datetime@0.6.11
@@ -515,12 +548,14 @@ CRATES="
 	toml_parser@1.1.3+spec-1.1.0
 	toml_write@0.1.2
 	toml_writer@1.1.2+spec-1.1.0
+	tower-service@0.3.3
 	tracing@0.1.44
 	tracing-attributes@0.1.31
 	tracing-core@0.1.36
 	trash@5.2.9
 	tree_magic_mini@3.2.2
 	triomphe@0.1.16
+	try-lock@0.2.5
 	type-map@0.5.1
 	typenum@1.20.1
 	ucd-trie@0.1.7
@@ -534,8 +569,11 @@ CRATES="
 	unicode-truncate@2.0.1
 	unicode-width@0.2.2
 	unsafe-libyaml@0.2.11
+	url@2.5.9
 	urlencoding@2.1.3
+	utf8_iter@1.1.0
 	utf8parse@0.2.2
+	utf_types@1.0.0
 	uuid@1.26.1
 	vello_common@0.2.0
 	vello_cpu@0.2.0
@@ -543,6 +581,7 @@ CRATES="
 	vte@0.15.0
 	vtparse@0.6.2
 	walkdir@2.5.0
+	want@0.3.2
 	wasi@0.11.1+wasi-snapshot-preview1
 	wasip2@1.0.4+wasi-0.2.12
 	wasm-bindgen@0.2.128
@@ -635,6 +674,7 @@ CRATES="
 	winresource@0.1.31
 	wit-bindgen@0.57.1
 	wl-clipboard-rs@0.9.3
+	writeable@0.6.4
 	x11-dl@2.21.0
 	x11rb@0.13.2
 	x11rb-protocol@0.13.2
@@ -644,6 +684,8 @@ CRATES="
 	xkeysym@0.2.1
 	xml-rs@0.8.29
 	yeslogic-fontconfig-sys@6.0.1
+	yoke@0.8.4
+	yoke-derive@0.8.4
 	zbus@5.19.0
 	zbus-lockstep@0.5.2
 	zbus-lockstep-macros@0.5.2
@@ -653,6 +695,11 @@ CRATES="
 	zcheapstr@1.1.0
 	zerocopy@0.8.57
 	zerocopy-derive@0.8.57
+	zerofrom@0.1.8
+	zerofrom-derive@0.1.8
+	zerotrie@0.2.5
+	zerovec@0.11.9
+	zerovec-derive@0.11.7
 	zlib-rs@0.6.7
 	zmij@1.0.23
 	zmodem2@0.7.3
@@ -664,8 +711,10 @@ CRATES="
 "
 
 declare -A GIT_CRATES=(
-	[egui-plate-menu]="https://github.com/noktoborus/egui-plate-menu;ceb65a2bd2b4795edba0b8621ec001d9b3c609dd"
+	[egui-plate-menu]="https://github.com/noktoborus/egui-plate-menu;41066f7b50a603b170ea8f2942d1f9c466f86707"
 )
+
+RUST_MIN_VER="1.95"
 
 inherit cargo desktop xdg
 
