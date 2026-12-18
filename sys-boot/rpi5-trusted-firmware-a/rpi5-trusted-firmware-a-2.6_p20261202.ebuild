@@ -7,16 +7,13 @@ inherit mount-boot toolchain-funcs
 
 DESCRIPTION="Arm Trusted Firmware for Raspberry Pi 5 and Compute Module 5"
 HOMEPAGE="https://github.com/raspberrypi/arm-trusted-firmware"
-# The parent of the CPU hotplug patch in Raspberry Pi TF-A PR 2.
-MY_COMMIT="96922f8b04da6d00f84cc6e92cab1aecdfa5d781"
+MY_COMMIT="3b8ca2728e9869e2a299104766c42cad3310ea01"
 SRC_URI="https://github.com/raspberrypi/arm-trusted-firmware/archive/${MY_COMMIT}.tar.gz -> ${PN}-${PV}.tar.gz"
 S="${WORKDIR}/arm-trusted-firmware-${MY_COMMIT}"
 
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="arm64"
-
-PATCHES=( "${FILESDIR}/0002-rpi5-support-cpu-hotplug.patch" )
 
 # Use the TF-A compiler and linker defaults for each platform.
 src_compile() {
