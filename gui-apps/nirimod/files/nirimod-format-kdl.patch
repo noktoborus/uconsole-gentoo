@@ -1,0 +1,212 @@
+--- a/nirimod/kdl_parser.py
++++ b/nirimod/kdl_parser.py
+@@ -159,11 +159,8 @@
+ 
+         # semicolon — explicit terminator
+         if text[i] == ";":
+-            if in_node:
+-                tokens.append((_TOK_SEMICOLON, ";"))
+-                in_node = False
+-            else:
+-                tokens.append((_TOK_WS, ";"))
++            tokens.append((_TOK_SEMICOLON, ";"))
++            in_node = False
+             i += 1
+             continue
+ 
+@@ -295,7 +292,8 @@
+         tt, tv = tokens[pos]
+ 
+         if tt in (_TOK_WS, _TOK_NEWLINE, _TOK_SEMICOLON):
+-            current_trivia += tv
++            if tt != _TOK_SEMICOLON:
++                current_trivia += tv
+             pos += 1
+             continue
+ 
+@@ -332,7 +330,9 @@
+             tt2, tv2 = tokens[pos]
+ 
+             if tt2 in (_TOK_NEWLINE, _TOK_SEMICOLON, _TOK_EOF):
+-                node.trailing_trivia += accumulated_ws + tv2
++                node.trailing_trivia += accumulated_ws
++                if tt2 != _TOK_SEMICOLON:
++                    node.trailing_trivia += tv2
+                 pos += 1
+                 break
+ 
+@@ -630,23 +630,14 @@
+     return str(v)
+ 
+ 
+-def _is_inline_node(node: KdlNode) -> bool:
+-    if not node.children:
+-        return False
+-    if "\n" in node.trailing_trivia:
+-        return False
+-    for child in node.children:
+-        if "\n" in child.leading_trivia or "\n" in child.trailing_trivia:
+-            return False
+-        if child.children and not _is_inline_node(child):
+-            return False
+-    if "\n" in node.children_trailing_trivia:
+-        return False
+-    return True
+-
+-
+-def _write_node_inline(node: KdlNode) -> str:
+-    # Renders a node as a compact one-liner with no trivia or indentation.
++def _write_node(node: KdlNode, indent: int = 0) -> str:
++    pad = "    " * indent
++    res = node.leading_trivia.rstrip(" \t")
++    if not res or res.endswith("\n"):
++        res += pad
++    else:
++        res += " "
++
+     if isinstance(node.name, KdlRawString):
+         name_str = _val_to_kdl(node.name)
+     else:
+@@ -658,82 +649,48 @@
+     for k, v in node.props.items():
+         parts.append(f"{k}={_val_to_kdl(v)}")
+ 
+-    res = " ".join(parts)
+-    if node.children:
+-        children_str = " ".join(f"{_write_node_inline(c)};" for c in node.children)
+-        res += f" {{ {children_str} }}"
+-    return res
+-
+-
+-def _write_node(node: KdlNode, indent: int = 0) -> str:
+-    res = node.leading_trivia
+-
+-    pad = "    " * indent
+-    if not node.leading_trivia:
++    res += " ".join(parts)
++
++    if node.children or node.has_block:
++        if not res.endswith(" "):
++            res += " "
++        res += "{"
++
++        tt = node.trailing_trivia
++        if tt and (not tt.isspace() or "\n" in tt):
++            if not tt[0].isspace() and not tt.startswith("\n"):
++                res += " "
++            res += tt
++
++        for child in node.children:
++            child_str = _write_node(child, indent + 1)
++            if (
++                res
++                and not res.endswith("\n")
++                and child_str
++                and not child_str.startswith("\n")
++            ):
++                res += "\n"
++            res += child_str
++
++        ctt = node.children_trailing_trivia
++        if ctt and (not ctt.isspace() or "\n" in ctt):
++            lines = ctt.splitlines(keepends=True)
++            while lines and lines[-1].strip() == "":
++                lines.pop()
++            ctt_trimmed = "".join(lines)
++            if ctt_trimmed:
++                res += ctt_trimmed
++                if not res.endswith("\n"):
++                    res += "\n"
++        if not res.endswith("\n"):
++            res += "\n"
+         res += pad
+-    elif node.leading_trivia.endswith("\n"):
+-        res += pad
+-
+-    if isinstance(node.name, KdlRawString):
+-        name_str = _val_to_kdl(node.name)
+-    else:
+-        name_str = f'"{node.name}"' if " " in node.name else node.name
+-
+-    parts = [name_str]
+-    for a in node.args:
+-        parts.append(_val_to_kdl(a))
+-    for k, v in node.props.items():
+-        parts.append(f"{k}={_val_to_kdl(v)}")
+-
+-    res += " ".join(parts)
+-
+-    if node.children or node.has_block:
+-        if _is_inline_node(node):
+-            pre_brace = node.trailing_trivia if node.trailing_trivia else " "
+-            if not pre_brace[0].isspace():
+-                pre_brace = " " + pre_brace
+-            children_str = " ".join(f"{_write_node_inline(c)};" for c in node.children)
+-            res += f"{pre_brace}{{ {children_str} }}"
+-        else:
+-            if not res.endswith(" "):
+-                res += " "
+-            res += "{"
+-
+-            tt = node.trailing_trivia
+-            if tt and (not tt.isspace() or "\n" in tt):
+-                if not tt[0].isspace() and not tt.startswith("\n"):
+-                    res += " "
+-                res += tt
+-
+-            for child in node.children:
+-                child_str = _write_node(child, indent + 1)
+-                if (
+-                    res
+-                    and not res.endswith("\n")
+-                    and child_str
+-                    and not child_str.startswith("\n")
+-                ):
+-                    res += "\n"
+-                res += child_str
+-
+-            ctt = node.children_trailing_trivia
+-            if ctt and (not ctt.isspace() or "\n" in ctt):
+-                lines = ctt.splitlines(keepends=True)
+-                while lines and lines[-1].strip() == "":
+-                    lines.pop()
+-                ctt_trimmed = "".join(lines)
+-                if ctt_trimmed:
+-                    res += ctt_trimmed
+-                    if not res.endswith("\n"):
+-                        res += "\n"
+-            if not res.endswith("\n"):
+-                res += "\n"
+-            res += pad
+-            res += "}"
++        res += "}"
+ 
+         return res
+ 
+-    elif node.trailing_trivia:
++    elif node.trailing_trivia.strip() or "\n" in node.trailing_trivia:
+         if not node.trailing_trivia[
+             0
+         ].isspace() and not node.trailing_trivia.startswith("\n"):
+--- a/tests/test_kdl_parser.py
++++ b/tests/test_kdl_parser.py
+@@ -97,6 +97,19 @@
+         nodes = parse_kdl("")
+         self.assertEqual(nodes, [])
+         self.assertIn("NiriMod", write_kdl(nodes))
++
++    def test_formats_compact_blocks_and_mixed_indentation(self):
++        source = "layout { gaps 8; border {\n  width 2 // keep;\n }; }\n"
++        expected = (
++            "layout {\n"
++            "    gaps 8\n"
++            "    border {\n"
++            "        width 2 // keep;\n"
++            "    }\n"
++            "}\n"
++        )
++        self.assertEqual(write_kdl(parse_kdl(source)), expected)
++        self.assertEqual(write_kdl(parse_kdl(expected)), expected)
+ 
+     def test_comments_are_preserved_as_trivia(self):
+         src = "// top-level comment\nprefer-no-csd\n"

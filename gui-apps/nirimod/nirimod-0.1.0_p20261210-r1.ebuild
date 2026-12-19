@@ -25,6 +25,8 @@ RDEPEND="
 	x11-themes/hicolor-icon-theme
 "
 
+PATCHES=( "${FILESDIR}/nirimod-format-kdl.patch" )
+
 src_install() {
 	distutils-r1_src_install
 	newicon -s scalable data/nirimod.svg io.github.nirimod.svg
