@@ -14,6 +14,7 @@ HOMEPAGE="https://www.clockworkpi.com/uconsole"
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="arm64"
+IUSE="cm5"
 
 RDEPEND="
 	virtual/dist-kernel
@@ -37,6 +38,12 @@ src_install() {
 	systemd_dir=$(systemd_get_utildir)
 	insinto "${systemd_dir#"${EPREFIX}"}"/zram-generator.conf.d
 	newins "${FILESDIR}"/zram-generator.conf 50-uconsole.conf
+
+	if use cm5; then
+		systemd_dir=$(systemd_get_systemunitdir)
+		insinto "${systemd_dir#"${EPREFIX}"}"/systemd-logind.service.d
+		doins "${FILESDIR}"/90-uconsole-cm5-logind-watchdog.conf
+	fi
 
 	insinto /etc/profile.d
 	newins "${FILESDIR}"/ssh-agent.sh uconsole-ssh-agent.sh

@@ -5,4 +5,7 @@
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
 
+	<use>
+		<flag name="cm5">Install the logind watchdog workaround for deep sleep on CM5</flag>
+	</use>
 </pkgmetadata>

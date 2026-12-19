@@ -23,6 +23,25 @@ archives. See [kernel archives](.github/README.md#kernel-archives).
   `axp22x_soft_battery`. The module estimates the battery charge from a
   manually defined curve. The package is `sys-power/axp22x-soft-battery`.
 
+## Logind watchdog after deep sleep on CM5
+
+If the desktop loses access to the login session after resume, check
+`journalctl -b -u systemd-logind.service` for a watchdog timeout.
+The [forum report](https://forum.clockworkpi.com/t/suspend-to-memory-on-cm5/24114/15)
+suggests that brief RTC wakeups may advance the watchdog clock while
+logind is still frozen. The cause is still open.
+
+The CM5 profile enables the `cm5` USE flag for `uconsole/system-base`.
+The package installs the drop-in with this flag enabled. Reboot after
+upgrading to apply it.
+
+`systemctl show -p WatchdogUSec systemd-logind.service` should report
+`WatchdogUSec=0`. Keep in mind that this disables watchdog recovery if
+logind hangs. To restore it, set `uconsole/system-base -cm5` in
+`/etc/portage/package.use`, rebuild the package and reboot. If you also
+installed a copy of the drop-in in `/etc/systemd/system`, remove that
+copy before rebooting.
+
 ## Desktop defaults
 
 The `uconsole/desktop-meta` package installs the uConsole desktop.
