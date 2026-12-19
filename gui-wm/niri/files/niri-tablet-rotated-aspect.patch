@@ -1,0 +1,44 @@
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -415,34 +415,23 @@
+             (geo, false, 1. / scale, Transform::Normal)
+         };
+ 
+-        let mut pos = {
+-            let size = transform.invert().transform_size(target_geo.size);
+-            transform.transform_point_in(event.position_transformed(size.to_i32_round()), &size)
+-        };
+-
++        let size = transform.invert().transform_size(target_geo.size);
++        let mut pos = event.position_transformed(size.to_i32_round());
+         if keep_ratio {
+-            pos.x /= target_geo.size.w;
+-            pos.y /= target_geo.size.h;
+-
+             let device = event.device();
+             if let Some(device) = (&device as &dyn Any).downcast_ref::<input::Device>() {
+                 if let Some(data) = self.niri.tablets.get(device) {
+-                    // This code does the same thing as mutter with "keep aspect ratio" enabled.
+-                    let size = transform.invert().transform_size(target_geo.size);
+-                    let output_aspect_ratio = size.w / size.h;
+-                    let ratio = data.aspect_ratio / output_aspect_ratio;
+-
++                    // Correct the aspect ratio before a quarter turn swaps the axes.
++                    let ratio = data.aspect_ratio / (size.w / size.h);
+                     if ratio > 1. {
+                         pos.x *= ratio;
+                     } else {
+                         pos.y /= ratio;
+                     }
+                 }
+-            };
+-
+-            pos.x *= target_geo.size.w;
+-            pos.y *= target_geo.size.h;
+-        }
++            }
++        }
++        let mut pos = transform.transform_point_in(pos, &size);
+ 
+         pos.x = pos.x.clamp(0.0, target_geo.size.w - px);
+         pos.y = pos.y.clamp(0.0, target_geo.size.h - px);

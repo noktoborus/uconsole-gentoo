@@ -530,6 +530,8 @@ BDEPEND="
 	screencast-gnome? ( $(llvm_gen_dep 'llvm-core/clang:${LLVM_SLOT}') )
 "
 
+PATCHES=( "${FILESDIR}/niri-tablet-rotated-aspect.patch" )
+
 QA_FLAGS_IGNORED="usr/bin/niri"
 
 pkg_setup() {
