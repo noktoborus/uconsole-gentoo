@@ -25,6 +25,7 @@ input {
 
 output "DSI-1" {
     scale 1
+    tablet-transform "normal"
 }
 
 output "DSI-2" {

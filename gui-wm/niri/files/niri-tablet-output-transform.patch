@@ -1,0 +1,112 @@
+--- a/niri-config/src/output.rs
++++ b/niri-config/src/output.rs
+@@ -57,6 +57,8 @@
+     pub scale: Option<FloatOrInt<0, 10>>,
+     #[knuffel(child, unwrap(argument, str), default = Transform::Normal)]
+     pub transform: Transform,
++    #[knuffel(child, unwrap(argument, str))]
++    pub tablet_transform: Option<Transform>,
+     #[knuffel(child)]
+     pub position: Option<Position>,
+     #[knuffel(child, unwrap(argument))]
+@@ -105,6 +107,7 @@
+             name: String::new(),
+             scale: None,
+             transform: Transform::Normal,
++            tablet_transform: None,
+             position: None,
+             max_bpc: None,
+             mode: None,
+--- a/niri-config/src/lib.rs
++++ b/niri-config/src/lib.rs
+@@ -1234,6 +1234,7 @@
+                 focus-at-startup
+                 scale 2
+                 transform "flipped-90"
++                tablet-transform "normal"
+                 position x=10 y=20
+                 mode "1920x1080@144"
+                 max-bpc 10
+@@ -1663,6 +1664,9 @@
+                             ),
+                         ),
+                         transform: Flipped90,
++                        tablet_transform: Some(
++                            Normal,
++                        ),
+                         position: Some(
+                             Position {
+                                 x: 10,
+@@ -1719,6 +1723,7 @@
+                         name: "eDP-2",
+                         scale: None,
+                         transform: Normal,
++                        tablet_transform: None,
+                         position: None,
+                         max_bpc: None,
+                         mode: Some(
+@@ -1747,6 +1752,7 @@
+                         name: "eDP-3",
+                         scale: None,
+                         transform: Normal,
++                        tablet_transform: None,
+                         position: None,
+                         max_bpc: None,
+                         mode: None,
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -8,7 +8,7 @@
+ use input::event::gesture::GestureEventCoordinates as _;
+ use niri_config::{
+     Action, Bind, Binds, BoundAction, Config, Key, ModKey, Modifiers, MruDirection, MruFilter,
+-    MruScope, SwitchBinds, Trigger, WorkspaceReference,
++    MruScope, OutputName, SwitchBinds, Trigger, WorkspaceReference,
+ };
+ use niri_ipc::LayoutSwitchTarget;
+ use smithay::backend::input::{
+@@ -63,7 +63,10 @@
+ use crate::protocols::xx_hotkey::XxHotkeyManagerState;
+ use crate::ui::mru::{WindowMru, WindowMruUi};
+ use crate::ui::screenshot_ui::ScreenshotUi;
+-use crate::utils::{center, get_monotonic_time, with_toplevel_role, CastSessionId, ResizeEdge};
++use crate::utils::{
++    center, get_monotonic_time, ipc_transform_to_smithay, with_toplevel_role, CastSessionId,
++    ResizeEdge,
++};
+ use crate::window::mapped::MappedId;
+ use crate::window::Mapped;
+ 
+@@ -388,12 +391,23 @@
+             None
+         };
+ 
++        let tablet_transform = |output: &Output| {
++            let config = self.niri.config.borrow();
++            output
++                .user_data()
++                .get::<OutputName>()
++                .and_then(|name| config.outputs.find(name))
++                .and_then(|output| output.tablet_transform)
++                .map(ipc_transform_to_smithay)
++                .unwrap_or_else(|| output.current_transform())
++        };
++
+         let (target_geo, keep_ratio, px, transform) = if let Some((rect, output)) = window_target {
+             (
+                 rect,
+                 true,
+                 1. / output.current_scale().fractional_scale(),
+-                output.current_transform(),
++                tablet_transform(output),
+             )
+         } else if let Some(output) = mapped_output {
+             let geo = self.niri.global_space.output_geometry(output).unwrap();
+@@ -401,7 +415,7 @@
+                 geo.to_f64(),
+                 true,
+                 1. / output.current_scale().fractional_scale(),
+-                output.current_transform(),
++                tablet_transform(output),
+             )
+         } else {
+             let geo = self.global_bounding_rectangle()?.to_f64();
