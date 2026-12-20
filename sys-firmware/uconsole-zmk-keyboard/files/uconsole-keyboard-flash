@@ -2,4 +2,16 @@
 # Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
-exec dfu-util -w -d 1eaf:0003 -a 2 -D /usr/share/uconsole-zmk-keyboard/zmk.bin -R
+if [ "$#" -gt 1 ]; then
+	printf 'Usage: %s [firmware.bin]\n' "${0##*/}" >&2
+	exit 2
+fi
+
+firmware=${1-/usr/share/uconsole-zmk-keyboard/zmk.bin}
+if [ ! -f "$firmware" ] || [ ! -r "$firmware" ] || [ ! -s "$firmware" ]; then
+	printf 'Expected a readable, non-empty firmware file: %s\n' "$firmware" >&2
+	exit 1
+fi
+
+printf 'Firmware: %s\n' "$firmware"
+exec dfu-util -w -d 1eaf:0003 -a 2 -D "$firmware" -R
