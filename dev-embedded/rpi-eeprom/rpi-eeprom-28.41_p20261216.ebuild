@@ -7,8 +7,8 @@ PYTHON_COMPAT=( python3_{12..15} )
 
 inherit python-r1 systemd
 
-# This commit promotes pieeprom-2026-12-02 to the BCM2712 default channel.
-MY_COMMIT="47a606a66c49b27ab0b2e0eeb94b83af7c2dfb0b"
+# BCM2712 has the BL31 CPU hotplug fix in latest (2026-12-15).
+MY_COMMIT="21f50c3f080d2429ecb0d29f5a428ebb6c234dc8"
 MY_P="${PN}-${MY_COMMIT}"
 MY_DEBIAN_VERSION="$(ver_cut 1-2)-1"
 DESCRIPTION="Updater for Raspberry Pi 4/5 bootloader and the VL805 USB controller"
