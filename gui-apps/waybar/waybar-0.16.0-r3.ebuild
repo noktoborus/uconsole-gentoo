@@ -79,7 +79,7 @@ DEPEND="${RDEPEND}
 	dev-libs/wayland-protocols
 	test? ( dev-cpp/catch:0 )
 "
-RDEPEND+=" uconsole? ( niri? ( gui-apps/niri-window-buttons ) )"
+RDEPEND+=" uconsole? ( niri? ( gui-apps/niri-window-menu ) )"
 
 src_configure() {
 	local cxx_stdlib=$(tc-get-cxx-stdlib)

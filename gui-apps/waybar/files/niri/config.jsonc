@@ -1,13 +1,9 @@
 {
     "modules-left": ["niri/workspaces"],
-    "modules-center": ["cffi/niri_window_buttons"],
-    "cffi/niri_window_buttons": {
-        "module_path": "/usr/libexec/waybar/libniri_window_buttons.so",
-        "only_current_workspace": true,
-        "show_window_titles": false,
-        "fill_available_width": true,
-        "icon_size": 18,
-        "min_button_width": 28,
-        "max_button_width": 28
+    "modules-center": ["custom/window-menu"],
+    "custom/window-menu": {
+        "format": " Window ",
+        "tooltip-format": "Window menu (Alt+Space)",
+        "on-click": "niri-window-menu --place mouse"
     }
 }

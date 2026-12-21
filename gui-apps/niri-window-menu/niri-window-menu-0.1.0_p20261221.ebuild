@@ -1,0 +1,327 @@
+EAPI=8
+
+CRATES="
+	accesskit@0.25.2
+	accesskit_atspi_common@0.21.2
+	accesskit_consumer@0.39.3
+	accesskit_unix@0.24.2
+	ahash@0.8.17
+	aho-corasick@1.1.5
+	allocator-api2@0.2.22
+	android_system_properties@0.1.7
+	arrayvec@0.7.9
+	ash@0.38.0+1.3.281
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-executor@1.14.1
+	async-io@2.7.0
+	async-lock@3.5.0
+	async-process@2.6.0
+	async-recursion@1.2.0
+	async-signal@0.2.15
+	async-task@4.8.0
+	async-trait@0.1.92
+	atomic-waker@1.1.2
+	atspi-common@0.13.0
+	atspi-proxies@0.13.0
+	atspi@0.29.0
+	autocfg@1.5.2
+	bit-set@0.10.0
+	bit-vec@0.9.1
+	bitflags@2.13.2
+	block2@0.6.2
+	blocking@1.7.0
+	borsh@1.9.0
+	bumpalo@3.20.4
+	bytemuck@1.25.2
+	bytemuck_derive@1.12.1
+	bytes@1.12.2
+	calloop-wayland-source@0.4.2
+	calloop@0.14.5
+	cc@1.15.0
+	cfg-if@1.0.5
+	cfg_aliases@0.2.2
+	codespan-reporting@0.13.1
+	color@0.3.3
+	concurrent-queue@2.5.0
+	crossbeam-utils@0.8.23
+	crunchy@0.2.4
+	cursor-icon@1.2.0
+	dark-light@3.0.0
+	dispatch2@0.3.1
+	dlib@0.5.3
+	document-features@0.2.12
+	downcast-rs@1.2.1
+	dpi@0.1.2
+	ecolor@0.38.1
+	egui-wgpu@0.38.1
+	egui@0.38.1
+	egui_kittest@0.38.1
+	either@1.19.0
+	emath@0.38.1
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	env_filter@2.1.0
+	env_logger@0.11.13
+	epaint@0.38.1
+	equivalent@1.0.3
+	errno@0.3.15
+	euclid@0.22.14
+	event-listener-strategy@0.5.4
+	event-listener@5.4.2
+	fastrand@2.5.0
+	fearless_simd@1.3.0
+	fearless_simd_macros@0.1.0
+	find-msvc-tools@0.1.18
+	foldhash@0.2.0
+	font-types@0.12.7
+	futures-core@0.3.34
+	futures-io@0.3.34
+	futures-lite@2.7.0
+	futures-macro@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	getrandom@0.4.4
+	gl_generator@0.14.0
+	glifo@0.5.0
+	glow@0.17.0
+	glutin_wgl_sys@0.6.1
+	gpu-allocator@0.28.0
+	guillotiere@0.7.0
+	half@2.7.1
+	harfrust@0.15.0
+	hashbrown@0.16.1
+	hashbrown@0.17.2
+	hermit-abi@0.5.3
+	hex@0.4.3
+	indexmap@2.15.0
+	itertools@0.15.0
+	itoa@1.0.19
+	jni-sys-macros@0.4.1
+	jni-sys@0.3.1
+	jni-sys@0.4.1
+	js-sys@0.3.107
+	keyboard-types@0.8.3
+	khronos-egl@6.0.0
+	khronos_api@3.1.0
+	kittest@0.5.0
+	kurbo@0.13.2
+	layershellev@0.19.1
+	libc@0.2.192
+	libloading@0.8.9
+	libm@0.2.16
+	linebender_resource_handle@0.1.1
+	linux-raw-sys@0.12.1
+	litrs@1.1.0
+	lock_api@0.4.14
+	log@0.4.35
+	memchr@2.8.4
+	memmap2@0.9.12
+	memoffset@0.9.1
+	naga-types@30.0.2
+	naga@30.0.2
+	ndk-sys@0.6.0+11769913
+	niri-ipc@26.4.0
+	nohash-hasher@0.2.0
+	num-traits@0.2.19
+	objc2-core-foundation@0.3.2
+	objc2-core-graphics@0.3.2
+	objc2-encode@4.1.0
+	objc2-foundation@0.3.2
+	objc2-io-surface@0.3.2
+	objc2-metal@0.3.2
+	objc2-quartz-core@0.3.2
+	objc2@0.6.5
+	once_cell@1.21.4
+	ordered-float@5.5.1
+	ordered-stream@0.2.1
+	parking@2.2.1
+	parking_lot@0.12.5
+	parking_lot_core@0.9.12
+	peniko@0.6.1
+	phf@0.14.0
+	phf_generator@0.14.0
+	phf_macros@0.14.0
+	phf_shared@0.14.0
+	pin-project-lite@0.2.19
+	piper@0.2.5
+	pkg-config@0.3.34
+	polling@3.12.0
+	pollster@0.4.0
+	polycool@0.4.0
+	portable-atomic-util@0.2.8
+	portable-atomic@1.15.0
+	presser@0.3.1
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	profiling@1.0.18
+	quick-xml@0.41.0
+	quote@1.0.47
+	r-efi@7.2.0
+	range-alloc@0.1.5
+	raw-window-handle@0.6.2
+	raw-window-metal@1.1.0
+	read-fonts@0.46.0
+	redox_syscall@0.5.18
+	regex-automata@0.4.19
+	regex-syntax@0.8.12
+	regex@1.13.2
+	renderdoc-sys@1.1.0
+	rustc-hash@1.1.0
+	rustc-hash@2.1.5
+	rustix@1.1.6
+	rustversion@1.0.23
+	scoped-tls@1.0.1
+	scopeguard@1.2.0
+	self_cell@1.3.0
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_json@1.0.157
+	serde_repr@0.1.21
+	serde_spanned@1.1.3
+	shlex@2.0.1
+	signal-hook-registry@1.4.9
+	siphasher@1.0.5
+	skrifa@0.49.0
+	slab@0.4.12
+	slotmap@1.1.1
+	smallvec@1.16.7
+	smithay-client-toolkit@0.20.0
+	smol_str@0.3.7
+	spirv@0.4.0+sdk-1.4.341.0
+	stable_deref_trait@1.2.1
+	static_assertions@1.1.0
+	syn@2.0.119
+	syn@3.0.10
+	synstructure@0.14.0
+	tempfile@3.27.0
+	termcolor@1.4.1
+	thiserror-impl@2.0.21
+	thiserror@2.0.21
+	tokio@1.54.2
+	toml@1.2.3+spec-1.1.0
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.25.22+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_writer@1.2.0+spec-1.1.0
+	tracing-attributes@0.1.32
+	tracing-core@0.1.37
+	tracing@0.1.45
+	type-map@0.5.1
+	uds_windows@1.2.1
+	unicode-general-category@1.1.0
+	unicode-ident@1.0.27
+	unicode-properties@0.1.5
+	unicode-segmentation@1.14.0
+	unicode-width@0.2.3
+	uuid@1.29.3
+	vello_common@0.4.0
+	vello_cpu@0.4.0
+	version_check@0.9.5
+	wasm-bindgen-futures@0.4.80
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	waycrate_xkbkeycode@0.19.1
+	wayland-backend@0.3.17
+	wayland-client@0.31.15
+	wayland-csd-frame@0.3.0
+	wayland-cursor@0.31.14
+	wayland-protocols-experimental@20250721.0.1
+	wayland-protocols-misc@0.3.12
+	wayland-protocols-wlr@0.3.12
+	wayland-protocols@0.32.13
+	wayland-scanner@0.31.11
+	wayland-sys@0.31.11
+	web-sys@0.3.107
+	web-time@1.1.0
+	wgpu-core-deps-apple@30.0.2
+	wgpu-core-deps-emscripten@30.0.2
+	wgpu-core-deps-wasm@30.0.2
+	wgpu-core-deps-windows-linux-android@30.0.2
+	wgpu-core@30.0.2
+	wgpu-hal@30.0.2
+	wgpu-naga-bridge@30.0.2
+	wgpu-types@30.0.2
+	wgpu@30.0.2
+	winapi-util@0.1.11
+	windows-collections@0.3.2
+	windows-core@0.62.2
+	windows-future@0.3.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.101.0
+	windows-link@0.2.1
+	windows-numerics@0.3.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.101.0
+	windows-sys@0.61.2
+	windows-threading@0.2.1
+	windows@0.62.2
+	winit-common@0.31.0-beta.5
+	winit-core@0.31.0-beta.5
+	winnow@1.0.5
+	winreg@0.56.0
+	xcursor@0.3.12
+	xkbcommon-dl@0.4.2
+	xkbcommon@0.8.0
+	xkeysym@0.2.1
+	xml-rs@0.8.29
+	yoke-derive@0.8.4
+	yoke@0.8.4
+	zbus-lockstep-macros@0.5.2
+	zbus-lockstep@0.5.2
+	zbus@5.19.0
+	zbus_macros@5.19.0
+	zbus_names@4.3.5
+	zbus_xml@5.2.1
+	zcheapstr@1.4.0
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
+	zerofrom-derive@0.1.8
+	zerofrom@0.1.8
+	zmij@1.0.23
+	zvariant@5.15.1
+	zvariant_derive@5.15.1
+	zvariant_utils@4.2.0
+"
+
+RUST_MIN_VER="1.95.0"
+inherit cargo
+
+MY_COMMIT="c07e9dcc8a5dbab94ddaf6a02bd63d4732e97c1c1f9e373b15da2db8f302dc6a"
+
+DESCRIPTION="Action menu for the focused niri window"
+HOMEPAGE="https://github.com/noktoborus/niri-window-menu"
+SRC_URI="
+	${HOMEPAGE}/archive/${MY_COMMIT}.tar.gz -> ${PN}-${MY_COMMIT}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+S="${WORKDIR}/${PN}-${MY_COMMIT}"
+
+LICENSE="MIT"
+# Crate licenses
+LICENSE+=" Apache-2.0 GPL-3+ ISC Unicode-3.0 ZLIB"
+SLOT="0"
+KEYWORDS="amd64 arm64"
+
+DEPEND="
+	dev-libs/wayland
+	x11-libs/libxkbcommon
+"
+RDEPEND="
+	${DEPEND}
+	media-libs/fontconfig
+	|| ( media-libs/libglvnd media-libs/vulkan-loader )
+"
+BDEPEND="virtual/pkgconfig"
+
+src_install() {
+	cargo_src_install
+	dodoc README.md
+	dodoc -r docs
+}

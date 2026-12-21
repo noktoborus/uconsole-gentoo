@@ -521,6 +521,7 @@ RDEPEND="
 	screencast-gnome? ( sys-apps/xdg-desktop-portal-gnome )
 	screencast-wlr? ( >=gui-libs/xdg-desktop-portal-wlr-0.9.0[systemd?] )
 	uconsole? (
+		gui-apps/niri-window-menu
 		gui-apps/swayidle[uconsole]
 		>=x11-misc/rofi-2.1.2-r1[drun,uconsole,wayland]
 	)

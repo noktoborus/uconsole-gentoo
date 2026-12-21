@@ -126,6 +126,7 @@ binds {
         }
     }
 
+    Alt+Space repeat=false hotkey-overlay-title="Window menu" { spawn "niri-window-menu"; }
     Mod+Q repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
 
