@@ -4,9 +4,13 @@ Only the **CM5 kernel with 4 KiB pages** was tested on hardware. The CM4
 and CM5 16 KiB kernels are untested on hardware.
 
 The kernel includes patches for suspend to RAM and resume on CM5.
-Suspend also needs Trusted Firmware-A with system suspend support.
-On the uConsole CM5, install `sys-boot/rpi5-trusted-firmware-a`
-and set `armstub=bl31-rpi5.bin` under `[pi5]` in `/boot/config.txt`.
+On CM5, the 2026-12-15 EEPROM image includes the BL31 fix for CPU hotplug.
+This image is in the `latest` channel of `dev-embedded/rpi-eeprom`.
+Installing the package alone does not flash the EEPROM.
+After booting with the updated EEPROM, check the date with `rpi-bootloader-version`.
+Remove `armstub=bl31-rpi5.bin` from `/boot/config.txt` and reboot.
+Check suspend and resume before removing the external BL31 file.
+
 By default, the RTC wakes the CM5 every five seconds to check the AXP228
 power button. The kernel looks up the AXP228 on the I²C bus before suspend
 and checks that it has a register map and an IRQ. During polling it

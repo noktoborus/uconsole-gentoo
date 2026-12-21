@@ -14,8 +14,8 @@ The `sys-kernel/uconsole-pi-kernel-bin` package installs the published
 archives. See [kernel archives](.github/README.md#kernel-archives).
 
 - Suspend to RAM (`s2mem`) and resume have been tested on CM5 only.
-  The overlay includes Trusted Firmware-A (TF-A) with a patch that
-  lets CPU cores come back online after suspend.
+  The CM5 EEPROM image dated 2026-12-15 includes the CPU hotplug fix in BL31.
+  See the [firmware instructions](.github/kernel-release.md) before removing an external BL31.
 - While suspended, the kernel wakes every five seconds to check the
   power button. Kernel patches delay bringing PCIe1 back online until
   a full resume. This keeps the NVMe drive asleep during these checks.
