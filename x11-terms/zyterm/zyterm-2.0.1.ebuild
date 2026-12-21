@@ -289,6 +289,7 @@ CRATES="
 	lazy_static@1.5.0
 	libc@0.2.189
 	libloading@0.8.9
+	libloading@0.9.1
 	libm@0.2.16
 	libredox@0.1.24
 	libudev@0.3.0
@@ -747,13 +748,21 @@ BDEPEND="virtual/pkgconfig"
 QA_FLAGS_IGNORED="usr/bin/.*"
 
 src_compile() {
-	cargo_src_compile
+	cargo_src_compile --bins --example zyt_console --example zyt_containers --example zyt_serial
 	cargo_src_compile -p zyt-script
 }
 
 src_install() {
 	cargo_src_install
 	cargo_src_install --path crates/zyt-script
+
+	local plugin
+	for plugin in console containers serial; do
+		exeinto "/usr/bin/zyterm-plugins/${plugin}"
+		doexe "$(cargo_target_dir)/examples/libzyt_${plugin}.so"
+		insinto "/usr/bin/zyterm-plugins/${plugin}"
+		doins "plugins/${plugin}/plugin.json"
+	done
 
 	local id=ru.styxheim.zyterm
 	domenu assets/${id}.desktop
