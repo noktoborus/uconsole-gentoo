@@ -69,3 +69,15 @@ src_install() {
 	insinto /usr/lib/modules-load.d
 	newins keyd.modules keyd.conf
 }
+
+pkg_postinst() {
+	if use uconsole; then
+		ewarn "With /etc/keyd/uconsole.conf, locking the screen leaves these keys active."
+		ewarn "Anyone can toggle Wi-Fi or Bluetooth at the keyboard, even before login."
+		ewarn "The uConsole ZMK keymap uses these shortcuts."
+		ewarn "  Fn+W (F18) toggles Wi-Fi. Fn+B (F19) toggles Bluetooth."
+		ewarn "  Volume lowers the volume. Shift+Volume raises it."
+		ewarn "  Fn+Volume mutes or unmutes the default audio output."
+		ewarn "  Fn+Comma lowers screen brightness. Fn+Period raises it."
+	fi
+}
