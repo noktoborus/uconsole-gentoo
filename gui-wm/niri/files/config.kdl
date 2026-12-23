@@ -118,7 +118,8 @@ binds {
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    XF86TouchpadToggle repeat=false { toggle-touchpad; }
+    XF86TouchpadToggle repeat=false allow-inhibiting=false { set-touch-enabled false; }
+    XF86TouchpadOn repeat=false allow-inhibiting=false { set-touch-enabled true; }
 
     Mod {
         release {
@@ -127,6 +128,7 @@ binds {
     }
 
     Alt+Space repeat=false hotkey-overlay-title="Window menu" { spawn "niri-window-menu"; }
+    XF86Launch7 repeat=false hotkey-overlay-title="Window menu" { spawn "niri-window-menu"; }
     Mod+Q repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
 

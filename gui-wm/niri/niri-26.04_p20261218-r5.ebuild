@@ -534,6 +534,7 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/niri-tablet-rotated-aspect.patch"
 	"${FILESDIR}/niri-tablet-output-transform.patch"
+	"${FILESDIR}/niri-touchscreen.patch"
 )
 
 QA_FLAGS_IGNORED="usr/bin/niri"
@@ -621,6 +622,10 @@ src_install() {
 }
 
 src_test() {
+	if use uconsole; then
+		"$(cargo_target_dir)"/niri validate --config "${FILESDIR}/config.kdl" || die
+	fi
+
 	# tests create a wayland socket in the xdg runtime dir
 	local -x XDG_RUNTIME_DIR="${T}/xdg"
 	mkdir --mode=0700 "${XDG_RUNTIME_DIR}" || die

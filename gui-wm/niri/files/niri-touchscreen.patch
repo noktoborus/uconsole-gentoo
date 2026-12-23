@@ -1,0 +1,106 @@
+--- a/niri-config/src/binds.rs
++++ b/niri-config/src/binds.rs
+@@ -248,6 +248,7 @@
+     DebugToggleOpaqueRegions,
+     DebugToggleDamage,
+     ToggleTouchpad,
++    SetTouchEnabled(#[knuffel(argument)] bool),
+     Spawn(#[knuffel(arguments)] Vec<String>),
+     SpawnSh(#[knuffel(argument)] String),
+     DoScreenTransition(#[knuffel(property(name = "delay-ms"))] Option<u16>),
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -301,6 +301,7 @@
+                     &self.niri.config.borrow().input,
+                     device,
+                     self.niri.touchpad_disabled_by_toggle,
++                    self.niri.touch_disabled_by_key,
+                 );
+             }
+             InputEvent::DeviceRemoved { device } => {
+@@ -1017,6 +1018,18 @@
+             Action::DebugToggleDamage => {
+                 self.niri.debug_toggle_damage();
+             }
++            Action::SetTouchEnabled(enabled) => {
++                self.niri.touch_disabled_by_key = !enabled;
++                let config = self.niri.config.borrow();
++                for mut device in self.niri.touch.iter().cloned() {
++                    apply_libinput_settings(
++                        &config.input,
++                        &mut device,
++                        self.niri.touchpad_disabled_by_toggle,
++                        self.niri.touch_disabled_by_key,
++                    );
++                }
++            }
+             Action::ToggleTouchpad => {
+                 self.niri.touchpad_disabled_by_toggle = !self.niri.touchpad_disabled_by_toggle;
+                 let config = self.niri.config.borrow();
+@@ -1026,6 +1039,7 @@
+                             &config.input,
+                             &mut device,
+                             self.niri.touchpad_disabled_by_toggle,
++                            self.niri.touch_disabled_by_key,
+                         );
+                     }
+                 }
+@@ -5706,6 +5720,7 @@
+             | Action::SwitchLayout(_)
+             | Action::ToggleKeyboardShortcutsInhibit
+             | Action::ToggleTouchpad
++            | Action::SetTouchEnabled(_)
+     )
+ }
+ 
+@@ -5752,6 +5767,7 @@
+             | Action::PowerOffMonitors
+             | Action::PowerOnMonitors
+             | Action::ToggleTouchpad
++            | Action::SetTouchEnabled(_)
+             // Intended for binds such as volume up/down, lock the screen, etc.
+             | Action::Spawn(_)
+             | Action::SpawnSh(_)
+@@ -5808,6 +5824,7 @@
+     config: &niri_config::Input,
+     device: &mut input::Device,
+     touchpad_disabled_by_toggle: bool,
++    touch_disabled_by_key: bool,
+ ) {
+     // According to Mutter code, this setting is specific to touchpads.
+     let is_touchpad = device.config_tap_finger_count() > 0;
+@@ -6077,7 +6094,7 @@
+     let is_touch = device.has_capability(input::DeviceCapability::Touch);
+     if is_touch {
+         let c = &config.touch;
+-        let _ = device.config_send_events_set_mode(if c.off {
++        let _ = device.config_send_events_set_mode(if c.off || touch_disabled_by_key {
+             input::SendEventsMode::DISABLED
+         } else {
+             input::SendEventsMode::ENABLED
+--- a/src/niri.rs
++++ b/src/niri.rs
+@@ -298,6 +298,7 @@
+ 
+     /// Runtime toggle for touchpad disabled state (combined with config.touchpad.off).
+     pub touchpad_disabled_by_toggle: bool,
++    pub touch_disabled_by_key: bool,
+ 
+     pub devices: HashSet<input::Device>,
+     pub tablets: HashMap<input::Device, TabletData>,
+@@ -1989,6 +1990,7 @@
+                     &config.input,
+                     &mut device,
+                     self.niri.touchpad_disabled_by_toggle,
++                    self.niri.touch_disabled_by_key,
+                 );
+             }
+         }
+@@ -2992,6 +2994,7 @@
+             is_lid_closed: false,
+             ignore_power_key_until: None,
+             touchpad_disabled_by_toggle: false,
++            touch_disabled_by_key: false,
+ 
+             devices: HashSet::new(),
+             tablets: HashMap::new(),
