@@ -14,6 +14,12 @@ case "$uid" in
 esac
 user=$(loginctl show-session -p Name --value -- "$session") || exit 0
 [ -n "$user" ] && [ "$(id -u -- "$user")" = "$uid" ] || exit 0
+
+# NetworkManager can deny radio changes from a runuser session.
+if [ "$#" -eq 2 ] && [ "$1" = /usr/libexec/uconsole-radio ] && [ "$2" = wifi ]; then
+    exec /usr/libexec/uconsole-radio wifi
+fi
+
 runtime_dir=$(loginctl show-user -p RuntimePath --value -- "$uid") || exit 0
 [ -n "$runtime_dir" ] || exit 0
 
