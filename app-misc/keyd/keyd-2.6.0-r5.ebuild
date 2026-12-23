@@ -72,8 +72,10 @@ src_install() {
 
 pkg_postinst() {
 	if use uconsole; then
-		ewarn "With /etc/keyd/uconsole.conf, locking the screen leaves these keys active."
-		ewarn "Anyone can toggle Wi-Fi or Bluetooth at the keyboard, even before login."
+		ewarn "With /etc/keyd/uconsole.conf, anyone can turn on Wi-Fi or Bluetooth before login."
+		ewarn "Turning either off requires an active local login with LockedHint=no."
+		ewarn "If the locker does not set LockedHint, these keys still work while locked."
+		ewarn "Volume and brightness keys do not check LockedHint."
 		ewarn "The uConsole ZMK keymap uses these shortcuts."
 		ewarn "  Fn+W (F18) toggles Wi-Fi. Fn+B (F19) toggles Bluetooth."
 		ewarn "  Volume lowers the volume. Shift+Volume raises it."
