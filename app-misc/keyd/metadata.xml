@@ -6,6 +6,6 @@
 		<name>Noktoborus</name>
 	</maintainer>
 	<use>
-		<flag name="uconsole">Handle brightness and volume keys on the uConsole</flag>
+		<flag name="uconsole">Handle brightness, volume, Wi-Fi and Bluetooth keys on the uConsole</flag>
 	</use>
 </pkgmetadata>

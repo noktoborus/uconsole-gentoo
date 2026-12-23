@@ -18,6 +18,8 @@ RDEPEND="
 	uconsole? (
 		app-misc/ddcutil
 		media-video/wireplumber
+		net-misc/networkmanager[tools,wifi]
+		net-wireless/bluez[readline]
 		sys-apps/util-linux[pam]
 		!app-misc/actkbd[uconsole(-)]
 	)
@@ -60,6 +62,7 @@ src_install() {
 		doins "${FILESDIR}/uconsole.conf"
 		exeinto /usr/libexec
 		doexe "${FILESDIR}/uconsole-backlight" "${FILESDIR}/uconsole-volume"
+		doexe "${FILESDIR}/uconsole-user" "${FILESDIR}/uconsole-radio"
 		insinto /usr/libexec
 		doins "${FILESDIR}/uconsole-seat.sh"
 	fi

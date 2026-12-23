@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+export LC_ALL=C
+
+case "${1:-}" in
+    wifi)
+        state=$(nmcli -t radio wifi)
+        case "$state" in
+            enabled) exec nmcli radio wifi off ;;
+            disabled) exec nmcli radio wifi on ;;
+            *) exit 1 ;;
+        esac
+        ;;
+    bluetooth)
+        controller=$(bluetoothctl show)
+        case "$controller" in
+            *"Powered: yes"*) exec bluetoothctl power off ;;
+            *"Powered: no"*) exec bluetoothctl power on ;;
+            *) exit 1 ;;
+        esac
+        ;;
+    *) exit 2 ;;
+esac

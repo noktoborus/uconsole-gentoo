@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+. "${0%/*}/uconsole-seat.sh"
+
+seat=$(keyboard_seat) || exit 0
+session=$(loginctl show-seat -p ActiveSession --value -- "$seat") || exit 0
+[ -n "$session" ] || exit 0
+
+class=$(loginctl show-session -p Class --value -- "$session") || exit 0
+[ "$class" = user ] || exit 0
+uid=$(loginctl show-session -p User --value -- "$session") || exit 0
+case "$uid" in
+    ''|0|*[!0-9]*) exit 0 ;;
+esac
+user=$(loginctl show-session -p Name --value -- "$session") || exit 0
+[ -n "$user" ] && [ "$(id -u -- "$user")" = "$uid" ] || exit 0
+runtime_dir=$(loginctl show-user -p RuntimePath --value -- "$uid") || exit 0
+[ -n "$runtime_dir" ] || exit 0
+
+exec runuser -u "$user" -- env XDG_RUNTIME_DIR="$runtime_dir" "$@"
