@@ -44,7 +44,7 @@ RDEPEND="
 	net-wireless/blueman
 	gnome-extra/gnome-power-manager
 	sway? (
-		>=gui-wm/sway-1.12_p20261209[systemd]
+		>=gui-wm/sway-1.12_p20261209-r3[systemd,uconsole]
 		gui-libs/xdg-desktop-portal-wlr
 	)
 	niri? (

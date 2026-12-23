@@ -12,6 +12,7 @@
 		<flag name="swaybar">Install the Sway status bar</flag>
 		<flag name="swaynag">Install the Sway warning and confirmation bar</flag>
 		<flag name="tray">Add a StatusNotifierItem tray to swaybar</flag>
+		<flag name="uconsole">Install the uConsole settings in /etc/sway/config.d</flag>
 		<flag name="wallpapers">Install the default Sway wallpaper</flag>
 		<flag name="x11-backend">Build against <pkg>gui-libs/wlroots</pkg> with the nested X11 backend</flag>
 	</use>

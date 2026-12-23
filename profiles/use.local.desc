@@ -41,12 +41,12 @@ gui-wm/sway:session - Build against gui-libs/wlroots with session support
 gui-wm/sway:swaybar - Install the Sway status bar
 gui-wm/sway:swaynag - Install the Sway warning and confirmation bar
 gui-wm/sway:tray - Add a StatusNotifierItem tray to swaybar
+gui-wm/sway:uconsole - Install the uConsole settings in /etc/sway/config.d
 gui-wm/sway:wallpapers - Install the default Sway wallpaper
 gui-wm/sway:x11-backend - Build against gui-libs/wlroots with the nested X11 backend
 sys-apps/tuned:ppd - Install tuned-ppd, a drop-in replacement for sys-power/power-profiles-daemon
 sys-boot/uconsole-pi-firmware:cm4 - For the Raspberry Pi CM4: also start4*.elf and fixup4*.dat of the firmware of Raspberry Pi
 sys-boot/uconsole-pi-firmware:cm5 - For the Raspberry Pi CM5: config.txt and cmdline.txt only; its firmware is in the EEPROM
-sys-firmware/uconsole-zmk-keyboard:sway-galax - Install Sway bindings to disable and enable the eGalax touchscreen with Fn+Esc
 sys-kernel/uconsole-pi-kernel:cm4 - Build the kernel of the Raspberry Pi CM4 (bcm2711_defconfig, kernel8.img)
 sys-kernel/uconsole-pi-kernel:cm5 - Build the kernel of the Raspberry Pi CM5 (bcm2712_defconfig, kernel_2712.img)
 sys-kernel/uconsole-pi-kernel:cm5-16k - Build kernel_2712_16k.img with 16 KiB pages alongside the 4 KiB CM5 kernel. Both use the same device trees and overlays

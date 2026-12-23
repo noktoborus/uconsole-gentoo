@@ -17,12 +17,8 @@ S="${WORKDIR}/${PN}-${MY_COMMIT}"
 LICENSE="Apache-2.0 BSD MIT"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="sway-galax"
 
-RDEPEND="
-	app-mobilephone/dfu-util
-	sway-galax? ( gui-wm/sway )
-"
+RDEPEND="app-mobilephone/dfu-util"
 
 src_unpack() {
 	unpack "${P}.tar.gz"
@@ -36,8 +32,4 @@ src_install() {
 	docinto guides
 	docompress -x "/usr/share/doc/${PF}/guides"
 	dodoc docs/*.md docs/keymap.svg
-	if use sway-galax; then
-		insinto /etc/sway/config.d
-		doins "${FILESDIR}/60-uconsole-zmk-keyboard.conf"
-	fi
 }

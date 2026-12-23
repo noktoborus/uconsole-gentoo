@@ -19,7 +19,7 @@ S="${WORKDIR}/${MY_P}"
 
 LICENSE="MIT"
 SLOT="0"
-IUSE="+libinput +drm elogind +session +swaybar +swaynag systemd tray wallpapers x11-backend X"
+IUSE="+libinput +drm elogind +session +swaybar +swaynag systemd tray uconsole wallpapers x11-backend X"
 REQUIRED_USE="tray? ( swaybar )"
 
 DEPEND="
@@ -56,6 +56,10 @@ RDEPEND="
 		sys-apps/systemd
 		sys-apps/util-linux
 		!<uconsole/desktop-meta-1-r7
+	)
+	uconsole? (
+		gui-apps/swayidle[uconsole]
+		>=x11-misc/rofi-2.1.2-r1[drun,uconsole,wayland]
 	)
 	x11-misc/xkeyboard-config
 "
@@ -108,8 +112,11 @@ src_install() {
 	meson_src_install
 	insinto /usr/share/xdg-desktop-portal
 	doins "${FILESDIR}/sway-portals.conf"
-	insinto /etc/sway/config.d
-	doins "${FILESDIR}/60-uconsole-display-toggle.conf"
+	if use uconsole; then
+		insinto /etc/sway/config.d
+		doins "${FILESDIR}/60-uconsole-display-toggle.conf"
+		doins "${FILESDIR}/60-uconsole-touchscreen.conf"
+	fi
 	if use systemd; then
 		dosym ../libexec/sway-session-systemd /usr/bin/sway-session
 		exeinto /usr/libexec

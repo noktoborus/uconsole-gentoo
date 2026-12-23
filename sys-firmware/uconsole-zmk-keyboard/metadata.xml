@@ -4,9 +4,6 @@
 	<maintainer type="person">
 		<email>noktoborus@gmail.com</email>
 	</maintainer>
-	<use>
-		<flag name="sway-galax">Install Sway bindings to disable and enable the eGalax touchscreen with Fn+Esc</flag>
-	</use>
 	<upstream>
 		<remote-id type="github">noktoborus/uconsole-zmk-keyboard</remote-id>
 	</upstream>
