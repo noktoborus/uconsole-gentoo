@@ -183,6 +183,9 @@ CRATES="
 	libadwaita@0.8.1
 	libadwaita-sys@0.8.1
 	libc@0.2.189
+	libdisplay-info@0.4.0
+	libdisplay-info-derive@0.1.2
+	libdisplay-info-sys@0.4.0
 	libloading@0.8.9
 	libm@0.2.16
 	libredox@0.1.23
@@ -458,9 +461,8 @@ CRATES="
 	zvariant_utils@4.2.0
 "
 
-NIRI_COMMIT="a39237aae728bc79331603437fd43dc392cfdc97"
-SMITHAY_COMMIT="82b88fd40dfe0c15bf2823d20964082911909d1c"
-LIBDISPLAY_INFO_COMMIT="a2890463af474e4ec3f0037d54d53caba2b9f38b"
+NIRI_COMMIT="1a827e215bc08026bbaa038e35155ba3441e28ce"
+SMITHAY_COMMIT="907cdaa774f9d7d62a2767a4de98bd4c6780df12"
 declare -A GIT_CRATES=(
 	[smithay]="https://github.com/Smithay/smithay;${SMITHAY_COMMIT}"
 	[smithay-drm-extras]="https://github.com/Smithay/smithay;${SMITHAY_COMMIT};smithay-%commit%/smithay-drm-extras"
@@ -477,11 +479,8 @@ HOMEPAGE="https://github.com/niri-wm/niri"
 
 SRC_URI="
 	https://github.com/niri-wm/niri/archive/${NIRI_COMMIT}.tar.gz -> ${P}-${NIRI_COMMIT}.tar.gz
-	https://github.com/PolyMeilex/libdisplay-info-rs/archive/${LIBDISPLAY_INFO_COMMIT}.tar.gz
-		-> libdisplay-info-rs-${LIBDISPLAY_INFO_COMMIT}.gh.tar.gz
 	${CARGO_CRATE_URIS}
 "
-KEYWORDS="amd64 arm64"
 S="${WORKDIR}/niri-${NIRI_COMMIT}"
 
 LICENSE="GPL-3+"
@@ -491,6 +490,7 @@ LICENSE+="
 	Unicode-3.0 ZLIB
 "
 SLOT="0"
+KEYWORDS="amd64 arm64"
 IUSE="+dbus screencast-gnome +screencast-wlr systemd uconsole"
 REQUIRED_USE="
 	?? ( screencast-gnome screencast-wlr )
@@ -522,8 +522,8 @@ RDEPEND="
 	screencast-wlr? ( >=gui-libs/xdg-desktop-portal-wlr-0.9.0[systemd?] )
 	uconsole? (
 		gui-apps/niri-window-menu
-		>=gui-apps/swayidle-1.9.1-r4[uconsole]
-		>=x11-misc/rofi-2.1.2-r1[drun,uconsole,wayland]
+		>=gui-apps/swayidle-1.9.1-r4[uconsole(-)]
+		>=x11-misc/rofi-2.1.2-r1[drun,uconsole(-),wayland]
 	)
 "
 # libclang is required for bindgen
@@ -549,9 +549,6 @@ src_prepare() {
 	if use uconsole; then
 		PATCHES+=( "${FILESDIR}/uconsole-touch-power.patch" )
 	fi
-	# Cargo resolves the upstream crates.io patch before applying git overrides.
-	sed -i "/^libdisplay-info = { git = /c\libdisplay-info = { path = \"${WORKDIR}/libdisplay-info-rs-${LIBDISPLAY_INFO_COMMIT}/libdisplay-info\" }" \
-		Cargo.toml || die
 
 	# niri-session doesn't work on OpenRC
 	if ! use systemd; then
@@ -589,7 +586,9 @@ src_install() {
 	systemd_douserunit resources/niri{.service,-shutdown.target}
 
 	insinto /usr/share/niri
-	sed -e '/^\/\/ This line starts waybar,/d' \
+	sed -e 's/spawn "fuzzel"/spawn "rofi" "-show" "drun"/' \
+		-e 's/Run an Application: fuzzel/Run an Application: rofi/' \
+		-e '/^\/\/ This line starts waybar,/d' \
 		-e '/^spawn-at-startup "waybar"$/d' resources/default-config.kdl \
 		> "${T}/default-config.kdl" || die
 	doins "${T}/default-config.kdl"
@@ -648,7 +647,7 @@ src_test() {
 pkg_postinst() {
 	optfeature "Xwayland support" "gui-apps/xwayland-satellite"
 	optfeature_header "Default applications"
-	optfeature "Application launcher" "gui-apps/fuzzel"
+	optfeature "Application launcher" "x11-misc/rofi"
 	optfeature "Status bar" "gui-apps/waybar"
 	optfeature "Terminal" "x11-terms/alacritty"
 }
