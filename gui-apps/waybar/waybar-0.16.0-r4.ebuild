@@ -7,7 +7,7 @@ EAPI=8
 
 inherit meson optfeature toolchain-funcs
 
-DESCRIPTION="Highly customizable Wayland bar for Sway and Wlroots based compositors"
+DESCRIPTION="Customizable Wayland bar"
 HOMEPAGE="https://github.com/Alexays/Waybar"
 
 if [[ ${PV} == 9999 ]]; then
@@ -23,6 +23,7 @@ LICENSE="MIT"
 SLOT="0"
 IUSE="backlight evdev experimental gps jack +libinput +logind mpd mpris network niri pipewire pulseaudio screencast sndio systemd test tray uconsole +udev upower wifi"
 REQUIRED_USE="
+	uconsole? ( niri )
 	upower? ( logind )
 	backlight? ( udev logind )
 "
@@ -79,7 +80,7 @@ DEPEND="${RDEPEND}
 	dev-libs/wayland-protocols
 	test? ( dev-cpp/catch:0 )
 "
-RDEPEND+=" uconsole? ( niri? ( gui-apps/niri-window-menu ) )"
+RDEPEND+=" uconsole? ( gui-apps/niri-window-menu )"
 
 src_configure() {
 	local cxx_stdlib=$(tc-get-cxx-stdlib)
@@ -114,7 +115,7 @@ src_configure() {
 		$(meson_feature wifi rfkill)
 		$(meson_use backlight login-proxy)
 		$(meson_use experimental)
-		$(meson_use niri) # communicates by socket with gui-wm/niri::guru
+		$(meson_use niri)
 	)
 	meson_src_configure
 }
@@ -124,10 +125,6 @@ src_install() {
 	if use uconsole; then
 		insinto /etc/xdg/waybar
 		doins "${FILESDIR}/config.jsonc"
-		doins -r "${FILESDIR}/sway"
-		if use niri; then
-			doins -r "${FILESDIR}/niri"
-		fi
 	fi
 }
 

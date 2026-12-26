@@ -2,20 +2,18 @@ EAPI=8
 
 S=${WORKDIR}
 
-DESCRIPTION="Desktop packages for the uConsole with Sway or Niri"
+DESCRIPTION="Niri desktop for the uConsole"
 HOMEPAGE="https://www.clockworkpi.com/uconsole"
 
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="arm64"
-IUSE="+sway niri"
-REQUIRED_USE="|| ( sway niri )"
 
 RDEPEND="
 	uconsole/system-base
 	gui-apps/swayidle[systemd,uconsole]
 	gui-apps/swaylock[uconsole]
-	gui-apps/waybar[niri?,uconsole]
+	>=gui-apps/waybar-0.16.0-r4[niri,uconsole]
 	>=x11-misc/rofi-2.1.2-r1[uconsole,wayland]
 	gui-apps/swaync
 	gui-apps/grim
@@ -43,13 +41,7 @@ RDEPEND="
 	sys-fs/udisks
 	net-wireless/blueman
 	gnome-extra/gnome-power-manager
-	sway? (
-		>=gui-wm/sway-1.12_p20261209-r3[systemd,uconsole]
-		gui-libs/xdg-desktop-portal-wlr
-	)
-	niri? (
-		>=gui-wm/niri-26.04_p20261209[systemd,uconsole]
-		gui-apps/nirimod
-		gui-apps/xwayland-satellite
-	)
+	>=gui-wm/niri-26.04_p20261218-r6[systemd,uconsole]
+	gui-apps/nirimod
+	gui-apps/xwayland-satellite
 "

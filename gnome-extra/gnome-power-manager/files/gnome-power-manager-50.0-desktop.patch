@@ -1,0 +1,12 @@
+Show Power Statistics in Niri. Its desktop name is not registered
+for OnlyShowIn, so remove the desktop restriction.
+
+--- a/data/org.gnome.PowerStats.desktop.in
++++ b/data/org.gnome.PowerStats.desktop.in
+@@ -9,6 +9,5 @@ Exec=gnome-power-statistics
+ Terminal=false
+ Type=Application
+ Categories=GNOME;GTK;System;Monitor;
+-OnlyShowIn=GNOME;Unity;
+ StartupNotify=true
+ X-Desktop-File-Install-Version=0.10

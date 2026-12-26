@@ -1,9 +1,0 @@
-{
-    "modules-left": ["niri/workspaces"],
-    "modules-center": ["custom/window-menu"],
-    "custom/window-menu": {
-        "format": " Window ",
-        "tooltip-format": "Window menu (Alt+Space)",
-        "on-click": "niri-window-menu --place mouse"
-    }
-}

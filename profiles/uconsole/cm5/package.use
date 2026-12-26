@@ -8,8 +8,7 @@ uconsole/system-base cm5
 app-misc/keyd uconsole
 gui-apps/swayidle -elogind systemd uconsole
 gui-apps/swaylock uconsole
-gui-apps/waybar uconsole
+gui-apps/waybar niri uconsole
 gui-apps/xwayland-satellite fontconfig systemd
 gui-wm/niri uconsole
-gui-wm/sway uconsole
 x11-misc/rofi uconsole

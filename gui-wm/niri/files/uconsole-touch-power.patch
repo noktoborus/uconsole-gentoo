@@ -1,0 +1,130 @@
+--- a/src/input/mod.rs
++++ b/src/input/mod.rs
+@@ -304,7 +304,7 @@
+                     &self.niri.config.borrow().input,
+                     device,
+                     self.niri.touchpad_disabled_by_toggle,
+-                    self.niri.touch_disabled_by_key,
++                    self.niri.touch_disabled(),
+                 );
+             }
+             InputEvent::DeviceRemoved { device } => {
+@@ -1023,15 +1023,7 @@
+             }
+             Action::SetTouchEnabled(enabled) => {
+                 self.niri.touch_disabled_by_key = !enabled;
+-                let config = self.niri.config.borrow();
+-                for mut device in self.niri.touch.iter().cloned() {
+-                    apply_libinput_settings(
+-                        &config.input,
+-                        &mut device,
+-                        self.niri.touchpad_disabled_by_toggle,
+-                        self.niri.touch_disabled_by_key,
+-                    );
+-                }
++                self.niri.update_touch_devices();
+             }
+             Action::ToggleTouchpad => {
+                 self.niri.touchpad_disabled_by_toggle = !self.niri.touchpad_disabled_by_toggle;
+@@ -1042,7 +1034,7 @@
+                             &config.input,
+                             &mut device,
+                             self.niri.touchpad_disabled_by_toggle,
+-                            self.niri.touch_disabled_by_key,
++                            self.niri.touch_disabled(),
+                         );
+                     }
+                 }
+@@ -5827,7 +5819,7 @@
+     config: &niri_config::Input,
+     device: &mut input::Device,
+     touchpad_disabled_by_toggle: bool,
+-    touch_disabled_by_key: bool,
++    touch_disabled: bool,
+ ) {
+     // According to Mutter code, this setting is specific to touchpads.
+     let is_touchpad = device.config_tap_finger_count() > 0;
+@@ -6097,7 +6089,7 @@
+     let is_touch = device.has_capability(input::DeviceCapability::Touch);
+     if is_touch {
+         let c = &config.touch;
+-        let _ = device.config_send_events_set_mode(if c.off || touch_disabled_by_key {
++        let _ = device.config_send_events_set_mode(if c.off || touch_disabled {
+             input::SendEventsMode::DISABLED
+         } else {
+             input::SendEventsMode::ENABLED
+--- a/src/niri.rs
++++ b/src/niri.rs
+@@ -1990,7 +1990,7 @@
+                     &config.input,
+                     &mut device,
+                     self.niri.touchpad_disabled_by_toggle,
+-                    self.niri.touch_disabled_by_key,
++                    self.niri.touch_disabled(),
+                 );
+             }
+         }
+@@ -3389,6 +3389,7 @@
+         };
+         let rv = self.output_state.insert(output.clone(), state);
+         assert!(rv.is_none(), "output was already tracked");
++        self.update_touch_devices();
+
+         // Must be last since it will call queue_redraw(output) which needs things to be filled-in.
+         self.reposition_outputs(Some(&output));
+@@ -3419,6 +3420,7 @@
+         self.gamma_control_manager_state.output_removed(output);
+
+         let state = self.output_state.remove(output).unwrap();
++        self.update_touch_devices();
+
+         match state.redraw_state {
+             RedrawState::Idle => (),
+@@ -3538,12 +3540,29 @@
+         self.queue_redraw(output);
+     }
+
++    pub fn touch_disabled(&self) -> bool {
++        self.touch_disabled_by_key || !self.monitors_active || self.output_state.is_empty()
++    }
++
++    pub fn update_touch_devices(&self) {
++        let config = self.config.borrow();
++        for mut device in self.touch.iter().cloned() {
++            apply_libinput_settings(
++                &config.input,
++                &mut device,
++                self.touchpad_disabled_by_toggle,
++                self.touch_disabled(),
++            );
++        }
++    }
++
+     pub fn deactivate_monitors(&mut self, backend: &mut Backend) {
+         if !self.monitors_active {
+             return;
+         }
+
+         self.monitors_active = false;
++        self.update_touch_devices();
+         backend.set_monitors_active(false);
+     }
+
+@@ -3553,6 +3572,7 @@
+         }
+
+         self.monitors_active = true;
++        self.update_touch_devices();
+         backend.set_monitors_active(true);
+
+         self.queue_redraw_all();
+--- a/src/backend/tty.rs
++++ b/src/backend/tty.rs
+@@ -757,6 +757,7 @@
+
+                 niri.notify_activity();
+                 niri.monitors_active = true;
++                niri.update_touch_devices();
+                 self.set_monitors_active(true);
+                 niri.queue_redraw_all();
+             }

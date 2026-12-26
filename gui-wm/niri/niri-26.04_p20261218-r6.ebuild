@@ -522,7 +522,7 @@ RDEPEND="
 	screencast-wlr? ( >=gui-libs/xdg-desktop-portal-wlr-0.9.0[systemd?] )
 	uconsole? (
 		gui-apps/niri-window-menu
-		gui-apps/swayidle[uconsole]
+		>=gui-apps/swayidle-1.9.1-r4[uconsole]
 		>=x11-misc/rofi-2.1.2-r1[drun,uconsole,wayland]
 	)
 "
@@ -535,6 +535,7 @@ PATCHES=(
 	"${FILESDIR}/niri-tablet-rotated-aspect.patch"
 	"${FILESDIR}/niri-tablet-output-transform.patch"
 	"${FILESDIR}/niri-touchscreen.patch"
+	"${FILESDIR}/niri-touchscreen-ipc.patch"
 )
 
 QA_FLAGS_IGNORED="usr/bin/niri"
@@ -545,6 +546,9 @@ pkg_setup() {
 }
 
 src_prepare() {
+	if use uconsole; then
+		PATCHES+=( "${FILESDIR}/uconsole-touch-power.patch" )
+	fi
 	# Cargo resolves the upstream crates.io patch before applying git overrides.
 	sed -i "/^libdisplay-info = { git = /c\libdisplay-info = { path = \"${WORKDIR}/libdisplay-info-rs-${LIBDISPLAY_INFO_COMMIT}/libdisplay-info\" }" \
 		Cargo.toml || die
@@ -622,6 +626,7 @@ src_install() {
 }
 
 src_test() {
+	"$(cargo_target_dir)"/niri msg action set-touch-enabled --help >/dev/null || die
 	if use uconsole; then
 		"$(cargo_target_dir)"/niri validate --config "${FILESDIR}/config.kdl" || die
 	fi

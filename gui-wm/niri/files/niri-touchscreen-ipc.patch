@@ -1,0 +1,25 @@
+--- a/niri-ipc/src/lib.rs
++++ b/niri-ipc/src/lib.rs
+@@ -1077,6 +1077,12 @@
+     DebugToggleDamage {},
+     /// Toggle the touchpad on/off at runtime.
+     ToggleTouchpad {},
++    /// Enable or disable touchscreen input.
++    SetTouchEnabled {
++        /// Whether to enable touchscreens.
++        #[cfg_attr(feature = "clap", arg(action = clap::ArgAction::Set))]
++        enabled: bool,
++    },
+     /// Move the focused window between the floating and the tiling layout.
+     ToggleWindowFloating {
+         /// Id of the window to move.
+--- a/niri-config/src/binds.rs
++++ b/niri-config/src/binds.rs
+@@ -919,6 +919,7 @@
+             niri_ipc::Action::DebugToggleOpaqueRegions {} => Self::DebugToggleOpaqueRegions,
+             niri_ipc::Action::DebugToggleDamage {} => Self::DebugToggleDamage,
+             niri_ipc::Action::ToggleTouchpad {} => Self::ToggleTouchpad,
++            niri_ipc::Action::SetTouchEnabled { enabled } => Self::SetTouchEnabled(enabled),
+             niri_ipc::Action::ToggleWindowFloating { id: None } => Self::ToggleWindowFloating,
+             niri_ipc::Action::ToggleWindowFloating { id: Some(id) } => {
+                 Self::ToggleWindowFloatingById(id)

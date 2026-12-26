@@ -65,6 +65,17 @@ case ":${XDG_CURRENT_DESKTOP:-}:" in
             *) exec niri msg action "power-$1-monitors" ;;
         esac
         ;;
-    *:sway:*) exec swaymsg "output * power $1" ;;
+    *:sway:*)
+        # Sway rejects "output * power toggle".
+        if [ "$1" = toggle ]; then
+            outputs=$(swaymsg -r -t get_outputs) || exit 1
+            if printf '%s\n' "$outputs" | grep -Eq '"power"[[:space:]]*:[[:space:]]*true'; then
+                set -- off
+            else
+                set -- on
+            fi
+        fi
+        exec swaymsg "output * power $1"
+        ;;
     *) exec wlopm "--$1" '*' ;;
 esac

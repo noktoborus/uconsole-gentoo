@@ -3,8 +3,8 @@
 # command and its undo, an action of power); its state is on the system
 # bus. drowse-inhibit holds the system by hand,
 # drowse-status shows the state, for waybar too. With USE=waybar the
-# module files go to /etc/xdg/waybar. With USE=sway a file sets the idle
-# hint in Sway. /etc/drowse.yaml has the settings.
+# module files go to /etc/xdg/waybar. USE=idlehint reports idle time to logind.
+# /etc/drowse.yaml has the settings.
 # The preset enables the service and its config watcher.
 #
 # The source is the commit MY_COMMIT of github.com/noktoborus/drowse;
