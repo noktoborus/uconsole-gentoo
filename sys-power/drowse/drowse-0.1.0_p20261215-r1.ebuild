@@ -15,11 +15,7 @@
 # /usr/libexec/drowse/drowsed-tuned sets the profile of TuneD of a section
 # and gives the one before back at its leave.
 #
-# The profiles of TuneD cm5-powersave, the power save of the first section,
-# and cm5-powersave-no-radio, a deeper step with every radio off, are
-# examples in the documentation. With USE=cm5-tuned they are also
-# profiles of TuneD in /usr/lib/tuned/profiles, and TuneD comes with
-# them.
+# USE=uconsole selects the CM5 profiles. Other systems use powersave.
 
 EAPI=8
 
@@ -166,13 +162,13 @@ LICENSE="MIT"
 LICENSE+=" BSD LGPL-2.1+ MIT Unicode-3.0 ZLIB"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="cm5-tuned +idlehint waybar"
+IUSE="+idlehint uconsole waybar"
 
 DEPEND="sys-apps/systemd"
 RDEPEND="
 	${DEPEND}
 	sys-apps/dbus
-	cm5-tuned? ( sys-apps/tuned )
+	>=sys-apps/tuned-2.29.0-r1[uconsole?]
 	idlehint? ( gui-apps/swayidle[systemd] )
 	waybar? ( gui-apps/waybar )
 "
@@ -191,6 +187,10 @@ src_install() {
 	doexe libexec/drowsed-tuned
 	insinto /usr/share/dbus-1/system.d
 	doins dbus/io.github.noktoborus.Drowse.conf
+	if ! use uconsole; then
+		sed -i -e '/^sections:/,/^$/d' -e '/^# The chains of lid/,$d' \
+			-e 's/enter cm5-powersave$/enter powersave/' etc/drowse.yaml || die
+	fi
 	insinto /etc
 	doins etc/drowse.yaml
 	# The file as the package gives it, to compare with or to take again:
@@ -208,22 +208,4 @@ src_install() {
 		doins "${FILESDIR}/drowse-idlehint.desktop"
 	fi
 	dodoc README.md REQUIREMENTS.md
-	# The profile of TuneD is an example the user copies by hand; kept
-	# whole, not compressed.
-	docinto examples
-	dodoc -r examples/.
-	docompress -x "/usr/share/doc/${PF}/examples"
-	# TuneD runs the scripts of the profiles by their paths.
-	fperms +x "/usr/share/doc/${PF}/examples/tuned/cm5-powersave/usb-autosuspend.sh" \
-		"/usr/share/doc/${PF}/examples/tuned/cm5-powersave-no-radio/rfkill-off.sh"
-	if use cm5-tuned; then
-		insinto /usr/lib/tuned/profiles/cm5-powersave
-		doins examples/tuned/cm5-powersave/tuned.conf
-		exeinto /usr/lib/tuned/profiles/cm5-powersave
-		doexe examples/tuned/cm5-powersave/usb-autosuspend.sh
-		insinto /usr/lib/tuned/profiles/cm5-powersave-no-radio
-		doins examples/tuned/cm5-powersave-no-radio/tuned.conf
-		exeinto /usr/lib/tuned/profiles/cm5-powersave-no-radio
-		doexe examples/tuned/cm5-powersave-no-radio/rfkill-off.sh
-	fi
 }

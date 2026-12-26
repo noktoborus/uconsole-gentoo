@@ -6,6 +6,6 @@
 	</maintainer>
 
 	<use>
-		<flag name="cm5">Install the logind watchdog workaround for deep sleep on CM5</flag>
+		<flag name="cm5">Install the CM5 power profiles and the logind watchdog workaround</flag>
 	</use>
 </pkgmetadata>

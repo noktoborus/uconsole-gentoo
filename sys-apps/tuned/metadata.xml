@@ -14,5 +14,6 @@ according to selected profile.
 </upstream>
 <use>
 	<flag name="ppd">Install tuned-ppd, a drop-in replacement for <pkg>sys-power/power-profiles-daemon</pkg></flag>
+	<flag name="uconsole">Install the cm5-powersave and cm5-powersave-no-radio profiles</flag>
 </use>
 </pkgmetadata>

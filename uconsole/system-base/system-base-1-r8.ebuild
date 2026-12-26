@@ -6,10 +6,9 @@ EAPI=8
 
 inherit systemd
 
-S=${WORKDIR}
-
 DESCRIPTION="Base system packages for the ClockworkPi uConsole"
 HOMEPAGE="https://www.clockworkpi.com/uconsole"
+S=${WORKDIR}
 
 LICENSE="GPL-2"
 SLOT="0"
@@ -23,6 +22,7 @@ RDEPEND="
 	sys-firmware/bluez-firmware
 	sys-power/axp22x-soft-battery
 	sys-power/axp22x-soft-battery-daemon
+	cm5? ( sys-power/drowse[uconsole] )
 	sys-apps/dtc
 	net-misc/networkmanager
 	net-misc/openssh

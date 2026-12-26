@@ -42,6 +42,25 @@ logind hangs. To restore it, set `uconsole/system-base -cm5` in
 installed a copy of the drop-in in `/etc/systemd/system`, remove that
 copy before rebooting.
 
+## Idle power saving
+
+On CM5, `uconsole/system-base[cm5]` pulls in `sys-power/drowse[uconsole]`.
+This requires `sys-apps/tuned[uconsole]`, which installs both CM5 profiles.
+On battery, the default configuration selects `cm5-powersave` after
+10 minutes of idle time. Without `uconsole`, drowse uses `powersave`
+with the same timers.
+
+To turn the radios off too, use `cm5-powersave-no-radio` in
+`/etc/drowse.yaml`. TuneD saves the Wi-Fi and mobile broadband switches
+of NetworkManager and the power switch of each BlueZ adapter by address.
+It asks the services to turn them off and restores the saved settings
+when the profile ends. NetworkManager controls all devices of each type
+together.
+
+On upgrade, replace any manual `cm5-tuned` setting with `uconsole`.
+Review changes to `/etc/drowse.yaml`. Local copies in
+`/etc/tuned/profiles/` override the packaged profiles.
+
 ## Desktop defaults
 
 The `uconsole/desktop-meta` package installs the Niri desktop.

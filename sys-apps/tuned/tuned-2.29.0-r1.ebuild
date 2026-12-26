@@ -14,7 +14,7 @@ SRC_URI="https://github.com/redhat-performance/tuned/archive/v${PV}.tar.gz -> ${
 LICENSE="GPL-2"
 SLOT="0"
 KEYWORDS="amd64 arm64"
-IUSE="+ppd selinux"
+IUSE="+ppd selinux uconsole"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 BDEPEND="dev-util/desktop-file-utils"
 
@@ -37,6 +37,11 @@ RDEPEND="
 		')
 	)
 	selinux? ( sec-policy/selinux-tuned )
+	uconsole? (
+		!<sys-power/drowse-0.1.0_p20261215-r1[cm5-tuned(-)]
+		net-misc/networkmanager[wifi]
+		net-wireless/bluez
+	)
 "
 
 src_compile() { :; }
@@ -55,6 +60,17 @@ src_install() {
 		rewrite_shebang=true
 	)
 	emake "${myemakeargs[@]}" install $(usev ppd install-ppd)
+
+	if use uconsole; then
+		local profile script
+		for script in cm5-powersave/usb-autosuspend.sh cm5-powersave-no-radio/radio.py; do
+			profile=${script%/*}
+			insinto "/usr/lib/tuned/profiles/${profile}"
+			doins "${FILESDIR}/${profile}/tuned.conf"
+			exeinto "/usr/lib/tuned/profiles/${profile}"
+			doexe "${FILESDIR}/${script}"
+		done
+	fi
 
 	einstalldocs
 

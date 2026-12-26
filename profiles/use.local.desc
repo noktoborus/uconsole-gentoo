@@ -36,6 +36,7 @@ gui-wm/niri:screencast-gnome - Share screens and windows through sys-apps/xdg-de
 gui-wm/niri:screencast-wlr - Share screens and windows through gui-libs/xdg-desktop-portal-wlr
 gui-wm/niri:uconsole - Install the uConsole settings in /etc/niri/config.kdl
 sys-apps/tuned:ppd - Install tuned-ppd, a drop-in replacement for sys-power/power-profiles-daemon
+sys-apps/tuned:uconsole - Install the cm5-powersave and cm5-powersave-no-radio profiles
 sys-boot/uconsole-pi-firmware:cm4 - For the Raspberry Pi CM4: also start4*.elf and fixup4*.dat of the firmware of Raspberry Pi
 sys-boot/uconsole-pi-firmware:cm5 - For the Raspberry Pi CM5: config.txt and cmdline.txt only; its firmware is in the EEPROM
 sys-kernel/uconsole-pi-kernel:cm4 - Build the kernel of the Raspberry Pi CM4 (bcm2711_defconfig, kernel8.img)
@@ -44,10 +45,10 @@ sys-kernel/uconsole-pi-kernel:cm5-16k - Build kernel_2712_16k.img with 16 KiB pa
 sys-kernel/uconsole-pi-kernel-bin:cm4 - Install the CM4 kernel and its module build tree
 sys-kernel/uconsole-pi-kernel-bin:cm5 - Install the 4 KiB CM5 kernel and its module build tree
 sys-kernel/uconsole-pi-kernel-bin:cm5-16k - Install the 16 KiB CM5 kernel and its module build tree alongside the 4 KiB kernel
-sys-power/drowse:cm5-tuned - Install the profiles of sys-apps/tuned cm5-powersave and cm5-powersave-no-radio (a Raspberry Pi 5 or CM5 while idle) as profiles, not only as examples
 sys-power/drowse:idlehint - Start gui-apps/swayidle with XDG Autostart to report session idle state to logind
+sys-power/drowse:uconsole - Use the CM5 power profiles from sys-apps/tuned
 sys-power/drowse:waybar - Install the module of gui-apps/waybar and its style in /etc/xdg/waybar
-uconsole/system-base:cm5 - Install the logind watchdog workaround for deep sleep on CM5
+uconsole/system-base:cm5 - Install the CM5 power profiles and the logind watchdog workaround
 virtual/linux-sources:firmware - Install the firmware of the kernel, sys-kernel/linux-firmware
 x11-misc/copyq:miniaudio - Enable audio playback in scripts via playSound()
 x11-misc/copyq:notification - Use KDE notifications and the status notifier tray icon
