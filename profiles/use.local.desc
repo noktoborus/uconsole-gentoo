@@ -11,6 +11,7 @@ dev-embedded/rpi-eeprom:pi4 - Install bootloader firmware for Raspberry Pi 4 (BC
 dev-embedded/rpi-eeprom:pi5 - Install bootloader firmware for Raspberry Pi 5 (BCM2712)
 dev-libs/date:only-c-locale - Build only the C locale
 games-util/steam-arm64:beta - The first run installs the client of the channel publicbeta of Valve, not the stable one
+gui-apps/kanshi:varlink - Install kanshictl to control kanshi over Varlink
 gui-apps/swayidle:uconsole - Start screen locking and display power control through XDG Autostart on the uConsole
 gui-apps/swaylock:gdk-pixbuf - Load background images in formats other than PNG
 gui-apps/swaylock:uconsole - Install the uConsole lock screen settings and dark theme

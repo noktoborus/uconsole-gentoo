@@ -1,0 +1,5 @@
+#!/bin/sh
+[ "$1" = post ] || exit 0
+
+# User sessions may still be frozen. Send the signal without waiting.
+pkill -HUP --require-handler -x kanshi || [ "$?" -eq 1 ]

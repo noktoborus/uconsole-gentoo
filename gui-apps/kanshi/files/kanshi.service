@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply kanshi display profiles
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionPathExists=%E/kanshi/config
+
+[Service]
+ExecStart=/usr/bin/kanshi
+ExecReload=/usr/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=graphical-session.target
