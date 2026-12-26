@@ -6,8 +6,8 @@ EAPI=8
 DESCRIPTION="ZMK firmware for the stock ClockworkPi uConsole keyboard"
 HOMEPAGE="https://github.com/noktoborus/uconsole-zmk-keyboard"
 
-MY_COMMIT="5682bfa960c164e11319855402d7bc67a005a561"
-FIRMWARE_TAG="firmware-2026.12.23.10"
+MY_COMMIT="8d71b1016e009a8c6f6d18870a733a7b72349332"
+FIRMWARE_TAG="firmware-2026.12.26.15"
 SRC_URI="
 	${HOMEPAGE}/releases/download/${FIRMWARE_TAG}/zmk.bin -> ${P}.bin
 	${HOMEPAGE}/archive/${MY_COMMIT}.tar.gz -> ${P}.tar.gz
