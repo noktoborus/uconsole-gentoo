@@ -1,28 +1,24 @@
 #!/bin/sh
 set -eu
 export LC_ALL=C
-. "${0%/*}/uconsole-seat.sh"
-
-require_unlocked_session() {
-    seat=$(keyboard_seat) || exit 0
-    session=$(loginctl show-seat -p ActiveSession --value -- "$seat") || exit 0
-    [ -n "$session" ] || exit 0
-    props=$(loginctl show-session -p Class -p Type -p Active -p Remote -p LockedHint -- "$session") || exit 0
-    printf '%s\n' "$props" | awk '
-        /^Class=user(-early)?(-light)?$/ { user = 1 }
-        /^Type=(tty|wayland|x11)$/       { interactive = 1 }
-        $0 == "Active=yes"              { active = 1 }
-        $0 == "Remote=no"               { local_session = 1 }
-        $0 == "LockedHint=no"           { unlocked = 1 }
-        END { exit !(user && interactive && active && local_session && unlocked) }
-    ' || exit 0
-}
-
 case "${1:-}" in
+    wifi|bluetooth) ;;
+    *) exit 2 ;;
+esac
+
+case "${KEYD_INPUT_DEVICE:-}" in
+    /dev/input/event[0-9]*) ;;
+    *) exit 0 ;;
+esac
+path=$(udevadm info --query=path --name="$KEYD_INPUT_DEVICE") || exit 0
+# CM4 and CM5 wire the keyboard to port 1.1 on different USB controllers.
+printf '%s\n' "$path" | grep -Eq '/(fe980000|1000480000)\.usb/usb[0-9]+/[0-9]+-1/[0-9]+-1\.1/[0-9]+-1\.1:' || exit 0
+
+case "$1" in
     wifi)
         state=$(nmcli -t radio wifi)
         case "$state" in
-            enabled) require_unlocked_session; exec nmcli radio wifi off ;;
+            enabled) exec nmcli radio wifi off ;;
             disabled) exec nmcli radio wifi on ;;
             *) exit 1 ;;
         esac
@@ -31,10 +27,9 @@ case "${1:-}" in
         controller=$(bluetoothctl show)
         state=$(printf '%s\n' "$controller" | awk '$1 == "Powered:" { print $2 }')
         case "$state" in
-            yes) require_unlocked_session; exec bluetoothctl power off ;;
+            yes) exec bluetoothctl power off ;;
             no) exec bluetoothctl power on ;;
             *) exit 1 ;;
         esac
         ;;
-    *) exit 2 ;;
 esac
