@@ -1,0 +1,26 @@
+--- a/drivers/gpu/drm/vc4/vc4_drv.c
++++ b/drivers/gpu/drm/vc4/vc4_drv.c
+@@ -38,6 +38,7 @@
+ #include <drm/drm_fbdev_dma.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
+ 
+ #include <soc/bcm2835/raspberrypi-firmware.h>
+@@ -516,8 +517,14 @@
+ static int vc4_drm_resume(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
++	int ret;
++
++	ret = drm_mode_config_helper_resume(drm);
++	/* A cable change during sleep may not raise an HPD interrupt. */
++	if (drm && !ret)
++		drm_helper_hpd_irq_event(drm);
+ 
+-	return drm_mode_config_helper_resume(drm);
++	return ret;
+ }
+ 
+ static DEFINE_SIMPLE_DEV_PM_OPS(vc4_drm_pm_ops, vc4_drm_suspend, vc4_drm_resume);
