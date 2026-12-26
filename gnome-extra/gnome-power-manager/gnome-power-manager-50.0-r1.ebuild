@@ -42,6 +42,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/${P}-desktop.patch
+	"${FILESDIR}"/${P}-libm.patch
 )
 
 src_configure() {

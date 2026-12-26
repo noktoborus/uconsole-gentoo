@@ -1,0 +1,11 @@
+--- a/meson.build
++++ b/meson.build
+@@ -75,7 +75,7 @@
+ gtk = dependency('gtk4', version: '>= 4.0.0')
+ cairo = dependency('cairo', version : '>= 1.0.0')
+ upower = dependency('upower-glib', version : '>= 0.99.8')
+-libm = cc.find_library('libm', required: false)
++libm = cc.find_library('m')
+ 
+ gnome = import('gnome')
+ i18n = import('i18n')
