@@ -1,0 +1,19 @@
+Keep Whisper Vulkan independent of GGUF and VoxASR.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -227,13 +227,7 @@
+ # The meetings window (voxtype-meetings-gtk4): plain GTK4 in a normal
+ # window, so no layer-shell and no cairo.
+ meetings-gtk4 = ["dep:gtk4"]
+-gpu-vulkan = [
+-    "whisper-rs/vulkan",
+-    "cohere-gguf",
+-    "parakeet-gguf",
+-    "gguf",
+-    "native-engine",
+-]
++gpu-vulkan = ["whisper-rs/vulkan"]
+ gpu-cuda = ["whisper-rs/cuda"]
+ gpu-metal = ["whisper-rs/metal"]
+ gpu-hipblas = ["whisper-rs/hipblas"]

@@ -18,7 +18,7 @@ CRATES="
 	anstyle-parse@1.0.0
 	anstyle-query@1.1.5
 	anstyle-wincon@3.0.11
-	anyhow@1.0.100
+	anyhow@1.0.103
 	arc-swap@1.9.4
 	arrayvec@0.7.6
 	ash@0.38.0+1.3.281
@@ -86,15 +86,16 @@ CRATES="
 	compact_str@0.8.1
 	compact_str@0.9.0
 	concurrent-queue@2.5.0
-	core-foundation@0.10.1
 	core-foundation@0.7.0
 	core-foundation@0.9.4
+	core-foundation@0.10.1
 	core-foundation-sys@0.7.0
 	core-foundation-sys@0.8.7
 	core-graphics@0.19.2
 	core-graphics@0.21.0
 	core-graphics@0.24.0
 	core-graphics-types@0.2.0
+	core_detect@1.0.0
 	coreaudio-rs@0.11.3
 	coreaudio-sys@0.2.17
 	cpal@0.15.3
@@ -147,6 +148,7 @@ CRATES="
 	egui-wgpu@0.34.1
 	either@1.15.0
 	emath@0.34.1
+	encoding_rs@0.8.44
 	endi@1.1.1
 	enum-iterator@2.3.0
 	enum-iterator-derive@1.5.0
@@ -243,10 +245,10 @@ CRATES="
 	gtk4-macros@0.11.0
 	gtk4-sys@0.11.3
 	half@2.7.1
-	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.16.1
-	hashlink@0.9.1
+	hashbrown@0.17.2
+	hashlink@0.12.2
 	heck@0.4.1
 	heck@0.5.0
 	hermit-abi@0.5.2
@@ -258,6 +260,7 @@ CRATES="
 	http-body@1.0.1
 	http-body-util@0.1.3
 	httparse@1.10.1
+	httpdate@1.0.3
 	hyper@1.9.0
 	hyper-rustls@0.27.9
 	hyper-util@0.1.20
@@ -278,8 +281,8 @@ CRATES="
 	indenter@0.3.4
 	indexmap@2.12.1
 	indoc@2.0.7
-	inotify@0.10.2
 	inotify@0.9.6
+	inotify@0.10.2
 	inotify-sys@0.1.5
 	instability@0.3.12
 	ipnet@2.12.0
@@ -308,18 +311,18 @@ CRATES="
 	leb128fmt@0.1.0
 	libappindicator@0.9.0
 	libappindicator-sys@0.9.0
-	libc@0.2.177
+	libc@0.2.191
 	libloading@0.7.4
 	libloading@0.8.9
 	libloading@0.9.0
 	libm@0.2.16
 	libredox@0.1.10
-	libsqlite3-sys@0.30.1
+	libsqlite3-sys@0.39.1
 	libxdo@0.6.0
 	libxdo-sys@0.11.0
 	linebender_resource_handle@0.1.1
-	linux-raw-sys@0.11.0
 	linux-raw-sys@0.4.15
+	linux-raw-sys@0.12.1
 	litemap@0.8.1
 	litrs@1.0.0
 	lock_api@0.4.14
@@ -335,17 +338,19 @@ CRATES="
 	matchers@0.2.0
 	matrixmultiply@0.3.10
 	memchr@2.8.0
-	memmap2@0.9.10
+	memmap2@0.9.11
 	memoffset@0.9.1
 	mime@0.3.17
 	mime_guess@2.0.5
 	minimal-lexical@0.2.1
 	miniz_oxide@0.8.9
 	mio@0.8.11
-	mio@1.1.0
+	mio@1.2.5
 	monostate@0.1.18
 	monostate-impl@0.1.18
 	muda@0.17.2
+	multer@3.1.0
+	multiversion_no_op@1.0.0
 	naga@29.0.1
 	ndarray@0.16.1
 	ndarray@0.17.1
@@ -385,6 +390,7 @@ CRATES="
 	onig@6.5.1
 	onig_sys@69.9.1
 	option-ext@0.2.0
+	opus-pure@0.2.7
 	ordered-float@5.3.0
 	ordered-stream@0.2.0
 	ort@2.0.0-rc.12
@@ -425,21 +431,21 @@ CRATES="
 	proc-macro-error-attr@1.0.4
 	proc-macro2@1.0.103
 	profiling@1.0.17
-	quick-xml@0.39.2
+	quick-xml@0.41.0
 	quinn@0.11.9
 	quinn-proto@0.11.19
-	quinn-udp@0.5.14
+	quinn-udp@0.5.16
 	quote@1.0.42
 	r-efi@5.3.0
 	radium@0.7.0
-	rand@0.10.3
 	rand@0.8.5
 	rand@0.9.2
+	rand@0.10.3
 	rand_chacha@0.3.1
 	rand_chacha@0.9.0
-	rand_core@0.10.1
 	rand_core@0.6.4
 	rand_core@0.9.3
+	rand_core@0.10.1
 	rand_pcg@0.10.2
 	ratatui@0.29.0
 	raw-window-handle@0.6.2
@@ -465,14 +471,15 @@ CRATES="
 	roff@0.2.2
 	rphonetic@4.0.0
 	rrule@0.14.0
+	rsqlite-vfs@0.1.1
 	rubato@0.16.2
-	rusqlite@0.32.1
+	rusqlite@0.41.1
 	rustc-hash@1.1.0
 	rustc-hash@2.1.1
 	rustc_version@0.4.1
 	rustfft@6.4.1
 	rustix@0.38.44
-	rustix@1.1.2
+	rustix@1.1.6
 	rustls@0.23.46
 	rustls-pki-types@1.13.2
 	rustls-webpki@0.103.16
@@ -499,16 +506,19 @@ CRATES="
 	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
 	simd-adler32@0.3.8
+	simdutf8@0.1.5
 	siphasher@1.0.4
 	skrifa@0.40.0
 	slab@0.4.12
 	slotmap@1.1.1
 	smallvec@1.15.1
 	smithay-client-toolkit@0.20.0
-	socket2@0.6.1
+	socket2@0.6.5
 	socks@0.3.4
+	spin@0.9.9
 	spirv@0.4.0+sdk-1.4.341.0
 	spm_precompiled@0.1.4
+	sqlite-wasm-rs@0.5.5
 	stable_deref_trait@1.2.1
 	static_assertions@1.1.0
 	strength_reduce@0.2.4
@@ -542,10 +552,11 @@ CRATES="
 	tinyvec_macros@0.1.1
 	tokenizers@0.20.4
 	tokenizers@0.22.2
-	tokio@1.48.0
-	tokio-macros@2.6.0
+	tokio@1.53.3
+	tokio-macros@2.7.2
 	tokio-rustls@0.26.4
 	tokio-tungstenite@0.24.0
+	tokio-util@0.7.19
 	toml@0.8.23
 	toml@1.1.0+spec-1.1.0
 	toml_datetime@0.6.11
@@ -567,8 +578,9 @@ CRATES="
 	tracing-core@0.1.35
 	tracing-log@0.2.0
 	tracing-subscriber@0.3.20
-	transcribe-cpp@0.2.3
-	transcribe-cpp-sys@0.2.3
+	transcribe-cpp@0.5.2
+	transcribe-cpp-sys@0.5.2
+	transcribe-cpp-types@0.5.2
 	transpose@0.2.3
 	tray-icon@0.21.3
 	try-lock@0.2.5
@@ -612,6 +624,7 @@ CRATES="
 	wasm-bindgen-shared@0.2.120
 	wasm-encoder@0.244.0
 	wasm-metadata@0.244.0
+	wasm-streams@0.4.2
 	wasmparser@0.244.0
 	wayland-backend@0.3.15
 	wayland-client@0.31.14
@@ -621,7 +634,7 @@ CRATES="
 	wayland-protocols-experimental@20250721.0.1
 	wayland-protocols-misc@0.3.12
 	wayland-protocols-wlr@0.3.12
-	wayland-scanner@0.31.10
+	wayland-scanner@0.31.11
 	wayland-sys@0.31.11
 	web-sys@0.3.97
 	web-time@1.1.0
@@ -753,10 +766,14 @@ CRATES="
 
 OPENVINO_COMMIT="8109638cfc78eb16953316627bf194d59ca521ab"
 
+declare -A GIT_CRATES=(
+	[voxasr]="https://github.com/peteonrails/voxasr;f8a0ecf7d9df401fac177251d306908f7667e93b;voxasr-%commit%/crates/voxasr"
+)
+
 LLVM_COMPAT=( {19..23} )
 LLVM_OPTIONAL=1
 
-inherit llvm-r2 cargo shell-completion systemd
+inherit llvm-r2 cargo desktop shell-completion systemd
 
 DESCRIPTION="Push-to-talk voice typing for Wayland"
 HOMEPAGE="https://github.com/peteonrails/voxtype"
@@ -813,7 +830,8 @@ pkg_setup() {
 src_prepare() {
 	default
 	# Cargo resolves the optional OpenVINO crate even in the CPU build.
-	sed -i '/^openvino-genai = { git = /c\openvino-genai = { path = "../openvino-rs-'${OPENVINO_COMMIT}'/crates/openvino-genai" }' \
+	local genai="../openvino-rs-${OPENVINO_COMMIT}/crates/openvino-genai"
+	sed -i "/^openvino-genai = { git = /c\openvino-genai = { path = \"${genai}\" }" \
 		Cargo.toml || die
 }
 
@@ -857,8 +875,7 @@ src_install() {
 	local target_dir=$(cargo_target_dir)
 	dobin "${target_dir}/voxtype"
 	dobin "${FILESDIR}/voxtype-configure-launcher"
-	insinto /usr/share/applications
-	doins "${FILESDIR}/voxtype-settings.desktop"
+	domenu "${FILESDIR}/voxtype-settings.desktop"
 	use meetings && dobin "${target_dir}/voxtype-meetings-gtk4"
 	use osd && dobin "${target_dir}"/voxtype-osd{,-gtk4}
 	use parakeet && dobin "${target_dir}/voxtype-gguf-worker"
