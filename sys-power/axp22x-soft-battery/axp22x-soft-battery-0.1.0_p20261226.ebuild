@@ -10,7 +10,7 @@ EAPI=8
 
 inherit linux-mod-r1 mount-boot
 
-MY_COMMIT="7289c2c1c28609d9bb3433fb3d8a670523727ee4"
+MY_COMMIT="a9ea329fd5e4e651990248cf3506970a324c88f4"
 
 DESCRIPTION="AXP22x battery model and device tree overlay for the uConsole"
 HOMEPAGE="https://github.com/noktoborus/axp22x-soft-battery"

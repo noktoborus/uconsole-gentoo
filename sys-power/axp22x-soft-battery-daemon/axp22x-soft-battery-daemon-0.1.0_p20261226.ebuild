@@ -14,7 +14,7 @@ CRATES="
 
 inherit cargo systemd
 
-MY_COMMIT="7289c2c1c28609d9bb3433fb3d8a670523727ee4"
+MY_COMMIT="a9ea329fd5e4e651990248cf3506970a324c88f4"
 
 DESCRIPTION="Learns the cells of the uConsole from the ADC of the AXP22x"
 HOMEPAGE="https://github.com/noktoborus/axp22x-soft-battery"

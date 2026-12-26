@@ -49,7 +49,7 @@ it asks the kernel to shut down. A good sample resets the timer.
 This gives Linux a chance to shut down while power is still available
 and limits further discharge when the PMIC can no longer report cell
 voltage. The module is available as `sys-power/axp22x-soft-battery`.
-[axp22x-soft-battery kernel module](https://github.com/noktoborus/axp22x-soft-battery/tree/7289c2c1c28609d9bb3433fb3d8a670523727ee4/module)
+[axp22x-soft-battery kernel module](https://github.com/noktoborus/axp22x-soft-battery/tree/a9ea329fd5e4e651990248cf3506970a324c88f4/module)
 
 ## AXP22x power button
 
