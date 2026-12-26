@@ -11,7 +11,7 @@ After booting with the updated EEPROM, check the date with `rpi-bootloader-versi
 Remove `armstub=bl31-rpi5.bin` from `/boot/config.txt` and reboot.
 Check suspend and resume before removing the external BL31 file.
 
-By default, the RTC wakes the CM5 every five seconds to check the AXP228
+By default, the RTC wakes the CM5 every eight seconds to check the AXP228
 power button. The kernel looks up the AXP228 on the I²C bus before suspend
 and checks that it has a register map and an IRQ. During polling it
 reads the button status over I²C. A read error stops polling and lets
